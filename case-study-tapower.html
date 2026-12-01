@@ -60,6 +60,127 @@
     </div>
   </header>
 
+<style>
+/* 台電頁專用樣式（只在本頁生效，不影響其他頁面） */
+.info .info-sm li, .info .info-sm p { font-size: 1.05rem; }
+.info .info-sm p.role-main { font-size: 1.5rem; }
+.info .team-grid { display: grid; grid-template-columns: repeat(2, max-content); column-gap: 2rem; }
+
+.tldr { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+.tldr > div { border: var(--b) solid var(--ink); background: #fff; box-shadow: 8px 8px 0 var(--ink); padding: 1.3rem 1.6rem 1.6rem; }
+.tldr > div:nth-child(3) { background: var(--yellow); }
+.tldr > div:nth-child(4) { background: var(--mint); }
+.tldr h3 { display: inline-block; background: var(--ink); color: var(--bg); font-weight: 900; font-size: .95rem; padding: .05rem .8rem; margin-bottom: .8rem; letter-spacing: .06em; }
+.tldr p { font-weight: 700; font-size: 1.2rem; line-height: 1.7; }
+
+.v1-card .shot.pair { gap: 1rem; }
+.v1-card .shot.pair img { max-width: 46%; }
+.v1-card .shot.pair img.phone { border: 2px solid var(--ink); }
+.v1-card .shot.mods { flex-direction: column; gap: .8rem; }
+.mods ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.mods li { border: 2px solid var(--ink); background: #fff; padding: .1rem .6rem; font-weight: 700; font-size: .9rem; }
+
+.intro .sec-title.bg-title { font-size: clamp(2rem, 3.6vw, 3.2rem); }
+.bg-art { border: var(--b) solid var(--ink); box-shadow: 10px 10px 0 var(--ink); transform: rotate(-1.5deg); }
+/* 背景段落：桌機左圖右文，圖片頂端對齊黑色大標；手機依序為標題、文字、圖片 */
+.bg-intro .bg-label { justify-self: start; display: inline-block; }
+.bg-intro .bg-text .sec-title { margin: 0 0 2rem; }
+@media (min-width: 901px) {
+  .bg-intro { row-gap: 1.4rem; }
+  .bg-intro .bg-label { grid-column: 2; grid-row: 1; }
+  .bg-intro .bg-text { grid-column: 2; grid-row: 2; }
+  .bg-intro .bg-art { grid-column: 1; grid-row: 2; margin-top: 1.1rem; }
+}
+@media (max-width: 900px) {
+  .bg-intro { row-gap: 1.4rem; }
+  .bg-intro .bg-art { margin-top: 1rem; }
+}
+.bg-art img { display: block; width: 100%; }
+.goals { margin-top: 3.5rem; border: var(--b) solid var(--ink); background: #fff; box-shadow: 8px 8px 0 var(--ink); padding: 1.4rem 1.6rem 1.8rem; }
+.goals h3 { font-weight: 900; font-size: 1.1rem; }
+/* 四個目標桌機排成兩欄兩列，避免最後一個落單 */
+@media (min-width: 901px) { .goals .focus-tags { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .goals .focus-tags span { text-align: center; } }
+.goals .focus-tags { margin-top: .9rem; }
+.goals .focus-tags span:nth-child(4) { background: var(--blue); transform: rotate(1.2deg); }
+
+.subhead { font-weight: 900; font-size: 1.5rem; line-height: 1.4; margin: 3.5rem 0 1.4rem; }
+section.research { max-width: calc(48rem + 4rem); }
+.sec-head + .src-line { margin: -1.8rem 0 0; font-weight: 500; font-size: .95rem; color: #6f6b66; }
+
+.loop { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; }
+.loop li { border: var(--b) solid var(--ink); background: #fff; box-shadow: 4px 4px 0 var(--ink); padding: .4rem 1.1rem; font-weight: 900; }
+.loop li.arrow { border: 0; background: none; box-shadow: none; padding: 0; font-size: 1.3rem; }
+.loop li.weak { background: var(--pink); }
+.loop li.broken { border-style: dashed; box-shadow: none; background: transparent; }
+
+.levels { display: grid; gap: .7rem; --pad: 11rem; }
+.levels > div { display: flex; gap: 1rem; align-items: center; font-weight: 900; }
+.levels span { flex: 0 0 5.5rem; justify-self: start; }
+.levels i { display: block; flex: 0 0 calc((100% - var(--pad)) * var(--w, 0) / 68); height: 1.9rem; border: var(--b) solid var(--ink); background: var(--blue); }
+.levels > div:last-child i { flex-basis: 0; width: 0; border-width: 0 0 0 var(--b); background: none; }
+.levels > div:last-child b { background: var(--pink); padding: 0 .5rem; }
+.finding { margin-top: 1.4rem; max-width: 52rem; font-size: 1.15rem; line-height: 1.85; }
+
+.evi { display: grid; grid-template-columns: repeat(2, minmax(0, 17rem)); gap: 4rem; justify-content: center; }
+.evi figure img { width: 100%; border: var(--b) solid var(--ink); box-shadow: 8px 8px 0 var(--ink); }
+.evi figcaption { margin-top: 1rem; font-weight: 700; line-height: 1.6; }
+
+.limits p small { display: block; font-weight: 500; font-size: 1rem; line-height: 1.7; margin-top: .5rem; }
+
+.dec { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 4rem; align-items: center; margin-bottom: 7rem; }
+.dec .dr-label { margin-bottom: 1rem; }
+.dec h3 { font-family: var(--display); font-weight: 800; font-size: clamp(1.7rem, 3vw, 2.5rem); line-height: 1.3; letter-spacing: .04em; margin-bottom: 1.6rem; text-wrap: balance; }
+.dec dl { display: grid; gap: 1.2rem; }
+.dec dl > div { display: grid; grid-template-columns: 4.4rem 1fr; gap: 1rem; align-items: start; }
+.dec dt { border: var(--b) solid var(--ink); background: #fff; font-weight: 900; text-align: center; padding: .05rem 0; }
+.dec dd { font-size: 1.1rem; line-height: 1.85; }
+.dec dl > div.cost dt { background: var(--ink); color: var(--bg); }
+.dec dl > div.cost dd { border-left: 8px solid var(--ink); padding-left: 1rem; }
+
+.arch-tag { position: absolute; left: -.7rem; top: -1.2rem; z-index: 1; background: var(--mint); border: var(--b) solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: .1rem .8rem; font-weight: 900; font-size: .95rem; transform: rotate(-4deg); }
+.arch { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+.arch > div { border: var(--b) solid var(--ink); background: #fff; box-shadow: 6px 6px 0 var(--ink); }
+.arch h3 { background: var(--ink); color: var(--bg); text-align: center; font-weight: 900; padding: .4rem; }
+.arch ul { display: grid; gap: .45rem; padding: .8rem; text-align: center; }
+.arch li { font-size: .95rem; padding: .1rem .3rem; opacity: .55; }
+.arch li.new { opacity: 1; background: var(--mint); border: 2px solid var(--ink); font-weight: 900; }
+.tp-d2 { margin: 3.5rem 0 0; }
+.tp-d2 p + p { margin-top: .8rem; }
+
+.result .nums dd small { font-size: .42em; letter-spacing: .04em; margin: 0 .15em; }
+.result .nums.usage { margin-top: 1.6rem; }
+.result .nums.usage > div, .result .nums.usage > div:first-child { background: #fff; }
+@media (min-width: 901px) { .result .nums.usage { grid-template-columns: repeat(2, 1fr); } }
+.result .res-notes { margin-top: 2.4rem; display: grid; gap: .5rem; font-weight: 700; line-height: 1.7; }
+.result .res-notes li::before { content: "■ "; font-size: .6em; vertical-align: .15em; }
+
+/* 「好，還要再更好」：右側圖片區頂端對齊黑色大標（margin 補上行距與傾斜的落差） */
+@media (min-width: 901px) {
+  .more .char-panel { grid-row: 2 / span 2; margin-top: .9rem; padding: 3.2rem 2rem; }
+}
+/* 手機與平板：mockup 下方同樣留白 */
+@media (max-width: 900px) {
+  .more .char-panel { padding: 2rem 1rem; }
+}
+/* 英文版：決策欄標籤較長，欄寬加大 */
+@media (min-width: 901px) { html[lang="en"] .dec dl > div { grid-template-columns: 6.6rem 1fr; } }
+@media (min-width: 901px) { html[lang="en"] .loop { gap: .4rem; } html[lang="en"] .loop li:not(.arrow) { padding-inline: .6rem; font-size: .95rem; } }
+@media (max-width: 900px) {
+  .tldr, .dec { grid-template-columns: 1fr; gap: 1.6rem; }
+  .dec { margin-bottom: 5rem; }
+  .arch { grid-template-columns: 1fr 1fr; }
+  .loop { flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: .15rem; }
+  .loop li { padding: .2rem .9rem; }
+  .loop li.arrow { transform: rotate(90deg); margin-left: 2rem; font-size: 1rem; line-height: 1.3; }
+  .dec dl > div { grid-template-columns: 1fr; gap: .5rem; }
+  .dec dt { justify-self: start; padding: .05rem 1rem; }
+  .evi { grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .evi figcaption { font-size: .9rem; }
+  .levels { --pad: 9rem; }
+  .levels > div { gap: .6rem; }
+  .levels span { flex-basis: 4.4rem; }
+}
+</style>
 <main>
 
     <!-- Hero -->
@@ -80,152 +201,198 @@
       </div>
     </section>
 
-    <!-- Role / Team / Release -->
+    <!-- 角色與範圍 -->
     <div class="info">
-      <div>
+      <div class="info-sm">
         <h2>Role</h2>
-        <p class="role-main">UX designer</p>
+        <p class="role-main">UX Designer</p>
         <ul>
-          <li data-zh="市場研究" data-en="Market Research">市場研究</li>
-          <li data-zh="產品設計" data-en="Product Design">產品設計</li>
-          <li data-zh="商業提案" data-en="Business Pitching">商業提案</li>
-          <li data-zh="管理後台設計" data-en="Admin Backend Design">管理後台設計</li>
+          <li data-zh="前期研究與功能規劃" data-en="Research &amp; feature planning">前期研究與功能規劃</li>
+          <li data-zh="遊戲機制與經驗值設計" data-en="Game mechanics &amp; XP design">遊戲機制與經驗值設計</li>
+          <li data-zh="提案撰寫與簡報" data-en="Proposal writing &amp; pitching">提案撰寫與簡報</li>
+          <li data-zh="App 流程與後台設計" data-en="App flows &amp; admin backend">App 流程與後台設計</li>
         </ul>
       </div>
-      <div>
+      <div class="info-sm">
         <h2>Team</h2>
-        <p>UI Designer<br>Project Manager<br>App Dev Team<br>BE Dev Team</p>
+        <p class="role-main">果思設計</p>
+        <ul class="team-grid"><li>UI × 2</li><li>UX × 1</li><li>iOS × 2</li><li>Android × 2</li><li data-zh="後台 × 1" data-en="Backend × 1">後台 × 1</li><li>PM × 1</li></ul>
       </div>
-      <div>
+      <div class="info-sm">
         <h2>Release</h2>
-        <p data-zh="V1　2020&lt;br&gt;V2　2022&lt;br&gt;V3　2023&lt;br&gt;&lt;span class=&quot;muted&quot;&gt;現已下架&lt;/span&gt;" data-en="V1　2020&lt;br&gt;V2　2022&lt;br&gt;V3　2023&lt;br&gt;&lt;span class=&quot;muted&quot;&gt;Delisted&lt;/span&gt;">V1　2020<br>V2　2022<br>V3　2023<br><span class="muted">現已下架</span></p>
+        <p data-zh="V1　2020&lt;br&gt;V2　2021&lt;br&gt;V3　2022 提案&lt;br&gt;&lt;span class=&quot;muted&quot;&gt;現已下架&lt;/span&gt;" data-en="V1　2020&lt;br&gt;V2　2021&lt;br&gt;V3　2022 Proposal&lt;br&gt;&lt;span class=&quot;muted&quot;&gt;Delisted&lt;/span&gt;">V1　2020<br>V2　2021<br>V3　2022 提案<br><span class="muted">現已下架</span></p>
       </div>
     </div>
     <div class="info-gap"></div>
-
-    <!-- Intro -->
+    <!-- 速覽 -->
     <section class="wrap sec">
-      <div class="intro">
-        <div>
-          <p class="note" style="display:inline-block">Intro</p>
-          <h2 class="sec-title" data-zh="節能省電多散步，電力即點集點數" data-en="Save Energy, Walk More, Earn Points">節能省電多散步，電力即點集點數</h2>
+      <div class="sec-head"><h2 class="sec-title" data-zh="速覽" data-en="At a Glance">速覽</h2></div>
+      <div class="tldr">
+        <div><h3 data-zh="問題" data-en="Problem">問題</h3><p data-zh="寶箱太難開、等級卡住、點數換不到東西，玩家缺少持續玩下去的理由。" data-en="Treasure boxes were hard to reach, levels stalled and points couldn&#x27;t be redeemed, so players had little reason to keep playing.">寶箱太難開、等級卡住、點數換不到東西，玩家缺少持續玩下去的理由。</p></div>
+        <div><h3 data-zh="我的角色" data-en="My Role">我的角色</h3><p data-zh="果思設計 UX Designer。&lt;br&gt;由我&lt;span class=&quot;accent&quot;&gt;直接向客戶窗口進行改版提案與討論&lt;/span&gt;，每個設計週期的進度回報與機制確認，也都由我直接向利害關係人進行討論與決策。" data-en="UX Designer at 果思設計.&lt;br&gt;I &lt;span class=&quot;accent&quot;&gt;pitched and discussed each redesign directly with the client contact&lt;/span&gt;. In every design cycle, I also reported progress, confirmed mechanics and made decisions directly with stakeholders.">果思設計 UX Designer。<br>由我<span class="accent">直接向客戶窗口進行改版提案與討論</span>，每個設計週期的進度回報與機制確認，也都由我直接向利害關係人進行討論與決策。</p></div>
+        <div><h3 data-zh="關鍵決策" data-en="Key Decisions">關鍵決策</h3><p data-zh="用計步與連續登入，讓人不開寶箱也能成長；用拼圖在採購限制下保證兌換。" data-en="Step counting and login streaks let players grow without opening boxes; puzzles guaranteed redemption within procurement limits.">用計步與連續登入，讓人不開寶箱也能成長；用拼圖在採購限制下保證兌換。</p></div>
+        <div><h3 data-zh="成果" data-en="Outcome">成果</h3><p data-zh="相較接手前，總用戶 32 倍、日活 42 倍；Lv4 以上玩家從 0 人到超過 5,000 人。" data-en="Compared with before we took over: 32× total users and 42× daily active users. Players at Lv4 and above went from zero to over 5,000.">相較接手前，總用戶 32 倍、日活 42 倍；Lv4 以上玩家從 0 人到超過 5,000 人。</p></div>
+      </div>
+    </section>
+
+    <!-- 背景與目標 -->
+    <section class="wrap sec">
+      <div class="intro bg-intro">
+        <p class="note bg-label" data-zh="背景與目標" data-en="Background &amp; Goals">背景與目標</p>
+        <div class="bg-text">
+          <h2 class="sec-title bg-title" data-zh="節能省電多散步，&lt;br&gt;電力即點集點數" data-en="Save Energy, Walk More,&lt;br&gt;Earn Points">節能省電多散步，<br>電力即點集點數</h2>
+          <p data-zh="電力即點是台灣電力公司委託的地圖式尋寶遊戲（類 Ingress），希望用遊戲傳達節電理念，也讓民眾知道公部門做得出有設計品質的數位產品。" data-en="Taipower Points is an Ingress-style, map-based treasure hunt commissioned by Taiwan Power Company. The aim was to spread energy-saving ideas through play, and to show that the public sector can ship well-designed digital products.">電力即點是台灣電力公司委託的地圖式尋寶遊戲（類 Ingress），希望用遊戲傳達節電理念，也讓民眾知道公部門做得出有設計品質的數位產品。</p>
+          <p data-zh="我&lt;span class=&quot;accent&quot;&gt;規劃整個遊戲背景、故事架構與機制&lt;/span&gt;。初次改版即拍板將台電的新版吉祥物帶入遊戲中陪伴使用者，並利用分布在地圖上的寶藏點位培養出門散步的習慣，每日問答把節電知識帶進日常；而完成任務可獲得遊戲代幣，兌換獎項或折抵電費。" data-en="I &lt;span class=&quot;accent&quot;&gt;designed the game&#x27;s world, story and mechanics&lt;/span&gt;. In the first redesign we committed to bringing Taipower&#x27;s new mascots into the game as companions. Treasure spots across the map encouraged people to go out for walks, daily quizzes made energy-saving knowledge part of everyday life, and completed tasks earned game tokens for prizes or electricity bill discounts.">我<span class="accent">規劃整個遊戲背景、故事架構與機制</span>。初次改版即拍板將台電的新版吉祥物帶入遊戲中陪伴使用者，並利用分布在地圖上的寶藏點位培養出門散步的習慣，每日問答把節電知識帶進日常；而完成任務可獲得遊戲代幣，兌換獎項或折抵電費。</p>
         </div>
-        <div>
-          <p data-zh="電力即點是一款類 Ingress 的地圖式尋寶遊戲，由台灣電力公司委託，期望能進行全面的改版，以增加用戶數以及使用量。" data-en="Taipower Points is an Ingress-style map-based treasure hunt game, commissioned by Taiwan Power Company with the goal of a comprehensive redesign to grow its user base and engagement.">電力即點是一款類 Ingress 的地圖式尋寶遊戲，由台灣電力公司委託，期望能進行全面的改版，以增加用戶數以及使用量。</p>
-          <p data-zh="在此案件中，我&lt;span class=&quot;accent&quot;&gt;規劃整個遊戲背景、故事架構與機制&lt;/span&gt;，用更吸引用戶的方式傳達節電的理念。" data-en="In this project, I&lt;span class=&quot;accent&quot;&gt; designed the entire game narrative, world-building, and mechanics&lt;/span&gt; — using an engaging format to communicate energy-saving values.">在此案件中，我<span class="accent">規劃整個遊戲背景、故事架構與機制</span>，用更吸引用戶的方式傳達節電的理念。</p>
-          <p data-zh="在我們初次的改版中，以台電新的&lt;span class=&quot;accent&quot;&gt;吉祥物們陪伴使用者&lt;/span&gt;，透過分布在地圖上的寶藏點位，培養民眾出門散步的習慣，以及每日問答任務，將節電相關知識&lt;span class=&quot;accent&quot;&gt;潛移默化&lt;/span&gt;進入用戶的心中。使用者完成任務後皆可獲得遊戲代幣，並兌換不同類別的獎項或折抵電費。" data-en="In the first redesign, Taipower&#x27;s new&lt;span class=&quot;accent&quot;&gt; mascot characters guide users&lt;/span&gt; through treasure spots on the map, encouraging daily walks, while trivia challenges&lt;span class=&quot;accent&quot;&gt; subtly embed energy-saving knowledge&lt;/span&gt;. Completing tasks earns in-game tokens redeemable for prizes or bill discounts.">在我們初次的改版中，以台電新的<span class="accent">吉祥物們陪伴使用者</span>，透過分布在地圖上的寶藏點位，培養民眾出門散步的習慣，以及每日問答任務，將節電相關知識<span class="accent">潛移默化</span>進入用戶的心中。使用者完成任務後皆可獲得遊戲代幣，並兌換不同類別的獎項或折抵電費。</p>
-        </div>
+        <figure class="bg-art"><img src="assets/images/cs-tapower-cover-city.webp" alt="電力即點主視覺：城市夜景中的吉祥物與寶箱" loading="lazy"></figure>
       </div>
     </section>
 
     <!-- V1.0 亮點 -->
     <section class="wrap sec">
-      <div class="sec-head"><h2 class="sec-title" data-zh="V1.0 亮點" data-en="V1.0 Highlights">V1.0 亮點</h2></div>
+      <div class="sec-head"><h2 class="sec-title" data-zh="V1.0 做了什麼" data-en="What V1.0 Did">V1.0 做了什麼</h2></div>
       <div class="v1">
         <article class="v1-card">
           <h3 data-zh="新版吉祥物大量曝光" data-en="New Mascots in the Spotlight">新版吉祥物大量曝光</h3>
           <div class="shot"><img src="assets/images/cs-tapower-mascot-v1.webp" alt="電力即點吉祥物" loading="lazy"></div>
-          <p data-zh="建立背景故事，讓每個角色有其負責的功能項目與用戶對話，並加入升級機制，與用戶一同成長。" data-en="Built a backstory so each character owns specific features and interacts with users, with a leveling system that grows alongside them.">建立背景故事，讓每個角色有其負責的功能項目與用戶對話，並加入升級機制，與用戶一同成長。</p>
+          <p data-zh="建立背景故事，讓每個角色有其負責的功能項目與用戶對話，並加入升級機制，與用戶一同成長。" data-en="A backstory gave each character its own feature to own and talk about, plus a leveling system that grows with the user.">建立背景故事，讓每個角色有其負責的功能項目與用戶對話，並加入升級機制，與用戶一同成長。</p>
         </article>
         <article class="v1-card">
           <h3 data-zh="介面全新改版" data-en="Full UI Redesign">介面全新改版</h3>
-          <div class="shot"><img src="assets/images/cs-tapower-v1-ui.webp" alt="電力即點 V1 介面" loading="lazy"></div>
-          <p data-zh="大範圍參考遊戲介面，建立屬於電力即點世界的全新視覺風格，改變公部門數位產品的形象。" data-en="Drew heavily from game UI conventions to establish a distinct visual style for the Taipower Points world — reshaping the image of a government digital product.">大範圍參考遊戲介面，建立屬於電力即點世界的全新視覺風格，改變公部門數位產品的形象。</p>
+          <div class="shot pair"><img src="assets/images/cs-tapower-v1-ui.webp" alt="V1 獎勵彈窗" loading="lazy"><img class="phone" src="assets/images/cs-tapower-v1-forecast.webp" alt="V1 住家節電預測畫面" loading="lazy"></div>
+          <p data-zh="大範圍參考遊戲介面，建立屬於電力即點世界的全新視覺風格，改變公部門數位產品的形象。" data-en="Drawing heavily on game UI, we built a visual style of its own for the Taipower Points world and changed how a government product could look.">大範圍參考遊戲介面，建立屬於電力即點世界的全新視覺風格，改變公部門數位產品的形象。</p>
         </article>
         <article class="v1-card">
           <h3 data-zh="管理後台改版" data-en="Admin Backend Redesign">管理後台改版</h3>
-          <div class="shot"><img src="assets/images/cs-tapower-backend.webp" alt="電力即點管理後台" loading="lazy"></div>
-          <p data-zh="針對問答題庫，用戶數據與寶箱點位等功能建立完整管理後台，提升承辦人員管理效率。" data-en="Built a comprehensive admin backend covering the question bank, user data, and treasure box locations — significantly improving operational efficiency for staff.">針對問答題庫，用戶數據與寶箱點位等功能建立完整管理後台，提升承辦人員管理效率。</p>
+          <div class="shot mods">
+            <ul><li data-zh="會員" data-en="Members">會員</li><li data-zh="推播" data-en="Push">推播</li><li data-zh="行銷" data-en="Marketing">行銷</li><li data-zh="任務" data-en="Tasks">任務</li><li data-zh="商品兌換" data-en="Redemption">商品兌換</li><li data-zh="抽獎券" data-en="Raffle tickets">抽獎券</li><li data-zh="寶箱與轉蛋" data-en="Boxes &amp; gacha">寶箱與轉蛋</li><li data-zh="活動 QR code" data-en="Event QR codes">活動 QR code</li><li data-zh="權限" data-en="Permissions">權限</li></ul>
+          </div>
+          <p data-zh="針對問答題庫、用戶數據與寶箱點位等功能建立完整管理後台，提升承辦人員管理效率。" data-en="A complete admin backend for the quiz bank, user data and treasure box locations, making staff more efficient.">針對問答題庫、用戶數據與寶箱點位等功能建立完整管理後台，提升承辦人員管理效率。</p>
         </article>
       </div>
 
       <div class="v1-result">
-        <p class="head" data-zh="V1.0 版本上線後" data-en="After V1.0 Launch">V1.0 版本上線後</p>
-        <p class="line" data-zh="總用戶達改版前 &lt;span class=&quot;accent&quot;&gt;5 倍以上&lt;/span&gt;成長" data-en="Total users grew by &lt;span class=&quot;accent&quot;&gt;5x+&lt;/span&gt; vs. pre-redesign">總用戶達改版前 <span class="accent">5 倍以上</span>成長</p>
-        <p class="line" data-zh="日活躍用戶數達 &lt;span class=&quot;accent&quot;&gt;9 倍以上&lt;/span&gt;成長" data-en="Daily active users grew by &lt;span class=&quot;accent&quot;&gt;9x+&lt;/span&gt; vs. pre-redesign">日活躍用戶數達 <span class="accent">9 倍以上</span>成長</p>
+        <p class="head" data-zh="V1.0 版本上線後" data-en="After V1.0 launched">V1.0 版本上線後</p>
+        <p class="line" data-zh="總用戶達接手前 &lt;span class=&quot;accent&quot;&gt;5 倍以上&lt;/span&gt;" data-en="Total users &lt;span class=&quot;accent&quot;&gt;5×+&lt;/span&gt; vs. before we took over">總用戶達接手前 <span class="accent">5 倍以上</span></p>
+        <p class="line" data-zh="日活躍用戶數達 &lt;span class=&quot;accent&quot;&gt;9 倍以上&lt;/span&gt;" data-en="Daily active users &lt;span class=&quot;accent&quot;&gt;9×+&lt;/span&gt;">日活躍用戶數達 <span class="accent">9 倍以上</span></p>
         <p class="v1-but">But...</p>
       </div>
     </section>
 
-    <!-- Problem & Research -->
-    <section class="wrap sec">
-      <div class="sec-head"><h2 class="sec-title">Problem &amp; Research</h2></div>
-      <div class="prob">
-        <div class="prob-list">
-          <article class="prob-item">
-            <h3 data-zh="1. 採購流程繁瑣，兌換品項不足" data-en="1. Procurement Bottlenecks &amp; Insufficient Redemption Items">1. 採購流程繁瑣，兌換品項不足</h3>
-            <p data-zh="公部門預算編列以季為單位，且採購流程繁瑣，民眾早已積蓄大量點數。導致可兌換品項上架時被瞬間兌換完畢，使得民眾徒有點數卻無法使用。" data-en="Government budgets are allocated quarterly, and procurement is slow — meaning users had accumulated large point balances by the time items were available. When items finally went live, they sold out instantly, leaving users with points they couldn&#x27;t spend.">公部門預算編列以季為單位，且採購流程繁瑣，民眾早已積蓄大量點數。導致可兌換品項上架時被瞬間兌換完畢，使得民眾徒有點數卻無法使用。</p>
-          </article>
-          <article class="prob-item">
-            <h3 data-zh="2. 寶箱點位過少且不均" data-en="2. Too Few Treasure Boxes, Poorly Distributed">2. 寶箱點位過少且不均</h3>
-            <p data-zh="為避免爭議，寶箱多為公家單位 GPS 點位，導致數量較少，且分配不均。超過半數用戶無法順利達成每日開啟數量，無法取得應有的經驗值，導致無法體驗後續成長內容。" data-en="To avoid disputes, treasure boxes were limited to government-owned GPS locations — resulting in low quantity and uneven distribution. Over half of users couldn&#x27;t hit their daily open quota, missing out on XP and the game&#x27;s progression content.">為避免爭議，寶箱多為公家單位 GPS 點位，導致數量較少，且分配不均。超過半數用戶無法順利達成每日開啟數量，無法取得應有的經驗值，導致無法體驗後續成長內容。</p>
-          </article>
-        </div>
-        <aside class="focus">
-          <h3 data-zh="設計重點" data-en="Design Focus">設計重點</h3>
-          <ul>
-            <li data-zh="提供升級協助或獎勵" data-en="Assist or Reward Leveling Up">提供升級協助或獎勵</li>
-            <li data-zh="強化內在遊玩動機" data-en="Strengthen Intrinsic Play Motivation">強化內在遊玩動機</li>
-            <li data-zh="創造民眾互動" data-en="Create Player Interaction">創造民眾互動</li>
-          </ul>
-          <img src="assets/images/cs-tapower-box-icons.webp" alt="寶箱" loading="lazy">
-        </aside>
+    <!-- 研究與發現 -->
+    <section class="wrap sec research">
+      <div class="sec-head"><h2 class="sec-title" data-zh="研究與發現" data-en="Research &amp; Findings">研究與發現</h2></div>
+      <p class="src-line" data-zh="資料來源：遊戲數據、各論壇、App Store 評論、台電客服回報" data-en="Sources: game data, online forums, App Store reviews, Taipower customer service reports">資料來源：遊戲數據、各論壇、App Store 評論、台電客服回報</p>
+
+      <h3 class="subhead" data-zh="1. 遊戲循環斷在中段" data-en="1. The game loop broke halfway">1. 遊戲循環斷在中段</h3>
+      <ul class="loop">
+        <li data-zh="領取每日獎賞" data-en="Daily reward">領取每日獎賞</li><li class="arrow">→</li><li data-zh="任務列表" data-en="Task list">任務列表</li><li class="arrow">→</li><li data-zh="問答任務" data-en="Quiz">問答任務</li><li class="arrow">→</li><li class="weak" data-zh="地圖尋寶" data-en="Map hunt">地圖尋寶</li><li class="arrow">→</li><li class="broken" data-zh="點數兌換" data-en="Redeem points">點數兌換</li>
+      </ul>
+      <p class="finding" data-zh="地圖尋寶的參與人數只有問答遊戲的一半左右，後面的點數兌換也跟著斷掉，失去與玩家互動的機會。" data-en="Only about half as many people played the map hunt as the quiz. Point redemption broke off with it, and we lost chances to interact with players.">地圖尋寶的參與人數只有問答遊戲的一半左右，後面的點數兌換也跟著斷掉，失去與玩家互動的機會。</p>
+
+      <h3 class="subhead" data-zh="2. 沒有任何人升到 Lv4" data-en="2. Nobody reached Lv4">2. 沒有任何人升到 Lv4</h3>
+      <div class="levels">
+        <div><span>Lv1</span><i style="--w:68"></i><b>68%</b></div>
+        <div><span>Lv2</span><i style="--w:17"></i><b>17%</b></div>
+        <div><span>Lv3</span><i style="--w:15"></i><b>15%</b></div>
+        <div><span data-zh="Lv4 以上" data-en="Lv4+">Lv4 以上</span><i></i><b>0%</b></div>
+      </div>
+      <p class="finding" data-zh="經驗值是我設計的。從等級分布回推，超過半數玩家達不到每天需要的開箱數量，也就走不到後面的成長內容。" data-en="I had designed the XP values. Working back from the level distribution, more than half of players weren&#x27;t opening enough boxes each day, so they never reached the later progression content.">經驗值是我設計的。從等級分布回推，超過半數玩家達不到每天需要的開箱數量，也就走不到後面的成長內容。</p>
+
+      <h3 class="subhead" data-zh="3. 玩家實際看到的畫面" data-en="3. What players actually saw">3. 玩家實際看到的畫面</h3>
+      <div class="evi">
+        <figure><img src="assets/images/cs-tapower-v1-map.webp" alt="V1 地圖畫面，範圍內寶箱很少" loading="lazy"><figcaption data-zh="一整個街區只看得到零星幾個寶箱" data-en="Only a few boxes across a whole neighborhood">一整個街區只看得到零星幾個寶箱</figcaption></figure>
+        <figure><img src="assets/images/cs-tapower-v1-shop.webp" alt="V1 兌換畫面，商品市集顯示準備上架中" loading="lazy"><figcaption data-zh="有點數，商品市集卻是「準備上架中」" data-en="Points in hand, but the shop still said &quot;coming soon&quot;">有點數，商品市集卻是「準備上架中」</figcaption></figure>
+      </div>
+      <p class="finding" data-zh="另外，實際參與的玩家年齡偏長，需要更直覺的操作提示。" data-en="Active players also skewed older and needed more intuitive cues.">另外，實際參與的玩家年齡偏長，需要更直覺的操作提示。</p>
+
+      <div class="goals">
+        <h3 data-zh="下一步改版（V2）的目標" data-en="Goals for the next redesign (V2)">下一步改版（V2）的目標</h3>
+        <div class="focus-tags"><span data-zh="提供升級協助與獎勵" data-en="Help and reward leveling up">提供升級協助與獎勵</span><span data-zh="強化挑戰動機與樂趣" data-en="More motivation and fun">強化挑戰動機與樂趣</span><span data-zh="創造更多互動機會" data-en="More chances to interact">創造更多互動機會</span><span data-zh="維持系統穩定" data-en="Keep the system stable">維持系統穩定</span></div>
       </div>
     </section>
 
-    <!-- 設計段落 -->
-    <section class="wrap">
-      <!-- 拼圖系統 -->
-      <div class="dr rev">
-        <div class="dr-head">
-          <img class="dr-icon" src="assets/images/cs-tapower-puzzle.webp" alt="拼圖" loading="lazy">
-                    <p class="dr-label" data-zh="拿到就有，不用搶" data-en="Guaranteed Rewards, No More Racing">拿到就有，不用搶</p>
-        </div>
-        <div class="dr-body">
-          <h3 data-zh="拼圖系統：豐富寶箱品項隨機性" data-en="Puzzle System: Adding Variety to Treasure Box Drops">拼圖系統：豐富寶箱品項隨機性</h3>
-                    <p data-zh="在普通寶箱內，新增了可以直接兌換品項的&lt;span class=&quot;accent&quot;&gt;「拼圖碎片」&lt;/span&gt;，在一個季度內若能搜集滿一片完整的拼圖，即可&lt;span class=&quot;accent&quot;&gt;保證兌換品項&lt;/span&gt;。" data-en="Inside regular treasure boxes, we added&lt;span class=&quot;accent&quot;&gt; &quot;Puzzle Pieces&quot;&lt;/span&gt; — collect a full puzzle within a quarter and you&#x27;re&lt;span class=&quot;accent&quot;&gt; guaranteed a redemption item&lt;/span&gt;.">在普通寶箱內，新增了可以直接兌換品項的<span class="accent">「拼圖碎片」</span>，在一個季度內若能搜集滿一片完整的拼圖，即可<span class="accent">保證兌換品項</span>。</p>
-                    <p data-zh="藉此，即便在開啟普通寶箱時，也能具備一定量的隨機性，並且讓參與度較高的使用者，不需要搶購，也能得到應有的獎勵。" data-en="This introduced an element of randomness to regular box drops, while ensuring dedicated players can earn their rewards without ever having to rush for limited-time items.">藉此，即便在開啟普通寶箱時，也能具備一定量的隨機性，並且讓參與度較高的使用者，不需要搶購，也能得到應有的獎勵。</p>
-        </div>
-        <div class="dr-media c-yellow">
-          <img src="assets/images/cs-tapower-design-phone-1.webp" alt="電力即點拼圖系統" loading="lazy">
-        </div>
+    <!-- 限制 -->
+    <section class="wrap sec">
+      <div class="sec-head"><h2 class="sec-title" data-zh="動手前先認清限制" data-en="Constraints Up Front">動手前先認清限制</h2></div>
+      <div class="problem4 limits">
+        <div class="p4"><p data-zh="政府標案&lt;small&gt;功能不能延期或砍除，而且必須通過點交。&lt;/small&gt;" data-en="Government tender&lt;small&gt;Features couldn&#x27;t be delayed or cut, and everything had to pass acceptance.&lt;/small&gt;">政府標案<small>功能不能延期或砍除，而且必須通過點交。</small></p></div>
+        <div class="p4"><p data-zh="公部門採購&lt;small&gt;預算以季編列、流程繁瑣，兌換品項供不應求。&lt;/small&gt;" data-en="Public procurement&lt;small&gt;Quarterly budgets and a slow process meant rewards never met demand.&lt;/small&gt;">公部門採購<small>預算以季編列、流程繁瑣，兌換品項供不應求。</small></p></div>
+        <div class="p4"><p data-zh="寶箱點位&lt;small&gt;為避免爭議多設在公家單位，數量少且分布不均。&lt;/small&gt;" data-en="Box locations&lt;small&gt;Placed mostly at government sites to avoid disputes: few and unevenly spread.&lt;/small&gt;">寶箱點位<small>為避免爭議多設在公家單位，數量少且分布不均。</small></p></div>
+        <div class="p4"><p data-zh="玩家與裝置&lt;small&gt;年齡層偏長，部分裝置效能較低。&lt;/small&gt;" data-en="Players &amp; devices&lt;small&gt;An older audience, some on low-end phones.&lt;/small&gt;">玩家與裝置<small>年齡層偏長，部分裝置效能較低。</small></p></div>
       </div>
+    </section>
 
-      <!-- 連續登入 / 計步 / 派遣 -->
-      <div class="dr">
-        <div class="dr-head">
-          <img class="dr-icon" style="height:3rem" src="assets/images/cs-tapower-level-icons.webp" alt="角色升級" loading="lazy">
-                    <p class="dr-label" data-zh="不開寶箱，也能體驗升級的快樂" data-en="Level Up Even Without Opening a Box">不開寶箱，也能體驗升級的快樂</p>
-        </div>
-        <div class="dr-body">
-          <h3 data-zh="新增連續登入獎勵、計步任務、高級派遣技能" data-en="Daily Login Streaks, Step Missions &amp; Advanced Dispatch Skill">新增連續登入獎勵、計步任務、高級派遣技能</h3>
-                    <p data-zh="除既有問答、地圖尋寶外，採用了以角色經驗值為主要獎勵的&lt;span class=&quot;accent&quot;&gt;「連續登入獎勵」&lt;/span&gt;以及&lt;span class=&quot;accent&quot;&gt;「計步任務」&lt;/span&gt;機制，讓用戶在日常生活中也能見證到角色的成長，將原先以「兌換點數」的務實需求，轉至對於&lt;span class=&quot;accent&quot;&gt;角色成長的內在驅動力&lt;/span&gt;。" data-en="Beyond existing quizzes and map hunts, we introduced XP-based rewards through&lt;span class=&quot;accent&quot;&gt; Daily Login Streaks&lt;/span&gt; and&lt;span class=&quot;accent&quot;&gt; Step Missions&lt;/span&gt; — letting users witness their character grow through daily life, shifting motivation from &quot;earn points to redeem things&quot; to an&lt;span class=&quot;accent&quot;&gt; intrinsic drive to grow their character&lt;/span&gt;.">除既有問答、地圖尋寶外，採用了以角色經驗值為主要獎勵的<span class="accent">「連續登入獎勵」</span>以及<span class="accent">「計步任務」</span>機制，讓用戶在日常生活中也能見證到角色的成長，將原先以「兌換點數」的務實需求，轉至對於<span class="accent">角色成長的內在驅動力</span>。</p>
-                    <p data-zh="而當角色成長到更高階型態時，即可使用&lt;span class=&quot;accent&quot;&gt;「高級派遣技能」&lt;/span&gt;一次開啟半徑固定範圍內的所有寶箱，以獎勵認真參與遊戲的忠誠用戶。" data-en="And when a character evolves to a higher tier, they unlock the&lt;span class=&quot;accent&quot;&gt; Advanced Dispatch Skill&lt;/span&gt; — opening all treasure boxes within a fixed radius in one go, rewarding loyal players who&#x27;ve put in the time.">而當角色成長到更高階型態時，即可使用<span class="accent">「高級派遣技能」</span>一次開啟半徑固定範圍內的所有寶箱，以獎勵認真參與遊戲的忠誠用戶。</p>
+    <!-- 關鍵決策 -->
+    <section class="wrap">
+      <div class="sec-head"><h2 class="sec-title" data-zh="三個關鍵決策" data-en="Three Key Decisions">三個關鍵決策</h2></div>
+
+      <article class="dec">
+        <div>
+          <p class="dr-label" data-zh="決策 1" data-en="Decision 1">決策 1</p>
+          <h3 data-zh="不開寶箱也能成長：計步遊戲＋連續登入" data-en="Grow Without Opening Boxes: Step Counting + Login Streaks">不開寶箱也能成長：計步遊戲＋連續登入</h3>
+          <dl>
+            <div><dt data-zh="情境" data-en="Context">情境</dt><dd data-zh="寶箱點位少、開箱門檻高，多數人卡在初階。" data-en="Few box locations and a high bar to open them left most players stuck at the early levels.">寶箱點位少、開箱門檻高，多數人卡在初階。</dd></div>
+            <div><dt data-zh="決定" data-en="Choice">決定</dt><dd data-zh="走路就能拿經驗值的計步遊戲，加上連續登入獎勵，讓每天都有進展，也回到「鼓勵外出」的初衷。角色升到高階後，可用派遣技能一次開啟半徑內的所有寶箱，回饋忠實玩家。" data-en="A step-counting game that earns XP just by walking, plus login streak rewards, gave players progress every day and returned to the original aim of getting people outdoors. Higher-level characters unlock a dispatch skill that opens every box within a radius at once, rewarding loyal players.">走路就能拿經驗值的計步遊戲，加上連續登入獎勵，讓每天都有進展，也回到「鼓勵外出」的初衷。角色升到高階後，可用派遣技能一次開啟半徑內的所有寶箱，回饋忠實玩家。</dd></div>
+            <div class="cost"><dt data-zh="取捨" data-en="Trade-off">取捨</dt><dd data-zh="計步要偵測作弊，但偵測會造成卡頓，而標案必須通過點交。最後只懲處「飛人」（短時間內移動超過特定距離）；同地繞圈、第三方自動繞行則放棄處理，因為計步只給經驗值，不涉及兌換。" data-en="Step counting needs cheat detection, but detection caused lag, and the tender still had to pass acceptance. We only penalized &quot;teleporters&quot; (moving beyond a set distance in a short time) and let circling in place and third-party auto-walkers go, because steps only earn XP and never redeem anything.">計步要偵測作弊，但偵測會造成卡頓，而標案必須通過點交。最後只懲處「飛人」（短時間內移動超過特定距離）；同地繞圈、第三方自動繞行則放棄處理，因為計步只給經驗值，不涉及兌換。</dd></div>
+          </dl>
         </div>
         <div class="dr-media two c-pink">
           <img src="assets/images/cs-tapower-design-phone-2.webp" alt="連續登入獎勵" loading="lazy">
           <img src="assets/images/cs-tapower-design-phone-3.webp" alt="高級派遣技能" loading="lazy">
         </div>
-      </div>
+      </article>
 
-      <!-- 成就任務 -->
-      <div class="dr rev" style="margin-bottom:9rem">
-        <div class="dr-head">
-          <img class="dr-icon" src="assets/images/cs-tapower-key.webp" alt="金鑰" loading="lazy">
-                    <p class="dr-label" data-zh="讓遊戲行為成為獎勵的一部分" data-en="Turn Game Actions into Rewards Themselves">讓遊戲行為成為獎勵的一部分</p>
+      <article class="dec">
+        <div>
+          <p class="dr-label" data-zh="決策 2" data-en="Decision 2">決策 2</p>
+          <h3 data-zh="拿得到就換得到：拼圖系統" data-en="Collect It, Redeem It: the Puzzle System">拿得到就換得到：拼圖系統</h3>
+          <dl>
+            <div><dt data-zh="情境" data-en="Context">情境</dt><dd data-zh="公部門採購流程長，品項一上架就被換光，玩家有點數卻換不到。" data-en="Procurement was slow and items sold out as soon as they appeared, so players had points they couldn&#x27;t spend.">公部門採購流程長，品項一上架就被換光，玩家有點數卻換不到。</dd></div>
+            <div><dt data-zh="決定" data-en="Choice">決定</dt><dd data-zh="普通寶箱加入拼圖碎片，一季內湊齊一張完整拼圖就保證兌換。開普通寶箱也多了期待感，參與度高的玩家不必用搶的。" data-en="Regular boxes now drop puzzle pieces; complete a puzzle within the quarter and the reward is guaranteed. Ordinary boxes became more exciting, and engaged players no longer had to race for stock.">普通寶箱加入拼圖碎片，一季內湊齊一張完整拼圖就保證兌換。開普通寶箱也多了期待感，參與度高的玩家不必用搶的。</dd></div>
+            <div class="cost"><dt data-zh="取捨" data-en="Trade-off">取捨</dt><dd data-zh="「保證兌換」不能超過庫存：台電預留固定數量的禮品給拼圖玩家，湊齊本身有難度，數量可控；活動結束前沒人兌換的，重新上架到一般兌換區。" data-en="A guarantee can&#x27;t exceed stock: Taipower set aside a fixed number of gifts for puzzle players. Completing a puzzle is hard enough to keep demand under control, and anything unclaimed before the campaign ends goes back to the regular shop.">「保證兌換」不能超過庫存：台電預留固定數量的禮品給拼圖玩家，湊齊本身有難度，數量可控；活動結束前沒人兌換的，重新上架到一般兌換區。</dd></div>
+          </dl>
         </div>
-        <div class="dr-body">
-          <h3 data-zh="新增成就任務與活動型後台" data-en="Achievement Missions &amp; Campaign Admin Backend">新增成就任務與活動型後台</h3>
-                    <p data-zh="因應台電時常出現的&lt;span class=&quot;accent&quot;&gt;行銷活動需求&lt;/span&gt;，我們將期望用戶執行的動作列為成就解鎖列表&lt;span class=&quot;accent&quot;&gt;引導用戶產生特定行為&lt;/span&gt;，讓單調、負面的事件也能轉化為新的樂趣。" data-en="To accommodate Taipower&#x27;s frequent &lt;span class=&quot;accent&quot;&gt;marketing campaign needs&lt;/span&gt;, we turned desired user actions into achievement unlock lists — &lt;span class=&quot;accent&quot;&gt;guiding specific behaviors&lt;/span&gt; and transforming mundane or even negative events into new sources of fun.">因應台電時常出現的<span class="accent">行銷活動需求</span>，我們將期望用戶執行的動作列為成就解鎖列表<span class="accent">引導用戶產生特定行為</span>，讓單調、負面的事件也能轉化為新的樂趣。</p>
-                    <p data-zh="同時讓承辦人員能於管理後台設定期間或地區限定的獎勵（例如活動現場的限定寶箱等），達到&lt;span class=&quot;accent&quot;&gt;線上線下互相提升參與成效&lt;/span&gt;的效果。" data-en="Staff can also configure time- or region-limited rewards in the admin backend (e.g. exclusive event-site treasure boxes), creating an &lt;span class=&quot;accent&quot;&gt;online-offline loop that amplifies engagement on both sides&lt;/span&gt;.">同時讓承辦人員能於管理後台設定期間或地區限定的獎勵（例如活動現場的限定寶箱等），達到<span class="accent">線上線下互相提升參與成效</span>的效果。</p>
+        <div class="dr-media c-yellow">
+          <img src="assets/images/cs-tapower-design-phone-1.webp" alt="電力即點拼圖系統" loading="lazy">
+        </div>
+      </article>
+
+      <article class="dec">
+        <div>
+          <p class="dr-label" data-zh="決策 3" data-en="Decision 3">決策 3</p>
+          <h3 data-zh="讓承辦人自己辦活動：特殊活動寶箱＋成就" data-en="Let Staff Run Their Own Campaigns: Event Boxes + Achievements">讓承辦人自己辦活動：特殊活動寶箱＋成就</h3>
+          <dl>
+            <div><dt data-zh="情境" data-en="Context">情境</dt><dd data-zh="台電時常有行銷活動需求。" data-en="Taipower regularly needed to run marketing campaigns.">台電時常有行銷活動需求。</dd></div>
+            <div><dt data-zh="決定" data-en="Choice">決定</dt><dd data-zh="承辦人可在後台設定期間、地點限定的寶箱，把遊戲延伸到實體活動；另把希望玩家做的行為列成成就解鎖列表，引導行動。" data-en="Staff can set time- and location-limited boxes in the backend, extending the game to on-site events. We also turned the behaviors we hoped for into an achievement list that nudges players toward them.">承辦人可在後台設定期間、地點限定的寶箱，把遊戲延伸到實體活動；另把希望玩家做的行為列成成就解鎖列表，引導行動。</dd></div>
+            <div class="cost"><dt data-zh="取捨" data-en="Trade-off">取捨</dt><dd data-zh="受開發量能限制，成就的種類與數量必須縮減。後來改為控制種類，但持續追蹤同一個數值，分段頒發同一成就的進階版徽章。" data-en="Limited development capacity forced fewer achievements. We kept the number of types small, kept tracking the same metric, and awarded upgraded badges of the same achievement at each milestone.">受開發量能限制，成就的種類與數量必須縮減。後來改為控制種類，但持續追蹤同一個數值，分段頒發同一成就的進階版徽章。</dd></div>
+            <div><dt data-zh="結果" data-en="Result">結果</dt><dd data-zh="特殊活動寶箱實際用在部分台電活動，成為新的線上線下行銷工具。" data-en="Event boxes were used at some Taipower events and became a new online-to-offline marketing tool.">特殊活動寶箱實際用在部分台電活動，成為新的線上線下行銷工具。</dd></div>
+          </dl>
         </div>
         <div class="dr-media c-blue">
-          <img src="assets/images/cs-tapower-v3-achievement.webp" alt="電力即點 成就系統" loading="lazy">
+          <img src="assets/images/cs-tapower-v3-achievement.webp" alt="電力即點成就系統" loading="lazy">
         </div>
+      </article>
+    </section>
+
+    <!-- 設計成果 -->
+    <section class="wrap sec">
+      <div class="sec-head"><h2 class="sec-title" data-zh="V2 改了哪些地方" data-en="What Changed in V2">V2 改了哪些地方</h2></div>
+      <div class="arch">
+        <span class="arch-tag" data-zh="V2 新增" data-en="New in V2">V2 新增</span>
+        <div><h3 data-zh="地圖尋寶" data-en="Map hunt">地圖尋寶</h3><ul><li class="new" data-zh="計步遊戲" data-en="Step game">計步遊戲</li><li class="new" data-zh="高級派遣技能" data-en="Advanced dispatch">高級派遣技能</li><li class="new" data-zh="特殊活動寶箱" data-en="Event boxes">特殊活動寶箱</li><li data-zh="開啟寶箱" data-en="Open boxes">開啟寶箱</li><li data-zh="通知" data-en="Notifications">通知</li><li data-zh="行銷 Banner" data-en="Promo banners">行銷 Banner</li></ul></div>
+        <div><h3 data-zh="任務清單" data-en="Tasks">任務清單</h3><ul><li class="new" data-zh="連續登入獎勵" data-en="Login streaks">連續登入獎勵</li><li data-zh="新手任務" data-en="Starter tasks">新手任務</li><li data-zh="每日任務" data-en="Daily tasks">每日任務</li><li data-zh="特殊任務" data-en="Special tasks">特殊任務</li></ul></div>
+        <div><h3 data-zh="點數兌換" data-en="Redeem points">點數兌換</h3><ul><li data-zh="轉蛋抽獎" data-en="Gacha">轉蛋抽獎</li><li data-zh="商品兌換" data-en="Redemption">商品兌換</li><li data-zh="抽獎券兌換" data-en="Raffle tickets">抽獎券兌換</li><li data-zh="異業點數兌換" data-en="Partner points">異業點數兌換</li><li data-zh="電費折抵" data-en="Bill discount">電費折抵</li></ul></div>
+        <div><h3 data-zh="個人主頁" data-en="Profile">個人主頁</h3><ul><li class="new" data-zh="成就圖鑑" data-en="Achievements">成就圖鑑</li><li class="new" data-zh="拼圖遊戲" data-en="Puzzles">拼圖遊戲</li><li class="new" data-zh="好友推薦碼" data-en="Referral code">好友推薦碼</li><li data-zh="電號綁定" data-en="Link account">電號綁定</li><li data-zh="用電量預測" data-en="Usage forecast">用電量預測</li><li data-zh="點數／抽獎歷程" data-en="Point history">點數／抽獎歷程</li><li data-zh="QR code 掃描器" data-en="QR scanner">QR code 掃描器</li></ul></div>
+      </div>
+
+      <div class="d2 tp-d2">
+        <div><h3 data-zh="照顧年長玩家" data-en="Designing for Older Players">照顧年長玩家</h3><p data-zh="逐欄位檢查字體隨裝置設定放大時是否爆版；可點元件做得更擬物，加上閃光特效引導點擊。" data-en="Every field was checked for layout breaks under larger system font sizes. Tappable elements became more skeuomorphic, with glint effects to invite taps.">逐欄位檢查字體隨裝置設定放大時是否爆版；可點元件做得更擬物，加上閃光特效引導點擊。</p></div>
+        <div><h3 data-zh="維持系統穩定" data-en="Keeping the System Stable">維持系統穩定</h3><p data-zh="針對較低階的裝置，請工程團隊特別做效能優化。" data-en="The engineering team optimized performance specifically for low-end devices.">針對較低階的裝置，請工程團隊特別做效能優化。</p><p data-zh="使用者成長超出預期，尖峰時段的伺服器容量也隨之成為新課題。" data-en="Growth exceeded expectations, and server capacity at peak hours became a new challenge.">使用者成長超出預期，尖峰時段的伺服器容量也隨之成為新課題。</p></div>
       </div>
     </section>
 
-    <!-- Result -->
+    <!-- 成效 -->
     <section class="result">
       <div class="wrap">
         <div class="sec-head">
@@ -242,10 +409,24 @@
             <dt data-zh="每日活躍用戶數&lt;br&gt;V2.0 上線後，相較接手前" data-en="Daily active users&lt;br&gt;after V2.0, vs. before we took over">每日活躍用戶數<br>V2.0 上線後，相較接手前</dt>
           </div>
           <div>
-            <dd data-zh="0→數千人" data-en="0→1,000s">0→數千人</dd>
-            <dt data-zh="Lv4 以上玩家&lt;br&gt;改版前沒有任何人達到" data-en="Players at Lv4 and above&lt;br&gt;nobody had reached it before">Lv4 以上玩家<br>改版前沒有任何人達到</dt>
+            <dd data-zh="&lt;small&gt;超過&lt;/small&gt;5,000&lt;small&gt;人&lt;/small&gt;" data-en="&lt;small&gt;Over&lt;/small&gt;5,000"><small>超過</small>5,000<small>人</small></dd>
+            <dt data-zh="Lv4 以上玩家&lt;br&gt;V2 改版前沒有任何人達到" data-en="Players at Lv4 and above&lt;br&gt;nobody had reached it before V2">Lv4 以上玩家<br>V2 改版前沒有任何人達到</dt>
           </div>
         </dl>
+        <dl class="nums usage">
+          <div>
+            <dd data-zh="&lt;small&gt;超過&lt;/small&gt;170,000&lt;small&gt;次&lt;/small&gt;" data-en="&lt;small&gt;Over&lt;/small&gt;170,000"><small>超過</small>170,000<small>次</small></dd>
+            <dt data-zh="計步獎勵領取&lt;br&gt;V2.0 新增的計步遊戲" data-en="Step rewards claimed&lt;br&gt;from the new step game in V2.0">計步獎勵領取<br>V2.0 新增的計步遊戲</dt>
+          </div>
+          <div>
+            <dd data-zh="&lt;small&gt;超過&lt;/small&gt;79,000&lt;small&gt;次&lt;/small&gt;" data-en="&lt;small&gt;Over&lt;/small&gt;79,000"><small>超過</small>79,000<small>次</small></dd>
+            <dt data-zh="派遣技能使用&lt;br&gt;V2.0 新增，高等級玩家限定" data-en="Dispatch skill uses&lt;br&gt;new in V2.0, high levels only">派遣技能使用<br>V2.0 新增，高等級玩家限定</dt>
+          </div>
+        </dl>
+        <ul class="res-notes">
+          <li data-zh="倍數以接手前版本為基準；V2 數據取自下一版提案時的結算。" data-en="Multiples are measured against the version before we took over; V2 figures are from the tally taken for the next proposal.">倍數以接手前版本為基準；V2 數據取自下一版提案時的結算。</li>
+          <li data-zh="影響成長的因素還包括：同期台電大量以吉祥物「電寶」與夥伴們做行銷。" data-en="Growth also had other drivers: during the same period Taipower marketed heavily with its mascot 電寶 and friends.">影響成長的因素還包括：同期台電大量以吉祥物「電寶」與夥伴們做行銷。</li>
+        </ul>
       </div>
     </section>
 
@@ -256,23 +437,23 @@
         <div class="more-body">
           <h2 class="sec-title" data-zh="雖在 v2 有亮眼的成長&lt;br&gt;但仍有兩個待解決的議題" data-en="Strong V2 Growth,&lt;br&gt;But Two Problems Remained">雖在 v2 有亮眼的成長<br>但仍有兩個待解決的議題</h2>
           <div class="issues">
-            <p data-zh="1. 點數的使用應有更多元的管道（在不影響採購的前提下）" data-en="1. Points should have more diverse spending channels (within procurement constraints)">1. 點數的使用應有更多元的管道（在不影響採購的前提下）</p>
-            <p data-zh="2. 缺少玩家間的互動性" data-en="2. Lack of social and player-to-player interaction">2. 缺少玩家間的互動性</p>
+            <p data-zh="1. 點數仍在堆積：轉蛋期望值低、商店仍缺貨，App Store 評價沒有跟著亮眼" data-en="1. Points kept piling up: gacha had a low expected value, the shop was still out of stock, and App Store ratings didn&#x27;t shine to match">1. 點數仍在堆積：轉蛋期望值低、商店仍缺貨，App Store 評價沒有跟著亮眼</p>
+            <p data-zh="2. 缺少玩家間的互動性" data-en="2. Little player-to-player interaction">2. 缺少玩家間的互動性</p>
           </div>
           <p class="fail-h" data-zh="另外，有一個機制的結果不如預期：" data-en="One mechanic also fell short of expectations:">另外，有一個機制的結果不如預期：</p>
           <ul class="feat fail">
             <li data-zh="&lt;b&gt;好友邀請（MGM）：&lt;/b&gt;邀請誘因不足，成功邀請的人很少，因此下一版改從玩家之間的互動著手" data-en="&lt;b&gt;Friend referral (MGM):&lt;/b&gt; the incentive to invite was too weak and few invitations succeeded, so the next version focused on player-to-player interaction"><b>好友邀請（MGM）：</b>邀請誘因不足，成功邀請的人很少，因此下一版改從玩家之間的互動著手</li>
           </ul>
-          <p data-zh="因此後續有提出如下功能建議，並通過客戶提案：" data-en="I proposed the following features, which were approved by the client:">因此後續有提出如下功能建議，並通過客戶提案：</p>
+          <p data-zh="因此後續有提出如下功能建議，並通過客戶提案：" data-en="I then proposed the following features, which the client approved:">因此後續有提出如下功能建議，並通過客戶提案：</p>
           <ul class="feat">
-            <li data-zh="&lt;b&gt;紙娃娃系統：&lt;/b&gt;建立角色房間，以點數購買背景、裝飾或造型，增加點數使用範圍" data-en="&lt;b&gt;Paper Doll System:&lt;/b&gt; a character room where players spend points on backgrounds, decorations, or outfits — expanding points utility"><b>紙娃娃系統：</b>建立角色房間，以點數購買背景、裝飾或造型，增加點數使用範圍</li>
-            <li data-zh="&lt;b&gt;排行與社交系統：&lt;/b&gt;用戶可看到該期別取得點數的排行榜，以及該玩家的角色造型" data-en="&lt;b&gt;Leaderboard &amp; Social System:&lt;/b&gt; users can view the current period&#x27;s points ranking and browse other players&#x27; character appearances"><b>排行與社交系統：</b>用戶可看到該期別取得點數的排行榜，以及該玩家的角色造型</li>
+            <li data-zh="&lt;b&gt;紙娃娃系統：&lt;/b&gt;建立角色房間，以點數購買背景、裝飾或造型，增加點數使用範圍" data-en="&lt;b&gt;Dress-up system:&lt;/b&gt; a room for each character, where points buy backgrounds, decorations and outfits, giving points more uses"><b>紙娃娃系統：</b>建立角色房間，以點數購買背景、裝飾或造型，增加點數使用範圍</li>
+            <li data-zh="&lt;b&gt;排行與社交系統：&lt;/b&gt;用戶可看到該期別取得點數的排行榜，以及該玩家的角色造型" data-en="&lt;b&gt;Leaderboard &amp; social:&lt;/b&gt; players can see the period&#x27;s point rankings and each player&#x27;s character look"><b>排行與社交系統：</b>用戶可看到該期別取得點數的排行榜，以及該玩家的角色造型</li>
           </ul>
         </div>
         <div class="char-panel">
           <img src="assets/images/cs-tapower-v3-character.webp" alt="電力即點 V3 角色" loading="lazy">
         </div>
-        <p class="muted more-muted" data-zh="唯於後續開發過程中已離職，無法取得後續用戶反饋及資料，故僅簡短說明。" data-en="I left the project before these features were completed, so I&#x27;m unable to share user feedback or outcome data — hence the brief summary.">唯於後續開發過程中已離職，無法取得後續用戶反饋及資料，故僅簡短說明。</p>
+        <p class="muted more-muted" data-zh="唯於後續開發過程中已離職，無法取得後續用戶反饋及資料，故僅簡短說明。" data-en="I left during development and have no later user feedback or data, so this part stays brief.">唯於後續開發過程中已離職，無法取得後續用戶反饋及資料，故僅簡短說明。</p>
       </div>
     </section>
 
@@ -284,18 +465,19 @@
         </div>
         <div>
           <div class="head">
-            <p class="note" data-zh="學習與反思" data-en="Learnings &amp; Reflections">學習與反思</p>
-            <h2 class="sec-title" data-zh="公部門有自己的負擔，但也有許多轉機&lt;br&gt;除了作為設計師與玩家，更要站在客戶端立場" data-en="Government Work Has Its Constraints — But Also Real Opportunities&lt;br&gt;Think Like a Designer, a Player, &amp; a Client All at Once">公部門有自己的負擔，但也有許多轉機<br>除了作為設計師與玩家，更要站在客戶端立場</h2>
+            <p class="note" data-zh="學習與反思" data-en="Reflection">學習與反思</p>
+            <h2 class="sec-title" data-zh="公部門有自己的負擔，但也有許多轉機&lt;br&gt;除了作為設計師與玩家，更要站在客戶端立場" data-en="Government Work Has Constraints, and Real Opportunities&lt;br&gt;Think as Designer, Player and Client">公部門有自己的負擔，但也有許多轉機<br>除了作為設計師與玩家，更要站在客戶端立場</h2>
           </div>
-          <p data-zh="設計公部門產品，比起一般企業更容易遇到&lt;span class=&quot;accent&quot;&gt;「資源」&lt;/span&gt;跟&lt;span class=&quot;accent&quot;&gt;「規則變動」&lt;/span&gt;間的困難，同時對於「客訴」問題更加&lt;span class=&quot;accent&quot;&gt;敏感&lt;/span&gt;。" data-en="Designing for a government client means navigating constraints around &lt;span class=&quot;accent&quot;&gt;resources&lt;/span&gt; and &lt;span class=&quot;accent&quot;&gt;rule changes&lt;/span&gt; far more than in the private sector — and user complaints get taken &lt;span class=&quot;accent&quot;&gt;far more seriously&lt;/span&gt;.">設計公部門產品，比起一般企業更容易遇到<span class="accent">「資源」</span>跟<span class="accent">「規則變動」</span>間的困難，同時對於「客訴」問題更加<span class="accent">敏感</span>。</p>
-          <p data-zh="因此在每次改版時，除了顧及是否有&lt;span class=&quot;accent&quot;&gt;過度發散&lt;/span&gt;，導致需要客戶額外投入的資源外，也需要&lt;span class=&quot;accent&quot;&gt;顧及既有已公布的遊戲規則&lt;/span&gt;，並在此之上試圖做出改變。" data-en="So with every redesign, beyond keeping &lt;span class=&quot;accent&quot;&gt;scope in check&lt;/span&gt; to avoid burdening the client, I also had to &lt;span class=&quot;accent&quot;&gt;respect existing published game rules&lt;/span&gt; — and find ways to innovate within those constraints.">因此在每次改版時，除了顧及是否有<span class="accent">過度發散</span>，導致需要客戶額外投入的資源外，也需要<span class="accent">顧及既有已公布的遊戲規則</span>，並在此之上試圖做出改變。</p>
-          <p data-zh="過程中也不時要在顧及「用戶遊戲性」以及「客戶 KPI」的角色中不斷轉換。除了前端遊戲內容外，也要不斷&lt;span class=&quot;accent&quot;&gt;豐富後台的管理功能&lt;/span&gt;，才能真正滿足客戶的需求。" data-en="Throughout the project, I constantly shifted between two perspectives: &quot;user experience&quot; and &quot;client KPIs.&quot; Delivering on both meant not only building engaging front-end content, but continuously &lt;span class=&quot;accent&quot;&gt;expanding the backend management capabilities&lt;/span&gt;.">過程中也不時要在顧及「用戶遊戲性」以及「客戶 KPI」的角色中不斷轉換。除了前端遊戲內容外，也要不斷<span class="accent">豐富後台的管理功能</span>，才能真正滿足客戶的需求。</p>
-          <p data-zh="很開心每次改版提案都能得到客戶的支持，也從數據上看出得到用戶一定程度的喜愛。這份案子是我&lt;span class=&quot;accent&quot;&gt;首次主責，且連續維護改版四年的專案&lt;/span&gt;，陪著他一步一步成長，是我目前最為完整的設計經歷之一。雖然目前已於 Appstore 下架，但仍然是我十分滿意的案件。" data-en="I&#x27;m proud that every redesign pitch earned the client&#x27;s support, and the data confirmed users genuinely responded. This was &lt;span class=&quot;accent&quot;&gt;the first project I owned end-to-end, maintaining and iterating it for four years straight&lt;/span&gt; — watching it grow step by step is one of the most complete design experiences I&#x27;ve had. Even though it&#x27;s been delisted from the App Store, it remains one of my most satisfying projects.">很開心每次改版提案都能得到客戶的支持，也從數據上看出得到用戶一定程度的喜愛。這份案子是我<span class="accent">首次主責，且連續維護改版四年的專案</span>，陪著他一步一步成長，是我目前最為完整的設計經歷之一。雖然目前已於 Appstore 下架，但仍然是我十分滿意的案件。</p>
+          <p data-zh="設計公部門產品，比起一般企業更容易卡在「資源」與「規則變動」之間，對客訴也更敏感。因此每次改版除了避免過度發散、讓客戶額外投入資源，也要&lt;span class=&quot;accent&quot;&gt;顧及已公布的遊戲規則&lt;/span&gt;，在這之上做出改變。" data-en="Public-sector products get caught between resources and rule changes far more often than commercial ones, and complaints are taken more seriously. So each redesign had to avoid sprawling scope that would cost the client extra, and also &lt;span class=&quot;accent&quot;&gt;respect the game rules already published&lt;/span&gt; while still making change.">設計公部門產品，比起一般企業更容易卡在「資源」與「規則變動」之間，對客訴也更敏感。因此每次改版除了避免過度發散、讓客戶額外投入資源，也要<span class="accent">顧及已公布的遊戲規則</span>，在這之上做出改變。</p>
+          <p data-zh="玩家在意的程度遠遠超出我的預期，進客服的電話和評論都很熱烈。" data-en="Players cared far more than I expected, with lively calls to customer service and plenty of reviews.">玩家在意的程度遠遠超出我的預期，進客服的電話和評論都很熱烈。</p>
+          <p data-zh="過程中我不斷在「用戶遊戲性」與「客戶 KPI」兩個角色間轉換；除了前端遊戲內容，也要持續豐富後台管理功能，才能真正滿足客戶。" data-en="I kept switching between two hats, player enjoyment and client KPIs. Beyond the game itself, the admin tools had to keep growing to truly serve the client.">過程中我不斷在「用戶遊戲性」與「客戶 KPI」兩個角色間轉換；除了前端遊戲內容，也要持續豐富後台管理功能，才能真正滿足客戶。</p>
+          <p data-zh="我們團隊認為，這次大改版有助於扭轉大家對公部門設計呆板、老化的印象。" data-en="Our team believes this overhaul helped change the image of government design as stiff and dated.">我們團隊認為，這次大改版有助於扭轉大家對公部門設計呆板、老化的印象。</p>
+          <p data-zh="這份案子是我&lt;span class=&quot;accent&quot;&gt;首次主責，且連續維護改版四年的專案&lt;/span&gt;。雖然已於 App Store 下架，仍是我目前最完整、也十分滿意的設計經歷之一。" data-en="This was &lt;span class=&quot;accent&quot;&gt;the first project I led, and one I maintained and redesigned for four years&lt;/span&gt;. It has since been removed from the App Store, but it remains one of my most complete and satisfying design experiences.">這份案子是我<span class="accent">首次主責，且連續維護改版四年的專案</span>。雖然已於 App Store 下架，仍是我目前最完整、也十分滿意的設計經歷之一。</p>
         </div>
       </div>
     </section>
 
-    <p class="disclaimer" data-zh="&lt;span&gt;涉及公司營運相關數字持保密原則，僅以比例呈現&lt;/span&gt;" data-en="Numbers related to company operations are kept confidential and presented as relative proportions only"><span>涉及公司營運相關數字持保密原則，僅以比例呈現</span></p>
+    <p class="disclaimer"><span data-zh="涉及公司營運相關數字持保密原則，僅以倍數、比例與概略數字呈現" data-en="Business figures are confidential and shown only as multiples, ratios and rounded numbers">涉及公司營運相關數字持保密原則，僅以倍數、比例與概略數字呈現</span></p>
 
   </main>
 
