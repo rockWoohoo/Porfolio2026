@@ -277,12 +277,11 @@ img { display: block; max-width: 100%; }
 /* ── Result ── */
 .result { background: var(--pink); border-block: var(--b) solid var(--ink); padding: 6rem 0 7rem; margin-bottom: 9rem; }
 .result .sec-head { margin-bottom: 3.6rem; }
-.nums { display: grid; grid-template-columns: repeat(2, 1fr); }
-.nums > div { background: #fff; border: var(--b) solid var(--ink); margin: 0 0 calc(var(--b) * -1) calc(var(--b) * -1); padding: 2rem 2.4rem 2.2rem; display: flex; flex-direction: column; }
-.nums > div:nth-child(2n + 1) { margin-left: 0; }
-.nums > div:nth-child(1) { background: var(--yellow); }
-.nums > div:nth-child(4) { background: var(--mint); }
-.nums dd { order: 1; font-family: var(--display); font-weight: 800; font-size: clamp(3.4rem, 8.4vw, 8rem); line-height: .95; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.nums { display: grid; grid-template-columns: repeat(3, 1fr); }
+.nums > div { background: #fff; border: var(--b) solid var(--ink); margin-left: calc(var(--b) * -1); padding: 2rem 2rem 2.2rem; display: flex; flex-direction: column; }
+.nums > div:first-child { margin-left: 0; background: var(--yellow); }
+.nums > div:nth-child(3) { background: var(--mint); }
+.nums dd { order: 1; font-family: var(--display); font-weight: 800; font-size: clamp(2.8rem, 4.8vw, 4.8rem); line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .nums dt { order: 2; font-weight: 900; font-size: 1.15rem; margin-top: .9rem; line-height: 1.5; }
 
 /* ── 好，還要再更好 ── */
@@ -333,7 +332,8 @@ img { display: block; max-width: 100%; }
   .dr-media { height: 26rem; }
   .result { padding: 4rem 0 5rem; margin-bottom: 5.5rem; }
   .nums { grid-template-columns: 1fr; }
-  .nums > div, .nums > div:nth-child(2n + 1) { margin-left: 0; padding: 1.5rem 1.4rem 1.7rem; }
+  .nums > div { margin-left: 0; margin-top: calc(var(--b) * -1); padding: 1.5rem 1.4rem 1.7rem; }
+  .nums > div:first-child { margin-top: 0; }
   .reflect .panel { max-width: 18rem; }
   .disclaimer { padding: 0 1.25rem 3rem; }
 }
@@ -344,6 +344,11 @@ img { display: block; max-width: 100%; }
 .case-info .tags span { background: var(--ink); color: var(--bg); padding: 2px .75rem; font-size: .95rem; font-weight: 500; }
 .case-info .tags span:nth-child(odd) { transform: rotate(-1.5deg); }
 .case-info .tags span:nth-child(even) { transform: rotate(1deg); }
+
+/* 不如預期的機制 */
+.more .fail-h { margin-top: 1.4rem; }
+.more .feat.fail { margin: .8rem 0 1.8rem; }
+.more .feat.fail li { background: var(--pink); }
 
 /* 新粗獷主義：全站其他頁面與共用元件（接在 style.css、case.css 之後載入） */
 
