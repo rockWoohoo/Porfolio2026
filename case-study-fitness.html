@@ -60,6 +60,234 @@
     </div>
   </header>
 
+<style>
+/* 健身紀錄頁專用樣式（只在本頁生效） */
+.info .info-sm li { font-size: 1.05rem; }
+.info .info-sm p.role-main { font-size: 1.35rem; }
+.tldr { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+.tldr > div { border: var(--b) solid var(--ink); background: #fff; box-shadow: 8px 8px 0 var(--ink); padding: 1.3rem 1.6rem 1.6rem; }
+.tldr > div:nth-child(3) { background: var(--yellow); }
+.tldr > div:nth-child(4) { background: var(--mint); }
+.tldr h3 { display: inline-block; background: var(--ink); color: var(--bg); font-weight: 900; font-size: .95rem; padding: .05rem .8rem; margin-bottom: .8rem; letter-spacing: .06em; }
+.tldr p { font-weight: 700; font-size: 1.2rem; line-height: 1.7; }
+
+section.research, section.decisions, section.outcomes, section.pivot-sec { max-width: calc(48rem + 4rem); }
+.sec-head + .src-line { margin: -1.8rem 0 0; font-size: .95rem; color: #6f6b66; }
+.subhead { font-weight: 900; font-size: 1.5rem; line-height: 1.4; margin: 3.5rem 0 1.4rem; }
+.finding { margin-top: 1.4rem; font-size: 1.15rem; line-height: 1.85; }
+.research .statrow { margin-top: 1.6rem; }
+.zoom { max-width: 28rem; margin: 1.6rem auto 0; }
+.zoom > div { aspect-ratio: 750 / 280; overflow: hidden; border: var(--b) solid var(--ink); box-shadow: 8px 8px 0 var(--ink); }
+.zoom img { width: 100%; height: 100%; object-fit: cover; object-position: bottom; }
+.cap { margin-top: 1rem; font-weight: 700; font-size: .95rem; line-height: 1.6; }
+.goals { margin-top: 3.5rem; border: var(--b) solid var(--ink); background: #fff; box-shadow: 8px 8px 0 var(--ink); padding: 1.4rem 1.6rem 1.8rem; }
+.goals h3 { font-weight: 900; font-size: 1.1rem; }
+.goals .focus-tags { margin-top: .9rem; }
+.goals .focus-tags span:nth-child(4) { background: var(--blue); transform: rotate(1.2deg); }
+/* 四個方向桌機排成兩欄兩列（同台電頁） */
+@media (min-width: 901px) { .goals .focus-tags { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .goals .focus-tags span { text-align: center; } }
+
+.problem4.three { grid-template-columns: repeat(3, 1fr); }
+.limits p small { display: block; font-weight: 500; font-size: 1rem; line-height: 1.7; margin-top: .5rem; }
+
+.dec { margin-bottom: 7rem; }
+.dec.side { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 4rem; align-items: start; }
+.dec .dr-label { margin-bottom: 1rem; }
+.dec h3 { font-family: var(--display); font-weight: 800; font-size: clamp(1.7rem, 3vw, 2.5rem); line-height: 1.3; letter-spacing: .04em; margin-bottom: 1.6rem; text-wrap: balance; }
+.dec dl { display: grid; gap: 1.2rem; max-width: 52rem; }
+.dec dl > div { display: grid; grid-template-columns: 4.4rem 1fr; gap: 1rem; align-items: start; }
+.dec dt { border: var(--b) solid var(--ink); background: #fff; font-weight: 900; text-align: center; padding: .05rem 0; }
+.dec dd { font-size: 1.1rem; line-height: 1.85; }
+.dec dl > div.cost dt { background: var(--ink); color: var(--bg); }
+.dec dl > div.cost dd { border-left: 8px solid var(--ink); padding-left: 1rem; }
+.dec .compare { margin-top: 3rem; }
+.dec .flowcmp { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.stack { display: grid; gap: 1.6rem; justify-items: center; }
+.stack > img { width: 100%; max-width: 18rem; border: var(--b) solid var(--ink); box-shadow: 8px 8px 0 var(--ink); }
+
+/* 用戶旅程圖：桌機橫排並突破研究欄寬度，手機直排 */
+.jm { margin-top: 2.6rem; width: min(1336px, 100vw - 4rem); margin-left: calc(50% - min(668px, 50vw - 2rem)); }
+.jm figcaption { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; align-items: center; margin-bottom: 1.4rem; }
+.jm-note { font-size: .9rem; color: #6f6b66; }
+.jm-grid { list-style: none; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); border: var(--b) solid var(--ink); background: #fff; box-shadow: 8px 8px 0 var(--ink); }
+.jm-step { display: flex; flex-direction: column; border-left: 2px solid var(--ink); }
+.jm-step:first-child { border-left: 0; }
+.jm-name { background: var(--ink); color: var(--bg); text-align: center; font-weight: 900; padding: .6rem .3rem; line-height: 1.35; }
+.jm-name small { display: block; font-size: .72rem; font-weight: 500; opacity: .75; }
+.jm-step.key .jm-name { background: var(--yellow); color: var(--ink-text); }
+.jm-mood { position: relative; height: 12rem; border-bottom: 2px solid var(--ink); }
+.jm-mood svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.jm-mood polyline { fill: none; stroke: var(--ink); stroke-width: 3px; vector-effect: non-scaling-stroke; }
+.jm-mood b { position: absolute; left: 50%; transform: translate(-50%, -50%); width: 2.4rem; height: 2.4rem; border-radius: 50%; border: var(--b) solid var(--ink); display: grid; place-items: center; font-weight: 900; background: var(--yellow); }
+.jm-step.hi .jm-mood b { background: var(--mint); }
+.jm-step.lo .jm-mood b { background: var(--pink); }
+.jm-mood i { display: none; }
+.jm-step dl { padding: .8rem .7rem 1rem; font-size: .86rem; line-height: 1.65; }
+.jm-step dt { display: inline-block; font-weight: 900; font-size: .75rem; border: 2px solid var(--ink); padding: 0 .4rem; margin-bottom: .3rem; }
+.jm-step dd + dt { margin-top: .8rem; }
+@media (max-width: 900px) {
+  .jm { width: 100%; margin-left: 0; }
+  .jm-grid { grid-template-columns: 1fr; }
+  .jm-step { border-left: 0; border-top: var(--b) solid var(--ink); }
+  .jm-step:first-child { border-top: 0; }
+  .jm-name { text-align: left; padding: .5rem 1rem; display: flex; gap: .7rem; align-items: baseline; }
+  .jm-mood { height: auto; border-bottom: 0; display: flex; align-items: center; gap: .8rem; padding: .8rem 1rem 0; }
+  .jm-mood svg { display: none; }
+  .jm-mood b { position: static; transform: none; order: 2; flex: none; width: 2rem; height: 2rem; font-size: .9rem; }
+  .jm-mood i { display: block; height: .9rem; width: calc((100% - 3rem) * var(--v) / 10); border: 2px solid var(--ink); background: var(--yellow); }
+  .jm-step.hi .jm-mood i { background: var(--mint); }
+  .jm-step.lo .jm-mood i { background: var(--pink); }
+  .jm-step dl { padding: .8rem 1rem 1rem; font-size: .95rem; }
+}
+/* 背景段落：桌機左圖右文，圖片頂端對齊黑色大標；手機依序為標題、文字、圖片（同台電頁） */
+.bg-intro .bg-label { justify-self: start; display: inline-block; }
+.bg-intro .bg-text .sec-title { margin: 0 0 2rem; }
+.intro.bg-intro > .brandbox { padding-top: 2rem; }
+@media (min-width: 901px) {
+  .bg-intro { row-gap: 1.4rem; }
+  .bg-intro .bg-label { grid-column: 2; grid-row: 1; }
+  .bg-intro .bg-text { grid-column: 2; grid-row: 2; }
+  .bg-intro .brandbox { grid-column: 1; grid-row: 2; align-self: start; margin-top: 1.1rem; }
+}
+@media (max-width: 900px) {
+  .bg-intro { row-gap: 1.4rem; }
+  .bg-intro .brandbox { margin-top: 1rem; }
+}
+/* 決策 1：V2 區塊要明顯大於 V1 */
+.dec .compare { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 2rem; align-items: start; }
+.dec .compare .cmp:first-child .shotbox img { max-height: 22rem; }
+.dec .compare .cmp:last-child .shotbox { padding: 1rem; }
+.dec .compare .cmp:last-child .shotbox img { max-height: none; width: 100%; }
+@media (max-width: 900px) {
+  .dec .compare { grid-template-columns: 1fr; gap: 2.4rem; }
+  .dec .compare .cmp:first-child .shotbox { width: 70%; }
+  .dec .compare .cmp:first-child .shotbox img { max-height: 17rem; }
+  .dec .compare .cmp:last-child .shotbox { padding: .6rem; }
+}
+/* 圖說附註（用系統細體，避免多載一套字重） */
+.cap.fine, .cap .fine { font-family: "PingFang TC", "Microsoft JhengHei UI Light", "Noto Sans TC", sans-serif; font-weight: 300; font-size: .75rem; color: #6f6b66; }
+.cap .fine { display: block; margin-top: .2rem; }
+/* 兌換券轉向：前兩步是鋪陳（較小、較淡），第三步是重點 */
+.pv-from { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 1rem; align-items: stretch; }
+.pv-step { border: 2px solid var(--ink); background: #fff; padding: 1rem 1.2rem 1.2rem; }
+.pv-step.miss { background: var(--pink); }
+.pv-step h3 { font-weight: 900; font-size: 1.1rem; margin-bottom: .4rem; }
+.pv-step p { font-size: .95rem; line-height: 1.75; }
+.pv-arrow { align-self: center; font-weight: 900; font-size: 1.5rem; }
+.pv-down { text-align: center; font-weight: 900; font-size: 2.6rem; line-height: 1; margin: 1.2rem 0; }
+.pv-win { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.4rem; align-items: center; background: var(--mint); border: var(--b) solid var(--ink); box-shadow: 12px 12px 0 var(--ink); padding: 2.2rem 2rem 2.4rem; }
+.pv-text h3 { font-family: var(--display); font-weight: 800; font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.3; letter-spacing: .04em; margin-bottom: 1rem; }
+.pv-text p { font-size: 1.1rem; line-height: 1.85; }
+.pv-text .accent { background: #fff; }
+.pv-text .pv-num { margin-top: 1.6rem; border-top: var(--b) solid var(--ink); padding-top: 1rem; font-weight: 900; font-size: 1rem; }
+.pv-num b { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(2.8rem, 4.8vw, 4rem); line-height: 1.1; }
+.pv-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; align-items: start; }
+.pivot-sec > .cap { margin-top: 1.4rem; }
+@media (max-width: 900px) {
+  .pv-from { grid-template-columns: 1fr; gap: .4rem; }
+  .pv-arrow { justify-self: center; transform: rotate(90deg); }
+  .pv-win { grid-template-columns: 1fr; gap: 2rem; padding: 1.5rem 1.2rem 1.8rem; box-shadow: 8px 8px 0 var(--ink); }
+  .pv-shots { gap: 1rem; }
+}
+/* 手機：兩顆下載按鈕縮小、左右並排 */
+@media (max-width: 520px) {
+  .brandbox .badges { flex-wrap: nowrap; gap: .8rem; width: 100%; }
+  .brandbox .badges a { min-width: 0; padding: .2rem .25rem; box-shadow: 3px 3px 0 var(--ink); }
+  .brandbox .badges img { height: 2.1rem; width: auto; max-width: 100%; object-fit: contain; }
+}
+/* 英文版：決策欄標籤較長，欄寬加大 */
+@media (min-width: 901px) { html[lang="en"] .dec dl > div { grid-template-columns: 6.6rem 1fr; } }
+
+.pivot { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
+.pivot > div { border: var(--b) solid var(--ink); background: #fff; box-shadow: 8px 8px 0 var(--ink); padding: 1.4rem 1.5rem 1.6rem; }
+.pivot > div:nth-child(2) { background: var(--pink); }
+.pivot > div:nth-child(3) { background: var(--mint); }
+.pivot h3 { font-weight: 900; font-size: 1.35rem; margin-bottom: .6rem; line-height: 1.4; }
+.pivot p { line-height: 1.8; }
+
+.result .res-notes { margin-top: 2.4rem; display: grid; gap: .5rem; font-weight: 700; line-height: 1.7; }
+.result .res-notes li::before { content: "■ "; font-size: .6em; vertical-align: .15em; }
+.result .nums dd small { font-size: .42em; letter-spacing: .04em; margin: 0 .15em; }
+.result .nums.usage { margin-top: 1.6rem; }
+.result .nums.usage > div, .result .nums.usage > div:first-child, .result .nums.usage > div:nth-child(3) { background: #fff; }
+
+.shot-f img { width: 100%; border: var(--b) solid var(--ink); box-shadow: 8px 8px 0 var(--ink); }
+.shots2 { display: grid; grid-template-columns: repeat(2, minmax(0, 18rem)); gap: 4rem; justify-content: center; margin-top: 3rem; align-items: start; }
+.shots3 { display: grid; grid-template-columns: repeat(3, minmax(0, 18rem)); gap: 2rem; justify-content: center; margin-top: 3rem; align-items: start; }
+.tflow { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.8rem; margin-top: 2.6rem; align-items: start; }
+.tiers { display: grid; grid-template-columns: minmax(0, 21rem) minmax(0, 13rem); gap: 4rem; justify-content: center; align-items: start; margin-top: 2.4rem; }
+.tier-main img { width: 100%; filter: drop-shadow(10px 10px 0 var(--ink)); }
+.tier-main figcaption { text-align: center; }
+.tier-side { display: grid; gap: 1.2rem; }
+.tier-side figcaption { margin-top: .6rem; }
+.arts { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem; margin-top: 1.8rem; }
+.art-row { margin-top: .9rem; display: flex; justify-content: center; align-items: center; gap: 2rem; height: 15rem; padding: 1.4rem; background: #17161a; border: var(--b) solid var(--ink); box-shadow: 8px 8px 0 var(--ink); }
+.art-row img { max-height: 100%; max-width: 45%; width: auto; object-fit: contain; }
+@media (max-width: 900px) {
+  .shots2, .tflow { grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .tiers { grid-template-columns: 1fr; gap: 2rem; }
+  .tier-main { max-width: 16rem; justify-self: center; }
+  .tier-side { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+  .shots3 { grid-template-columns: minmax(0, 18rem); gap: 2rem; }
+  .arts { grid-template-columns: 1fr; }
+  .art-row { height: 12rem; gap: 1rem; }
+  .cap { font-size: .85rem; }
+}
+@media (max-width: 900px) {
+  .tldr, .dec.side, .pivot, .problem4.three { grid-template-columns: 1fr; gap: 1.6rem; }
+  .problem4.three { gap: 0; }
+  .problem4.three .p4 { margin-left: 0; margin-top: calc(var(--b) * -1); }
+  .dec { margin-bottom: 5rem; }
+  .dec dl > div { grid-template-columns: 1fr; gap: .5rem; }
+  .dec dt { justify-self: start; padding: .05rem 1rem; }
+  .dec .flowcmp { grid-template-columns: 1fr; }
+}
+
+.special-shot { max-width: 22rem; margin: 2.4rem auto 0; }
+/* 資訊架構與 Wireframe：次要素材，左右並排、整塊置中；兩張等高，用相同底色補滿 */
+.iawf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; max-width: 48rem; margin: 0 auto; }
+.iawf .figure { margin: 0; }
+.iawf .figure img { aspect-ratio: 3 / 2; width: 100%; object-fit: contain; background: #5b5b5b; box-shadow: 6px 6px 0 var(--ink); }
+@media (max-width: 900px) { .iawf { grid-template-columns: 1fr; gap: 1.8rem; } }
+.other { max-width: 40rem; margin: 0 auto; }
+.other .shots2 { margin-top: 1.8rem; }
+.other + .iawf { margin-top: 4.5rem; }
+.skip { display: grid; gap: .9rem; margin-top: 1.4rem; }
+.skip li { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; align-items: baseline; border: var(--b) solid var(--ink); background: #fff; box-shadow: 5px 5px 0 var(--ink); padding: .8rem 1.2rem; }
+.skip b { font-weight: 900; }
+.fixes { list-style: none; display: grid; gap: 1rem; margin-top: 1.6rem; counter-reset: fx; }
+.fixes li { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 1rem; align-items: stretch; }
+.fixes p { border: var(--b) solid var(--ink); background: var(--pink); padding: .8rem 1.1rem; line-height: 1.75; }
+.fixes p + i + p { background: var(--mint); }
+.fixes i { align-self: center; font-style: normal; font-weight: 900; font-size: 1.4rem; }
+.fixes small { display: block; font-weight: 900; font-size: .75rem; letter-spacing: .06em; margin-bottom: .2rem; }
+.bgphone img { display: block; max-height: 36rem; width: auto; max-width: 100%; margin: 0 auto; border: 10px solid var(--ink); border-radius: 2.6rem; box-shadow: 10px 10px 0 rgba(17,17,17,.9); }
+.intro.bg-intro > .bgphone { padding-top: 0; }
+section.aiw, section.fit-res { max-width: calc(48rem + 4rem); }
+@media (min-width: 901px) { .bg-intro .bgphone { grid-column: 1; grid-row: 2; margin-top: 1.1rem; } }
+@media (max-width: 900px) {
+  .skip li { grid-template-columns: 1fr; gap: .3rem; }
+  .fixes li { grid-template-columns: 1fr; gap: .3rem; }
+  .fixes i { justify-self: center; transform: rotate(90deg); }
+}
+/* 問題與修正：加上編號；手機版把同一組併成一張卡片，避免和上下組混在一起 */
+.fixes li { counter-increment: fx; }
+.fixes li > p:first-child small::after { content: " " counter(fx); }
+@media (max-width: 900px) {
+  .fixes { gap: 2.4rem; }
+  .fixes li { display: block; border: var(--b) solid var(--ink); box-shadow: 6px 6px 0 var(--ink); }
+  .fixes li > p { border: 0; padding: .9rem 1.1rem 1rem; }
+  .fixes li > p + i + p { border-top: var(--b) solid var(--ink); }
+  .fixes li > i { display: none; }
+  .fixes li > p + i + p small::before { content: "↓ "; }
+}
+/* 版本欄附註：小一點、細一點 */
+.info .rel-note { display: block; margin-top: .5rem; font-family: "PingFang TC", "Microsoft JhengHei UI Light", "Noto Sans TC", sans-serif; font-weight: 300; font-size: .85rem; color: #6f6b66; }
+/* 英文版：決策欄標籤較長，欄寬加大 */
+@media (min-width: 901px) { html[lang="en"] .dec dl > div { grid-template-columns: 6.6rem 1fr; } }
+/* 英文版手機：成效大字較長，允許換行並縮小 */
+@media (max-width: 900px) { html[lang="en"] .result .nums dd { white-space: normal; font-size: 2.4rem; } html[lang="en"] .result .nums > div { min-width: 0; } }
+</style>
 <main>
 
   <!-- Hero -->
@@ -74,46 +302,117 @@
       </div>
       <div class="cs-media">
         <img class="bg" src="assets/images/cs-fitness-bg.webp" alt="">
-        <img class="ph ph-side" src="assets/images/cs-fitness-hero-phone-1.webp" alt="">
+        <img class="ph ph-side" src="assets/images/cs-fitness-hero-side.webp" alt="">
         <img class="ph ph-main" src="assets/images/cs-fitness-hero-phone-2.webp" alt="健身紀錄 Web App">
       </div>
     </div>
   </section>
 
-  <!-- Role / Team / Release -->
+  <!-- 角色與範圍 -->
   <div class="info">
-    <div>
+    <div class="info-sm">
       <h2>Role</h2>
-      <p class="role-main">Product designer</p>
+      <p class="role-main">Product Designer</p>
+      <ul><li data-zh="IA 與 Wireframe" data-en="IA &amp; wireframes">IA 與 Wireframe</li><li data-zh="功能與流程決策" data-en="Feature and flow decisions">功能與流程決策</li><li data-zh="上線後驗收" data-en="Acceptance after release">上線後驗收</li></ul>
     </div>
-    <div>
+    <div class="info-sm">
       <h2>Team</h2>
-      <p>Claude code</p>
+      <ul><li data-zh="Product Designer × 1（我）" data-en="Product Designer × 1 (me)">Product Designer × 1（我）</li><li data-zh="Claude Code（開發）" data-en="Claude Code (development)">Claude Code（開發）</li></ul>
     </div>
-    <div>
+    <div class="info-sm">
       <h2>Release</h2>
-      <p>Personal Only</p>
+      <p>V1　2026/08<br>V14　2026/12<span class="rel-note" data-zh="持續更新中・僅個人使用" data-en="Still being updated · personal use only">持續更新中・僅個人使用</span></p>
     </div>
   </div>
   <div class="info-gap"></div>
 
-  <!-- Intro -->
   <section class="wrap sec">
-    <div class="intro">
-      <div>
-        <p class="note" style="display:inline-block">Intro</p>
-        <h2 class="sec-title" data-zh="健身紀錄 Web App" data-en="Fitness Tracker Web App">健身紀錄 Web App</h2>
-      </div>
-      <div>
-        <p data-zh="健身紀錄是一款能精細紀錄訓練內容的 Web app，以身體各大部位為根基，可以往下&lt;span class=&quot;accent&quot;&gt;自定義每個動作&lt;/span&gt;，分別記錄每次的&lt;span class=&quot;accent&quot;&gt;訓練組數、次數與重量&lt;/span&gt;，並額外設計了&lt;span class=&quot;accent&quot;&gt;『帶入』&lt;/span&gt;功能，&lt;span class=&quot;accent&quot;&gt;直接帶入上次訓練紀錄&lt;/span&gt;，只需依當次訓練內容進行細部修改，即可完成一天的紀錄。&lt;br&gt;在填寫紀錄同時也提供&lt;span class=&quot;accent&quot;&gt;組間休息計時器&lt;/span&gt;的功能，以突兀的大量留白跳窗進行視覺上的提醒，以確保不干擾耳機內的音樂播放。&lt;br&gt;同時也包含記錄體重/體脂、&lt;span class=&quot;accent&quot;&gt;日曆熱力圖&lt;/span&gt;與&lt;span class=&quot;accent&quot;&gt;資料輸出、與AI自動同步功能&lt;/span&gt;，以滿足我個人的完整訓練需求。" data-en="Fitness Tracker is a web app for precisely logging every workout detail. Built around major body parts, it lets you drill down to &lt;span class=&quot;accent&quot;&gt;customize each exercise&lt;/span&gt;, recording &lt;span class=&quot;accent&quot;&gt;sets, reps, and weight&lt;/span&gt; individually every time. A dedicated &lt;span class=&quot;accent&quot;&gt;‘Carry Over’&lt;/span&gt; feature &lt;span class=&quot;accent&quot;&gt;pulls in your last session’s data&lt;/span&gt; instantly, so you only need to tweak today’s numbers to finish a log.&lt;br&gt;While logging, it also offers a &lt;span class=&quot;accent&quot;&gt;rest timer between sets&lt;/span&gt; — a jarringly blank full-screen popup gives a visual cue without interrupting whatever&#x27;s playing through your headphones.&lt;br&gt;It also tracks body weight/fat percentage, a &lt;span class=&quot;accent&quot;&gt;calendar heatmap&lt;/span&gt;, and &lt;span class=&quot;accent&quot;&gt;data export and automatic AI sync&lt;/span&gt;, covering my full training needs.">健身紀錄是一款能精細紀錄訓練內容的 Web app，以身體各大部位為根基，可以往下<span class="accent">自定義每個動作</span>，分別記錄每次的<span class="accent">訓練組數、次數與重量</span>，並額外設計了<span class="accent">『帶入』</span>功能，<span class="accent">直接帶入上次訓練紀錄</span>，只需依當次訓練內容進行細部修改，即可完成一天的紀錄。<br>在填寫紀錄同時也提供<span class="accent">組間休息計時器</span>的功能，以突兀的大量留白跳窗進行視覺上的提醒，以確保不干擾耳機內的音樂播放。<br>同時也包含記錄體重/體脂、<span class="accent">日曆熱力圖</span>與<span class="accent">資料輸出、與AI自動同步功能</span>，以滿足我個人的完整訓練需求。</p>
-      </div>
+    <div class="sec-head"><h2 class="sec-title" data-zh="速覽" data-en="At a Glance">速覽</h2></div>
+    <div class="tldr">
+      <div><h3 data-zh="問題" data-en="Problem">問題</h3><p data-zh="邊練邊記很不順手；現成 App 要付費，功能又多到用不上。" data-en="Logging mid-workout was awkward, and existing apps were paid and packed with features I never use.">邊練邊記很不順手；現成 App 要付費，功能又多到用不上。</p></div>
+      <div><h3 data-zh="我的角色" data-en="My Role">我的角色</h3><p data-zh="使用者和決策者都是我。流程、畫面元件與編排由我拉 IA 和 Wireframe，開發交給 Claude Code，上線後由我&lt;span class=&quot;accent&quot;&gt;人工驗收&lt;/span&gt;。" data-en="I am both the user and the decision-maker. I drew the flows, components and layout as IA and wireframes, handed development to Claude Code, and &lt;span class=&quot;accent&quot;&gt;verify every release myself&lt;/span&gt;.">使用者和決策者都是我。流程、畫面元件與編排由我拉 IA 和 Wireframe，開發交給 Claude Code，上線後由我<span class="accent">人工驗收</span>。</p></div>
+      <div><h3 data-zh="關鍵決策" data-en="Key Decisions">關鍵決策</h3><p data-zh="只做一個人需要的功能；做成 PWA、後來加上雲端同步，以及可標記會影響訓練成效的特殊紀錄。" data-en="Build only what one person needs; ship as a PWA, add cloud sync later, and let me mark special days that affect training results.">只做一個人需要的功能；做成 PWA、後來加上雲端同步，以及可標記會影響訓練成效的特殊紀錄。</p></div>
+      <div><h3 data-zh="成果" data-en="Outcome">成果</h3><p data-zh="初版上線後每次訓練都用它記錄，完全取代原本的 Google Sheet；而 AI 教練已經能自動依紀錄資料，主動提出調整訓練與飲食的建議。" data-en="Since the first release I have logged every session with it, fully replacing my old Google Sheet; my AI coach now proactively suggests training and diet adjustments from the data.">初版上線後每次訓練都用它記錄，完全取代原本的 Google Sheet；而 AI 教練已經能自動依紀錄資料，主動提出調整訓練與飲食的建議。</p></div>
     </div>
   </section>
 
+  <section class="wrap sec">
+    <div class="intro bg-intro">
+      <p class="note bg-label" data-zh="背景" data-en="Background">背景</p>
+      <div class="bg-text">
+        <h2 class="sec-title" data-zh="健身紀錄&lt;br&gt;Web App" data-en="Fitness Tracker&lt;br&gt;Web App">健身紀錄<br>Web App</h2>
+        <p data-zh="雖然過去有過訓練經驗，但近年重新開始做體態管理後，我先請 Claude 扮演&lt;span class=&quot;accent&quot;&gt;健身教練&lt;/span&gt;，根據我的目標與訓練現況，建議飲食與訓練調整。要讓建議更準確，教練需要&lt;span class=&quot;accent&quot;&gt;質化和量化的資料&lt;/span&gt;當依據，訓練紀錄就得記得更細節與清楚。" data-en="I had trained before, but when I got back into managing my physique in recent years, I first asked Claude to act as my &lt;span class=&quot;accent&quot;&gt;personal trainer&lt;/span&gt;, suggesting diet and training changes based on my goals and current routine. For better advice the coach needs &lt;span class=&quot;accent&quot;&gt;qualitative and quantitative data&lt;/span&gt;, so my training log had to be more detailed and clear.">雖然過去有過訓練經驗，但近年重新開始做體態管理後，我先請 Claude 扮演<span class="accent">健身教練</span>，根據我的目標與訓練現況，建議飲食與訓練調整。要讓建議更準確，教練需要<span class="accent">質化和量化的資料</span>當依據，訓練紀錄就得記得更細節與清楚。</p>
+        <p data-zh="結構以身體部位為根基，往下自訂每個動作，記錄每次的組數、次數與重量；可以直接「帶入」上次紀錄再微調，也能記錄體重體脂、看日曆熱力圖、匯出資料（特殊情境會需要）。" data-en="It is built around body parts, with custom exercises under each, logging sets, reps and weight every time. I can &quot;carry over&quot; the last session and fine-tune it, and also record weight and body fat, view a calendar heatmap and export data (needed in special cases).">結構以身體部位為根基，往下自訂每個動作，記錄每次的組數、次數與重量；可以直接「帶入」上次紀錄再微調，也能記錄體重體脂、看日曆熱力圖、匯出資料（特殊情境會需要）。</p>
+      </div>
+      <div class="bgphone"><img src="assets/images/cs-fitness-home.webp" alt="健身紀錄首頁：各訓練部位與特殊紀錄" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="wrap sec research">
+    <div class="sec-head"><h2 class="sec-title" data-zh="研究與發現" data-en="Research &amp; Findings">研究與發現</h2></div>
+    <h3 class="subhead" data-zh="1. 現成的 App 不適合我" data-en="1. Existing apps didn&#x27;t suit me">1. 現成的 App 不適合我</h3>
+    <p class="finding" data-zh="看過 Strong、Hevy 等 App，常用功能有次數或時間限制，要付費；很多功能我用不到。" data-en="I looked at Strong, Hevy and others: key features are limited by count or time unless you pay, and many I don&#x27;t need.">看過 Strong、Hevy 等 App，常用功能有次數或時間限制，要付費；很多功能我用不到。</p>
+    <ul class="skip">
+      <li><b data-zh="社群" data-en="Social">社群</b><span data-zh="只有我一個人用，完全不需要。" data-en="I am the only user, so none of it is needed.">只有我一個人用，完全不需要。</span></li>
+      <li><b data-zh="計算器、肌肉分布" data-en="Calculators, muscle map">計算器、肌肉分布</b><span data-zh="交給 AI 處理。" data-en="Handled by AI.">交給 AI 處理。</span></li>
+      <li><b data-zh="動作庫" data-en="Exercise library">動作庫</b><span data-zh="我知道有哪些動作、怎麼做，多數時間做基礎的單一肌群訓練。" data-en="I know which exercises exist and how to do them; most of the time I do basic isolation work.">我知道有哪些動作、怎麼做，多數時間做基礎的單一肌群訓練。</span></li>
+      <li><b>Apple Watch</b><span data-zh="沒有也暫不打算買，我只看體組成的表現判斷進度。" data-en="I don&#x27;t have one and don&#x27;t plan to buy one; I judge progress by body composition.">沒有也暫不打算買，我只看體組成的表現判斷進度。</span></li>
+    </ul>
+    <h3 class="subhead" data-zh="2. 我的訓練方式" data-en="2. How I train">2. 我的訓練方式</h3>
+    <p class="finding" data-zh="一週五天循環訓練，加上固定的有氧和腹部。每個動作 3～4 組、10～12 下，最後多做一組&lt;span class=&quot;accent&quot;&gt;降重組&lt;/span&gt;，用較低負重降低受傷風險、做到力竭。所以每組的重量和次數要分開記，降重組也要獨立，才算得出完整的訓練量。" data-en="A five-day split plus regular cardio and abs. Each exercise is 3–4 sets of 10–12 reps, then one &lt;span class=&quot;accent&quot;&gt;drop set&lt;/span&gt; at a lighter load to lower injury risk and reach failure. So weight and reps are logged per set, with drop sets separate, to get the full training volume.">一週五天循環訓練，加上固定的有氧和腹部。每個動作 3～4 組、10～12 下，最後多做一組<span class="accent">降重組</span>，用較低負重降低受傷風險、做到力竭。所以每組的重量和次數要分開記，降重組也要獨立，才算得出完整的訓練量。</p>
+    <p class="finding" data-zh="組間需要倒數，避免休息太長或太短，而且&lt;span class=&quot;accent&quot;&gt;不能打斷耳機裡的音樂&lt;/span&gt;（這點對我的訓練節奏來說很重要）。" data-en="I need a countdown between sets so rest is neither too long nor too short, and it &lt;span class=&quot;accent&quot;&gt;must not interrupt the music in my headphones&lt;/span&gt; (this matters a lot to my training rhythm).">組間需要倒數，避免休息太長或太短，而且<span class="accent">不能打斷耳機裡的音樂</span>（這點對我的訓練節奏來說很重要）。</p>
+    <div class="goals">
+      <h3 data-zh="設計重點" data-en="Design Focus">設計重點</h3>
+      <div class="focus-tags"><span data-zh="根據部位紀錄" data-en="Log by body part">根據部位紀錄</span><span data-zh="組數次數分別計算" data-en="Sets and reps tracked separately">組數次數分別計算</span><span data-zh="降重組額外紀錄" data-en="Separate drop-set logging">降重組額外紀錄</span><span data-zh="組間休息計時" data-en="Rest timer between sets">組間休息計時</span></div>
+    </div>
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec-head"><h2 class="sec-title" data-zh="動手前先認清限制" data-en="Constraints Up Front">動手前先認清限制</h2></div>
+    <div class="problem4 three limits">
+      <div class="p4"><p data-zh="不想多花錢&lt;small&gt;不用付費 App，伺服器與資料庫也以不增加費用為前提。&lt;/small&gt;" data-en="No extra cost&lt;small&gt;No paid apps, and servers and databases must not add expense.&lt;/small&gt;">不想多花錢<small>不用付費 App，伺服器與資料庫也以不增加費用為前提。</small></p></div>
+      <div class="p4"><p data-zh="iOS 網頁 App 的限制&lt;small&gt;資源會被快取；切到別的 App 時，畫面上的程式會暫停。&lt;/small&gt;" data-en="iOS web app limits&lt;small&gt;Assets get cached, and scripts pause when you switch to another app.&lt;/small&gt;">iOS 網頁 App 的限制<small>資源會被快取；切到別的 App 時，畫面上的程式會暫停。</small></p></div>
+      <div class="p4"><p data-zh="只有一個使用者&lt;small&gt;不需要社群或多人功能，取捨完全以我的使用情境為準。&lt;/small&gt;" data-en="Only one user&lt;small&gt;No social or multi-user features; trade-offs follow my own use alone.&lt;/small&gt;">只有一個使用者<small>不需要社群或多人功能，取捨完全以我的使用情境為準。</small></p></div>
+    </div>
+  </section>
+
+  <section class="wrap decisions">
+    <div class="sec-head"><h2 class="sec-title" data-zh="三個關鍵決策" data-en="Three Key Decisions">三個關鍵決策</h2></div>
+    <article class="dec">
+      <p class="dr-label" data-zh="決策 1" data-en="Decision 1">決策 1</p>
+      <h3 data-zh="只做邊練邊記需要的事" data-en="Only What Logging Mid-Workout Needs">只做邊練邊記需要的事</h3>
+      <dl>
+        <div><dt data-zh="情境" data-en="Context">情境</dt><dd data-zh="原本用 Google Sheet 記錄，邊練邊記時在手機上很難操作。" data-en="I used to log in Google Sheets, which was hard to operate on a phone while training.">原本用 Google Sheet 記錄，邊練邊記時在手機上很難操作。</dd></div>
+        <div><dt data-zh="決定" data-en="Choice">決定</dt><dd data-zh="帶入上次紀錄再微調、輸入即儲存、降重組獨立記錄；休息結束用大面積彈窗提示，不發出聲音。" data-en="Carry over the last session and fine-tune, save as I type, log drop sets separately; when rest ends, a large pop-up alerts me without any sound.">帶入上次紀錄再微調、輸入即儲存、降重組獨立記錄；休息結束用大面積彈窗提示，不發出聲音。</dd></div>
+        <div class="cost"><dt data-zh="取捨" data-en="Trade-off">取捨</dt><dd data-zh="社群、動作庫、穿戴裝置連動都不做；計算器和肌肉分布交給 AI。" data-en="No social features, exercise library or wearable sync; calculators and muscle maps are left to AI.">社群、動作庫、穿戴裝置連動都不做；計算器和肌肉分布交給 AI。</dd></div>
+      </dl>
+    </article>
+    <article class="dec">
+      <p class="dr-label" data-zh="決策 2" data-en="Decision 2">決策 2</p>
+      <h3 data-zh="先存在手機，再加雲端同步" data-en="Local First, Cloud Sync Later">先存在手機，再加雲端同步</h3>
+      <dl>
+        <div><dt data-zh="情境" data-en="Context">情境</dt><dd data-zh="起初為了省費用，做成免上架的 PWA，資料只存在手機瀏覽器。" data-en="To save costs at first, it shipped as a PWA with no app store, keeping data only in the phone browser.">起初為了省費用，做成免上架的 PWA，資料只存在手機瀏覽器。</dd></div>
+        <div><dt data-zh="決定" data-en="Choice">決定</dt><dd data-zh="9 月加上雲端同步，讓手機、電腦和資料庫的資料一致，切換工具討論更方便，也不怕意外遺失。" data-en="In September I added cloud sync so phone, computer and database match, making it easier to discuss across tools and safer against accidental loss.">9 月加上雲端同步，讓手機、電腦和資料庫的資料一致，切換工具討論更方便，也不怕意外遺失。</dd></div>
+        <div class="cost"><dt data-zh="取捨" data-en="Trade-off">取捨</dt><dd data-zh="手機裡的資料仍是主要來源，離線或同步失敗時不影響訓練中的記錄。" data-en="The phone remains the primary source, so being offline or a failed sync never interrupts logging.">手機裡的資料仍是主要來源，離線或同步失敗時不影響訓練中的記錄。</dd></div>
+      </dl>
+    </article>
+    <article class="dec">
+      <p class="dr-label" data-zh="決策 3" data-en="Decision 3">決策 3</p>
+      <h3 data-zh="幫 AI 標出會影響訓練成效的日子" data-en="Flag the Days That Affect Training Results">幫 AI 標出會影響訓練成效的日子</h3>
+      <dl>
+        <div><dt data-zh="情境" data-en="Context">情境</dt><dd data-zh="生病、聚餐等特殊情況會影響訓練和飲食，只看數字容易誤判。" data-en="Illness, dinners out and other special situations affect training and diet, and numbers alone are easy to misread.">生病、聚餐等特殊情況會影響訓練和飲食，只看數字容易誤判。</dd></div>
+        <div><dt data-zh="決定" data-en="Choice">決定</dt><dd data-zh="首頁加入「特殊紀錄」，勾選標記當天的狀況，讓 AI 更準確判斷訓練進度。" data-en="A &quot;Special Record&quot; entry on the home screen lets me tick what happened that day, so AI can judge progress more accurately.">首頁加入「特殊紀錄」，勾選標記當天的狀況，讓 AI 更準確判斷訓練進度。</dd></div>
+        <div class="cost"><dt data-zh="取捨" data-en="Trade-off">取捨</dt><dd data-zh="刻意做到最簡單：沒有編輯步驟，勾選或取消當下就儲存。" data-en="Kept as simple as possible: no edit step, and ticking or unticking saves immediately.">刻意做到最簡單：沒有編輯步驟，勾選或取消當下就儲存。</dd></div>
+      </dl>
+      <div class="special-shot"><figure class="shot-f"><img src="assets/images/cs-fitness-special.webp" alt="特殊紀錄畫面中的聚餐與生病或受傷選項" loading="lazy"><figcaption class="cap" data-zh="勾選當下就儲存（畫面節錄）" data-en="Saved the moment it is ticked (cropped)">勾選當下就儲存（畫面節錄）</figcaption></figure></div>
+    </article>
+  </section>
+
+  <section class="wrap sec" style="padding-bottom:0"><div class="sec-head"><h2 class="sec-title" data-zh="設計成果" data-en="Design Outcomes">設計成果</h2></div></section>
   <!-- 兩條操作流程 -->
   <section class="wrap sec" style="padding-bottom:5rem">
     <div class="fpanel c-yellow">
-      <span class="tagline" data-zh="紀錄操作流程" data-en="Logging Flow">紀錄操作流程</span>
+      <span class="tagline" data-zh="紀錄操作流程" data-en="Logging flow">紀錄操作流程</span>
       <div class="steps">
         <span class="step" data-zh="選擇訓練部位" data-en="Select body part">選擇訓練部位</span><i class="step-dot"></i>
         <span class="step" data-zh="選擇訓練動作" data-en="Select exercise">選擇訓練動作</span><i class="step-dot"></i>
@@ -123,15 +422,15 @@
         <span class="step" data-zh="完成紀錄" data-en="Log complete">完成紀錄</span>
       </div>
       <div class="shots">
-        <img src="assets/images/cs-fitness-flow-record-1.webp" alt="紀錄操作流程截圖 1" loading="lazy">
+        <img src="assets/images/cs-fitness-home.webp" alt="紀錄操作流程截圖 1" loading="lazy">
         <img src="assets/images/cs-fitness-flow-record-mid.webp" alt="紀錄操作流程截圖 2" loading="lazy">
         <img src="assets/images/cs-fitness-flow-record-2.webp" alt="紀錄操作流程截圖 3" loading="lazy">
       </div>
     </div>
     <div class="fpanel c-mint">
-      <span class="tagline" data-zh="計時操作流程" data-en="Timer Flow">計時操作流程</span>
+      <span class="tagline" data-zh="計時操作流程" data-en="Timer flow">計時操作流程</span>
       <div class="steps">
-        <span class="step" data-zh="點擊『計時』" data-en="Tap &#x27;Timer&#x27;">點擊『計時』</span><i class="step-dot"></i>
+        <span class="step" data-zh="點擊『計時』" data-en="Tap &quot;Timer&quot;">點擊『計時』</span><i class="step-dot"></i>
         <span class="step" data-zh="進入倒數狀態" data-en="Countdown starts">進入倒數狀態</span><i class="step-dot"></i>
         <span class="step" data-zh="可提前終止" data-en="Can end early">可提前終止</span><i class="step-dot"></i>
         <span class="step" data-zh="終止時大跳窗提示" data-en="Full-screen alert on end">終止時大跳窗提示</span><i class="step-dot"></i>
@@ -145,120 +444,67 @@
     </div>
   </section>
 
-  <!-- Problem & Research -->
-  <section class="wrap sec">
-    <div class="text-col">
-      <div class="sec-head" style="flex-direction:column;align-items:flex-start">
-        <p class="note">Problem &amp; Research</p>
-        <h2 class="sec-title" data-zh="沒有一個看得懂，不如自己做一個" data-en="None of Them Made Sense, So I Built My Own">沒有一個看得懂，不如自己做一個</h2>
-      </div>
-      <p data-zh="開始認真進行體態管理後，先是請 Claude AI 扮演我的&lt;span class=&quot;accent&quot;&gt;健身教練&lt;/span&gt;，在飲食與訓練上給予執行計劃外，為了能讓成果更顯著，且&lt;span class=&quot;accent&quot;&gt;有質化與量化的資料&lt;/span&gt;可以讓健身教練 AI 作為後續調整或提供建議的依據，針對重量訓練就想要有更細緻的記錄方式。" data-en="When I got serious about body composition, I first had Claude AI act as my &lt;span class=&quot;accent&quot;&gt;personal trainer&lt;/span&gt;, laying out diet and training plans. To make progress more visible — and to give that AI trainer &lt;span class=&quot;accent&quot;&gt;both qualitative and quantitative data&lt;/span&gt; to base future adjustments and advice on — I wanted a much more granular way to log strength training.">開始認真進行體態管理後，先是請 Claude AI 扮演我的<span class="accent">健身教練</span>，在飲食與訓練上給予執行計劃外，為了能讓成果更顯著，且<span class="accent">有質化與量化的資料</span>可以讓健身教練 AI 作為後續調整或提供建議的依據，針對重量訓練就想要有更細緻的記錄方式。</p>
-      <p data-zh="但市面上多數的健身app普遍存在幾個問題，因此即使已經存在眾多健身app，我還是決定設計一套專屬於我自己的健身紀錄軟體。" data-en="But most fitness apps on the market share a handful of common problems — so even with plenty of options already out there, I decided to design a fitness-tracking tool built entirely for myself.">但市面上多數的健身app普遍存在幾個問題，因此即使已經存在眾多健身app，我還是決定設計一套專屬於我自己的健身紀錄軟體。</p>
-    </div>
-    <div class="problem4">
-      <div class="p4"><div class="chip-icon"><img src="assets/images/icon-window-restore.svg" alt=""></div><p data-zh="功能過多介面繁雜" data-en="Too many features, cluttered UI">功能過多介面繁雜</p></div>
-      <div class="p4"><div class="chip-icon"><img src="assets/images/icon-money-bill-wave.svg" alt=""></div><p data-zh="需年費或月費" data-en="Requires annual/monthly fees">需年費或月費</p></div>
-      <div class="p4"><div class="chip-icon"><img src="assets/images/icon-wpforms.svg" alt=""></div><p data-zh="資料匯出較麻煩" data-en="Data export is a hassle">資料匯出較麻煩</p></div>
-      <div class="p4"><div class="chip-icon"><img src="assets/images/icon-user-alt.svg" alt=""></div><p data-zh="操作流程不符需求" data-en="Workflow doesn&#x27;t fit my needs">操作流程不符需求</p></div>
-    </div>
-  </section>
 
-  <!-- How -->
   <section class="wrap sec">
-    <div class="text-col">
-      <div class="sec-head" style="flex-direction:column;align-items:flex-start">
-        <p class="note">How</p>
-        <h2 class="sec-title" data-zh="對於自己，我的&lt;span class=&quot;accent&quot;&gt;訓練方式與流程&lt;/span&gt;是如何？" data-en="What Does My Own &lt;span class=&quot;accent&quot;&gt;Training Routine and Flow&lt;/span&gt; Actually Look Like?">對於自己，我的<span class="accent">訓練方式與流程</span>是如何？</h2>
-      </div>
-      <p data-zh="除了一週五天的循環式訓練，還有常態性的有氧與腹部訓練。&lt;br&gt;每個動作會有 3~4 組，10~12 下，另外再多加一組&lt;span class=&quot;accent&quot;&gt;『降重組』&lt;/span&gt;，藉由較低的負重減少受傷的風險，並且完整達到力竭。" data-en="On top of a five-day weekly training cycle, I also do regular cardio and core work.&lt;br&gt;Each exercise gets 3–4 sets of 10–12 reps, plus one extra &lt;span class=&quot;accent&quot;&gt;&#x27;drop set&#x27;&lt;/span&gt; at a lower weight — lowering injury risk while still training to full fatigue.">除了一週五天的循環式訓練，還有常態性的有氧與腹部訓練。<br>每個動作會有 3~4 組，10~12 下，另外再多加一組<span class="accent">『降重組』</span>，藉由較低的負重減少受傷的風險，並且完整達到力竭。</p>
-      <p data-zh="因此隨著每天的狀態不同，或是訓練計劃的調整，我希望能&lt;span class=&quot;accent&quot;&gt;精確的分別計算每組的重量與次數&lt;/span&gt;，並將&lt;span class=&quot;accent&quot;&gt;降重組獨立&lt;/span&gt;出來紀錄，由此得到最完整的訓練量（Volume）數據。" data-en="Since my condition varies day to day, and plans get adjusted, I wanted to &lt;span class=&quot;accent&quot;&gt;precisely track the weight and reps of every set individually&lt;/span&gt; and &lt;span class=&quot;accent&quot;&gt;log drop sets separately&lt;/span&gt; — giving me the most complete training volume data possible.">因此隨著每天的狀態不同，或是訓練計劃的調整，我希望能<span class="accent">精確的分別計算每組的重量與次數</span>，並將<span class="accent">降重組獨立</span>出來紀錄，由此得到最完整的訓練量（Volume）數據。</p>
-      <p data-zh="而針對聚餐、生病或受傷、飲酒等特殊情境，也有&lt;span class=&quot;accent&quot;&gt;質化選項&lt;/span&gt;來記錄，以利 AI 能同時&lt;span class=&quot;accent&quot;&gt;與量化數據做比對&lt;/span&gt;。" data-en="For special situations like social dinners, illness or injury, or drinking, there are also &lt;span class=&quot;accent&quot;&gt;qualitative options&lt;/span&gt; for logging, so the AI can &lt;span class=&quot;accent&quot;&gt;cross-reference them with the quantitative data&lt;/span&gt;.">而針對聚餐、生病或受傷、飲酒等特殊情境，也有<span class="accent">質化選項</span>來記錄，以利 AI 能同時<span class="accent">與量化數據做比對</span>。</p>
-      <p data-zh="此外，在每組訓練的中間，需要一個&lt;span class=&quot;accent&quot;&gt;倒數工具&lt;/span&gt;，避免休息時間過長或過短，同時&lt;span class=&quot;accent&quot;&gt;不干擾到耳機裡音樂的播放&lt;/span&gt;（音樂不中斷對我來說很重要）。" data-en="On top of that, between sets I need a &lt;span class=&quot;accent&quot;&gt;countdown tool&lt;/span&gt; to keep rest periods from running too long or too short, without &lt;span class=&quot;accent&quot;&gt;interrupting whatever&#x27;s playing through my headphones&lt;/span&gt; (uninterrupted music matters a lot to me).">此外，在每組訓練的中間，需要一個<span class="accent">倒數工具</span>，避免休息時間過長或過短，同時<span class="accent">不干擾到耳機裡音樂的播放</span>（音樂不中斷對我來說很重要）。</p>
+    <div class="other">
+      <span class="tagline" data-zh="其他功能畫面" data-en="Other screens">其他功能畫面</span>
+      <div class="shots2"><figure class="shot-f"><img src="assets/images/cs-fitness-heatmap.webp" alt="日曆熱力圖與輸出畫面" loading="lazy"><figcaption class="cap" data-zh="日曆熱力圖：分出多部位、單一部位與無訓練" data-en="Calendar heatmap: multi-part, single-part and rest days">日曆熱力圖：分出多部位、單一部位與無訓練</figcaption></figure><figure class="shot-f"><img src="assets/images/cs-fitness-body.webp" alt="體重體脂紀錄畫面" loading="lazy"><figcaption class="cap" data-zh="體重與體脂紀錄" data-en="Weight and body fat log">體重與體脂紀錄</figcaption></figure></div>
     </div>
-  </section>
-
-  <!-- 設計重點 -->
-  <section class="wrap sec" style="padding-bottom:7rem">
-    <div class="sec-head"><h2 class="sec-title" data-zh="設計重點" data-en="Design Focus">設計重點</h2></div>
-    <div class="pills">
-      <span data-zh="根據部位紀錄" data-en="Log by body part">根據部位紀錄</span><span data-zh="組數次數分別計算" data-en="Track sets &amp; reps separately">組數次數分別計算</span><span data-zh="降重組額外紀錄" data-en="Separate drop-set logging">降重組額外紀錄</span><span data-zh="組間休息計時" data-en="Rest timer between sets">組間休息計時</span>
-    </div>
-  </section>
-
-  <!-- Start from scratch -->
-  <section class="wrap sec">
-    <div class="text-col">
-      <div class="sec-head" style="flex-direction:column;align-items:flex-start">
-        <p class="note">Start from scratch</p>
-        <h2 class="sec-title" data-zh="工人智慧先行，AI 只是輔助" data-en="Human Intelligence First, AI as Assistant">工人智慧先行，AI 只是輔助</h2>
-      </div>
-      <p data-zh="在功能與流程構思期間，腦中已經有了產品介面與操作動線的雛形，因此直接進入&lt;span class=&quot;accent&quot;&gt;資訊架構設計環節&lt;/span&gt;。&lt;br&gt;一邊想著自己實際的&lt;span class=&quot;accent&quot;&gt;使用情境&lt;/span&gt;，一邊&lt;span class=&quot;accent&quot;&gt;跟AI討論哪些欄位&lt;/span&gt;能更有助於未來的分析，以此盤點畫面上的每個欄位以及操作方式" data-en="While working through features and flow, I already had a rough shape of the interface and interaction paths in mind, so I went straight into &lt;span class=&quot;accent&quot;&gt;information architecture design&lt;/span&gt;.&lt;br&gt;While picturing my own &lt;span class=&quot;accent&quot;&gt;actual use case&lt;/span&gt;, I &lt;span class=&quot;accent&quot;&gt;discussed with AI which fields&lt;/span&gt; would be most useful for future analysis — mapping out every field and interaction on screen along the way">在功能與流程構思期間，腦中已經有了產品介面與操作動線的雛形，因此直接進入<span class="accent">資訊架構設計環節</span>。<br>一邊想著自己實際的<span class="accent">使用情境</span>，一邊<span class="accent">跟AI討論哪些欄位</span>能更有助於未來的分析，以此盤點畫面上的每個欄位以及操作方式</p>
-    </div>
+    <div class="iawf">
     <div class="figure">
-      <span class="tagline" data-zh="資訊架構示意畫面" data-en="IA Sketch">資訊架構示意畫面</span>
+      <span class="tagline" data-zh="資訊架構示意畫面" data-en="Information architecture">資訊架構示意畫面</span>
       <img src="assets/images/cs-fitness-ia.webp" alt="資訊架構示意畫面" loading="lazy">
     </div>
-    <div class="text-col">
-      <p data-zh="當所有欄位與重點功能皆思考完整後，為了確保後續AI產出的內容與我腦中所想的產品樣貌能&lt;span class=&quot;accent&quot;&gt;準確對齊&lt;/span&gt;，我依然使&lt;span class=&quot;accent&quot;&gt;用Figma進行Wireframe的設計&lt;/span&gt;，並將每個欄位、判斷、輸入指令、功能內容以及不同狀態、頁面排版等完整產出，且&lt;span class=&quot;accent&quot;&gt;留下明確的頁面編碼，以利後續與AI溝通&lt;/span&gt;。" data-en="Once every field and key feature was fully thought through, to make sure what AI would later produce &lt;span class=&quot;accent&quot;&gt;accurately matched&lt;/span&gt; the product I had in mind, I still &lt;span class=&quot;accent&quot;&gt;built the wireframe in Figma&lt;/span&gt; — laying out every field, condition, input prompt, feature, state, and page layout in full, and &lt;span class=&quot;accent&quot;&gt;leaving clear page IDs to make talking to AI easier later on&lt;/span&gt;.">當所有欄位與重點功能皆思考完整後，為了確保後續AI產出的內容與我腦中所想的產品樣貌能<span class="accent">準確對齊</span>，我依然使<span class="accent">用Figma進行Wireframe的設計</span>，並將每個欄位、判斷、輸入指令、功能內容以及不同狀態、頁面排版等完整產出，且<span class="accent">留下明確的頁面編碼，以利後續與AI溝通</span>。</p>
-    </div>
     <div class="figure">
-      <span class="tagline" data-zh="Wireframe 示意畫面" data-en="Wireframe Sketch">Wireframe 示意畫面</span>
+      <span class="tagline" data-zh="Wireframe 示意畫面" data-en="Wireframes">Wireframe 示意畫面</span>
       <img src="assets/images/cs-fitness-wireframe.webp" alt="Wireframe 示意畫面" loading="lazy">
     </div>
-  </section>
-
-  <!-- Vibe coding -->
-  <section class="wrap sec">
-    <div class="text-col">
-      <div class="sec-head" style="flex-direction:column;align-items:flex-start">
-        <p class="note">Vibe coding</p>
-        <h2 class="sec-title" data-zh="人工智慧登場&lt;br&gt;開發事前規劃、視覺與實際開發" data-en="Enter AI&lt;br&gt;Pre-Dev Planning, Visuals, and the Actual Build">人工智慧登場<br>開發事前規劃、視覺與實際開發</h2>
-      </div>
-      <p data-zh="感謝&lt;span class=&quot;accent&quot;&gt;Figma MCP&lt;/span&gt;，可以讓 Claude code 直接讀取 Figma 的頁面與內容。&lt;br&gt;可以很即時的跟AI 討論以目前的設計是否涵蓋&lt;span class=&quot;accent&quot;&gt;所有情境&lt;/span&gt;、是否有其他能&lt;span class=&quot;accent&quot;&gt;最佳化AI分析&lt;/span&gt;的方式，並同時請AI&lt;span class=&quot;accent&quot;&gt;即時調整&lt;/span&gt;Wireframe，並&lt;span class=&quot;accent&quot;&gt;同步還原&lt;/span&gt;到資訊架構文件中，以利後續改版討論使用。" data-en="Thanks to &lt;span class=&quot;accent&quot;&gt;Figma MCP&lt;/span&gt;, Claude Code can read Figma pages and content directly.&lt;br&gt;I can discuss with AI in real time whether the current design covers &lt;span class=&quot;accent&quot;&gt;every scenario&lt;/span&gt; and whether there are other ways to &lt;span class=&quot;accent&quot;&gt;optimize AI analysis&lt;/span&gt;, and have AI &lt;span class=&quot;accent&quot;&gt;adjust the wireframe on the spot&lt;/span&gt; and &lt;span class=&quot;accent&quot;&gt;sync the changes back&lt;/span&gt; into the information architecture document for later redesign discussions.">感謝<span class="accent">Figma MCP</span>，可以讓 Claude code 直接讀取 Figma 的頁面與內容。<br>可以很即時的跟AI 討論以目前的設計是否涵蓋<span class="accent">所有情境</span>、是否有其他能<span class="accent">最佳化AI分析</span>的方式，並同時請AI<span class="accent">即時調整</span>Wireframe，並<span class="accent">同步還原</span>到資訊架構文件中，以利後續改版討論使用。</p>
-      <p data-zh="程式開發環節開始前，先請 AI 提出有&lt;span class=&quot;accent&quot;&gt;是否有標示不清的問題，逐一確認&lt;/span&gt;以排除幻覺、超譯或是不需要的小驚喜，確保能完整還原 WF 上的所有內容。&lt;br&gt;一切到位後，即由AI進行開發、&lt;span class=&quot;accent&quot;&gt;提出建議與實作方式討論&lt;/span&gt;、驗證與細部修正。例如伺服器建置、資料串接的方式、*參照的UI範本等&lt;br&gt;鑑於WF的完整性與功能簡潔，初版即完整還原約90%的內容，後續僅剩一些字體大小、icon的UI細部調整。&lt;br&gt;整個專案&lt;span class=&quot;accent&quot;&gt;從發想到 V1.0版產出，僅耗時約4個小時&lt;/span&gt;。" data-en="Before development starts, I have AI &lt;span class=&quot;accent&quot;&gt;flag anything that is unclear in the annotations, and we confirm each item one by one&lt;/span&gt; to rule out hallucinations, over-interpretation, or unwanted little &#x27;surprises,&#x27; making sure everything on the WF gets fully restored.&lt;br&gt;Once everything is in place, AI handles development, &lt;span class=&quot;accent&quot;&gt;proposes suggestions and we discuss how to implement them&lt;/span&gt;, then verification and fine-tuning — for example server setup, how to connect data, and the referenced UI templates.&lt;br&gt;Given how complete and simple the WF was, the first build already restored about 90% of the content — what remained was just some font-size and icon touch-ups in the UI.&lt;br&gt;The whole project, &lt;span class=&quot;accent&quot;&gt;from idea to V1.0, took only about 4 hours&lt;/span&gt;.">程式開發環節開始前，先請 AI 提出有<span class="accent">是否有標示不清的問題，逐一確認</span>以排除幻覺、超譯或是不需要的小驚喜，確保能完整還原 WF 上的所有內容。<br>一切到位後，即由AI進行開發、<span class="accent">提出建議與實作方式討論</span>、驗證與細部修正。例如伺服器建置、資料串接的方式、*參照的UI範本等<br>鑑於WF的完整性與功能簡潔，初版即完整還原約90%的內容，後續僅剩一些字體大小、icon的UI細部調整。<br>整個專案<span class="accent">從發想到 V1.0版產出，僅耗時約4個小時</span>。</p>
-      <p class="note-line" data-zh="＊註：此產品僅個人使用，因此請AI找了幾款喜歡的視覺元素與風格做挑選，以簡潔易讀為原則即可。" data-en="*Note: This product is for personal use only, so I had AI find a few visual styles and elements I liked to choose from, prioritizing clarity and readability.">＊註：此產品僅個人使用，因此請AI找了幾款喜歡的視覺元素與風格做挑選，以簡潔易讀為原則即可。</p>
-    </div>
-    <div class="tech">
-      <div><h3>Web app （PWA）</h3><p data-zh="更新及時，可加到桌面滿版顯示，且免上架" data-en="Instant updates, adds to the home screen full-bleed, no app store submission needed">更新及時，可加到桌面滿版顯示，且免上架</p></div>
-      <div><h3>Local Storage</h3><p data-zh="考量費用與安全性，不另開server 處理" data-en="No dedicated server, for cost and security reasons">考量費用與安全性，不另開server 處理</p></div>
-      <div><h3 data-zh="版本更新自帶版號" data-en="Version-tagged updates">版本更新自帶版號</h3><p data-zh="iOS WebKit 會依 URL 快取資源，每次改動都會自動 bump" data-en="iOS WebKit caches assets by URL, so the version number auto-bumps with every change">iOS WebKit 會依 URL 快取資源，每次改動都會自動 bump</p></div>
     </div>
   </section>
 
-  <!-- Refine -->
-  <section class="wrap sec">
-    <div class="text-col">
-      <div class="sec-head" style="flex-direction:column;align-items:flex-start">
-        <p class="note">Refine</p>
-        <h2 class="sec-title" data-zh="白老鼠是我&lt;br&gt;實際進入情境中做測試並優化" data-en="I&#x27;m My Own Guinea Pig&lt;br&gt;Testing and Refining in the Real Situation">白老鼠是我<br>實際進入情境中做測試並優化</h2>
-      </div>
-      <p data-zh="V1.0 完成的隔天即到健身房進行&lt;span class=&quot;accent&quot;&gt;實地測試&lt;/span&gt;，絕大多數使用流程都在預想範圍內。&lt;br&gt;但同時也發現，在剛訓練完的&lt;span class=&quot;accent&quot;&gt;疲憊狀態&lt;/span&gt;時，部分的&lt;span class=&quot;accent&quot;&gt;按鈕點擊範圍過小&lt;/span&gt;，需要額外調大，操作上會更方便&lt;br&gt;以此為開端，每次使用時遇到小問題就會即時請AI協助修正，一直到&lt;span class=&quot;accent&quot;&gt;目前的V8版本&lt;/span&gt;，已經成為我每次訓練時必備的軟體了。" data-en="The day after finishing V1.0, I took it straight to the gym for &lt;span class=&quot;accent&quot;&gt;real-world testing&lt;/span&gt; — most of the flow worked as expected.&lt;br&gt;But I also found that when &lt;span class=&quot;accent&quot;&gt;exhausted right after a workout&lt;/span&gt;, some &lt;span class=&quot;accent&quot;&gt;tap targets were too small&lt;/span&gt; and needed to be enlarged for easier use.&lt;br&gt;That set the pattern: whenever a small issue came up in real use, I&#x27;d have AI fix it right away — all the way to &lt;span class=&quot;accent&quot;&gt;the current V8&lt;/span&gt;, which has become a tool I can&#x27;t train without.">V1.0 完成的隔天即到健身房進行<span class="accent">實地測試</span>，絕大多數使用流程都在預想範圍內。<br>但同時也發現，在剛訓練完的<span class="accent">疲憊狀態</span>時，部分的<span class="accent">按鈕點擊範圍過小</span>，需要額外調大，操作上會更方便<br>以此為開端，每次使用時遇到小問題就會即時請AI協助修正，一直到<span class="accent">目前的V8版本</span>，已經成為我每次訓練時必備的軟體了。</p>
+  <section class="wrap sec aiw">
+    <div class="sec-head"><h2 class="sec-title" data-zh="和 AI 怎麼分工" data-en="Working with AI">和 AI 怎麼分工</h2></div>
+    <h3 class="subhead" data-zh="我決定骨架，AI 補完與實作" data-en="I Set the Skeleton, AI Fills In and Builds">我決定骨架，AI 補完與實作</h3>
+    <p class="finding" data-zh="&lt;span class=&quot;accent&quot;&gt;主要流程、畫面元件與編排&lt;/span&gt;，先由我拉出 IA 和 Wireframe，再透過 &lt;span class=&quot;accent&quot;&gt;Figma MCP&lt;/span&gt; 讓 Claude Code 讀取，補足&lt;span class=&quot;accent&quot;&gt;其他畫面和狀態&lt;/span&gt;後才開始開發。開發前先請 AI 提出標示不清的地方逐一確認。目標是要讓操作流程與手順 &lt;span class=&quot;accent&quot;&gt;100% 符合我的習慣&lt;/span&gt;。UI 只交代基本原則，交給 AI 發揮。" data-en="&lt;span class=&quot;accent&quot;&gt;Main flows, components and layout&lt;/span&gt; came from my IA and wireframes first. Claude Code read them through &lt;span class=&quot;accent&quot;&gt;Figma MCP&lt;/span&gt;, filled in &lt;span class=&quot;accent&quot;&gt;other screens and states&lt;/span&gt;, then started development, after first listing anything unclear for us to confirm one by one. The goal was for the flow and motions to &lt;span class=&quot;accent&quot;&gt;match my habits 100%&lt;/span&gt;. For UI I only gave basic principles and let AI run with it."><span class="accent">主要流程、畫面元件與編排</span>，先由我拉出 IA 和 Wireframe，再透過 <span class="accent">Figma MCP</span> 讓 Claude Code 讀取，補足<span class="accent">其他畫面和狀態</span>後才開始開發。開發前先請 AI 提出標示不清的地方逐一確認。目標是要讓操作流程與手順 <span class="accent">100% 符合我的習慣</span>。UI 只交代基本原則，交給 AI 發揮。</p>
+    <p class="finding" data-zh="每版上線後，先由 AI 用本機瀏覽器測一次，推出版本後再由我人工確認。&lt;span class=&quot;accent&quot;&gt;初版就還原了約 90%&lt;/span&gt;，從發想、設計到 V1.0 上線可使用，約 4 小時。" data-en="After each release, AI first tests in a local browser, and once published I check it myself. &lt;span class=&quot;accent&quot;&gt;The first version already matched about 90%&lt;/span&gt;; from idea and design to a usable V1.0 took about 4 hours.">每版上線後，先由 AI 用本機瀏覽器測一次，推出版本後再由我人工確認。<span class="accent">初版就還原了約 90%</span>，從發想、設計到 V1.0 上線可使用，約 4 小時。</p>
+    <h3 class="subhead" data-zh="AI 沒抓到、我實際用才發現的問題" data-en="Problems AI Missed and I Found in Use">AI 沒抓到、我實際用才發現的問題</h3>
+    <p class="finding" data-zh="V1 完成隔天就到健身房實測，多數流程符合預期。以下是我實際操作時發現的問題，回家就立刻用文字描述，請 AI 修正。" data-en="The day after V1 I took it to the gym, and most flows behaved as expected. These are problems I found using it; as soon as I got home I described them in words and asked AI to fix them.">V1 完成隔天就到健身房實測，多數流程符合預期。以下是我實際操作時發現的問題，回家就立刻用文字描述，請 AI 修正。</p>
+    <ol class="fixes"><li><p data-zh="&lt;small&gt;問題&lt;/small&gt;改版後手機看不到任何變化，強制關閉 App 重開也一樣。" data-en="&lt;small&gt;Issue&lt;/small&gt;Updates never appeared on the phone, even after force-quitting and reopening."><small>問題</small>改版後手機看不到任何變化，強制關閉 App 重開也一樣。</p><i aria-hidden="true">→</i><p data-zh="&lt;small&gt;修正方式&lt;/small&gt;資源加上版號，並做出下拉更新；之後每一版都用下拉更新取得。" data-en="&lt;small&gt;Fix&lt;/small&gt;Added version numbers to assets and a pull-to-refresh; every later release is picked up that way."><small>修正方式</small>資源加上版號，並做出下拉更新；之後每一版都用下拉更新取得。</p></li><li><p data-zh="&lt;small&gt;問題&lt;/small&gt;手機上長按想拖曳排序，結果變成選取文字。" data-en="&lt;small&gt;Issue&lt;/small&gt;Long-pressing to drag and reorder selected text instead."><small>問題</small>手機上長按想拖曳排序，結果變成選取文字。</p><i aria-hidden="true">→</i><p data-zh="&lt;small&gt;修正方式&lt;/small&gt;改成觸控長按拖曳，並關掉系統的文字選取選單。" data-en="&lt;small&gt;Fix&lt;/small&gt;Switched to touch-based long-press dragging and turned off the system selection menu."><small>修正方式</small>改成觸控長按拖曳，並關掉系統的文字選取選單。</p></li><li><p data-zh="&lt;small&gt;問題&lt;/small&gt;休息時切到 Spotify 換歌單或回訊息，回來秒數沒有減少，計時器失去意義。" data-en="&lt;small&gt;Issue&lt;/small&gt;Switching to Spotify or replying to a message during rest, the countdown hadn&#x27;t moved when I came back, making the timer useless."><small>問題</small>休息時切到 Spotify 換歌單或回訊息，回來秒數沒有減少，計時器失去意義。</p><i aria-hidden="true">→</i><p data-zh="&lt;small&gt;修正方式&lt;/small&gt;改用結束時間推算剩餘秒數，切到別的 App 也持續計時。" data-en="&lt;small&gt;Fix&lt;/small&gt;Remaining time is now derived from the end time, so it keeps counting across apps."><small>修正方式</small>改用結束時間推算剩餘秒數，切到別的 App 也持續計時。</p></li><li><p data-zh="&lt;small&gt;問題&lt;/small&gt;日期被寫死，打開時不是當天。" data-en="&lt;small&gt;Issue&lt;/small&gt;The date was hard-coded, so it didn&#x27;t open on today."><small>問題</small>日期被寫死，打開時不是當天。</p><i aria-hidden="true">→</i><p data-zh="&lt;small&gt;修正方式&lt;/small&gt;改為讀取裝置時間。" data-en="&lt;small&gt;Fix&lt;/small&gt;It now reads the device time."><small>修正方式</small>改為讀取裝置時間。</p></li><li><p data-zh="&lt;small&gt;問題&lt;/small&gt;備註欄一離開，偶爾跳回上一頁。" data-en="&lt;small&gt;Issue&lt;/small&gt;Leaving the note field sometimes jumped back a page."><small>問題</small>備註欄一離開，偶爾跳回上一頁。</p><i aria-hidden="true">→</i><p data-zh="&lt;small&gt;修正方式&lt;/small&gt;固定畫面高度，避免鍵盤收起時版面跳動；離開欄位就寫入。" data-en="&lt;small&gt;Fix&lt;/small&gt;Fixed the screen height so closing the keyboard no longer shifts the layout; leaving the field saves it."><small>修正方式</small>固定畫面高度，避免鍵盤收起時版面跳動；離開欄位就寫入。</p></li><li><p data-zh="&lt;small&gt;問題&lt;/small&gt;剛練完很累時，部分按鈕太小不好按。" data-en="&lt;small&gt;Issue&lt;/small&gt;Exhausted after training, some buttons were too small to hit."><small>問題</small>剛練完很累時，部分按鈕太小不好按。</p><i aria-hidden="true">→</i><p data-zh="&lt;small&gt;修正方式&lt;/small&gt;加大按鈕的點擊範圍。" data-en="&lt;small&gt;Fix&lt;/small&gt;Enlarged the tap areas."><small>修正方式</small>加大按鈕的點擊範圍。</p></li></ol>
+    <h3 class="subhead" data-zh="AI 提醒過、我一開始沒採納" data-en="What AI Flagged and I First Skipped">AI 提醒過、我一開始沒採納</h3>
+    <p class="finding" data-zh="討論時 AI 建議過資安與隱私相關的修正。當時考量只有我一個使用者，也不想增加資料庫或伺服器費用，所以&lt;span class=&quot;accent&quot;&gt;先暫緩&lt;/span&gt;。2026 年 12 月由 AI 提醒後，回頭補上登入驗證與資料庫存取權限。" data-en="AI had suggested security and privacy fixes during discussions. With only one user and no wish to add database or server costs, I &lt;span class=&quot;accent&quot;&gt;put it off&lt;/span&gt;. In December 2026, after AI raised it again, I went back and added sign-in and database access control.">討論時 AI 建議過資安與隱私相關的修正。當時考量只有我一個使用者，也不想增加資料庫或伺服器費用，所以<span class="accent">先暫緩</span>。2026 年 12 月由 AI 提醒後，回頭補上登入驗證與資料庫存取權限。</p>
+  </section>
+
+  <section class="result">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="sec-title" data-zh="使用成果" data-en="Results in Use">使用成果</h2><p class="note">Result</p></div>
+      <dl class="nums">
+        <div><dd data-zh="每次訓練" data-en="Every session">每次訓練</dd><dt data-zh="都用它記錄，其他日子記身體數值和特殊紀錄&lt;br&gt;完全取代原本的 Google Sheet" data-en="is logged here; on other days I record body data and special records&lt;br&gt;Fully replaced the old Google Sheet">都用它記錄，其他日子記身體數值和特殊紀錄<br>完全取代原本的 Google Sheet</dt></div>
+        <div><dd data-zh="約 4&lt;small&gt;小時&lt;/small&gt;" data-en="~4&lt;small&gt;hrs&lt;/small&gt;">約 4<small>小時</small></dd><dt data-zh="從發想到 V1.0 上線" data-en="from idea to V1.0 live">從發想到 V1.0 上線</dt></div>
+        <div><dd>13<small data-zh="次" data-en=" ">次</small></dd><dt data-zh="版更&lt;br&gt;持續修正問題、最佳化使用體驗" data-en="version updates&lt;br&gt;ongoing fixes and UX improvements">版更<br>持續修正問題、最佳化使用體驗</dt></div>
+      </dl>
+      <ul class="res-notes">
+        <li data-zh="AI 教練依重量成長、身體數值和體態照，指出相對弱的部位，建議更換動作，在盡量不改變總組數的情況下加強弱項。" data-en="Using strength progress, body data and physique photos, the AI coach points out lagging areas and suggests exercise swaps, strengthening weak points while keeping total sets about the same.">AI 教練依重量成長、身體數值和體態照，指出相對弱的部位，建議更換動作，在盡量不改變總組數的情況下加強弱項。</li>
+        <li data-zh="依可負荷重量的成長和體組成，主動建議增加總熱量攝取，並依我目前的飲食方式給調整做法。" data-en="Based on rising loads and body composition, it proactively suggests eating more calories and shows how, using my current diet.">依可負荷重量的成長和體組成，主動建議增加總熱量攝取，並依我目前的飲食方式給調整做法。</li>
+        <li data-zh="手機拍的照片可直接傳到 Claude 手機版做初步分析，打開桌面版後同步體態照做細部分析。" data-en="Photos taken on the phone go straight to Claude mobile for a first read; opening the desktop app syncs physique photos for a detailed analysis.">手機拍的照片可直接傳到 Claude 手機版做初步分析，打開桌面版後同步體態照做細部分析。</li>
+      </ul>
     </div>
   </section>
 
-  <!-- 學習與反思 -->
   <section class="wrap sec">
-    <div class="refl2">
-      <div class="bp">
-        <img src="assets/images/cs-fitness-bodypart-arm.webp" alt="手臂訓練" loading="lazy">
-        <img src="assets/images/cs-fitness-bodypart-back.webp" alt="背部訓練" loading="lazy">
-        <img src="assets/images/cs-fitness-bodypart-leg.webp" alt="腿部訓練" loading="lazy">
-        <img src="assets/images/cs-fitness-bodypart-shoulder.webp" alt="肩膀訓練" loading="lazy">
-        <img src="assets/images/cs-fitness-bodypart-abs.webp" alt="腹部訓練" loading="lazy">
-        <img src="assets/images/cs-fitness-bodypart-chest.webp" alt="胸部訓練" loading="lazy">
-        <img src="assets/images/cs-fitness-bodypart-other.webp" alt="其他訓練" loading="lazy">
+    <div class="res2">
+      <div class="reflect-col">
+        <div class="head"><p class="note" data-zh="下一步" data-en="Next">下一步</p><h2 class="sec-title" data-zh="兩種體組成儀器的對照" data-en="Comparing Two Body Composition Devices">兩種體組成儀器的對照</h2></div>
+        <p data-zh="家用機只量體重和預估體脂，健身房的商用機還有肌肉量與各部位分布。我想對照兩邊的資料做分析，但商用機的數據還不夠，預計明年二月開始規劃與改版。" data-en="My home scale only gives weight and estimated body fat, while the gym&#x27;s commercial analyzer adds muscle mass and segmental distribution. I want to compare the two, but there isn&#x27;t enough commercial data yet; planning and updates start next February.">家用機只量體重和預估體脂，健身房的商用機還有肌肉量與各部位分布。我想對照兩邊的資料做分析，但商用機的數據還不夠，預計明年二月開始規劃與改版。</p>
       </div>
       <div class="reflect-col">
-        <div class="head">
-          <p class="note" data-zh="學習與反思" data-en="Learnings &amp; Reflections">學習與反思</p>
-          <h2 class="sec-title" data-zh="從作品集到健身紀錄&lt;br&gt;回頭運用每次的新知識與工具" data-en="From Portfolio to Fitness Tracker&lt;br&gt;Carrying Forward Every New Skill and Tool">從作品集到健身紀錄<br>回頭運用每次的新知識與工具</h2>
-        </div>
-        <p data-zh="在設計這個作品集網站初版時，Figma MCP 尚未成熟，且沒有需要即時紀錄或是輸出的功能，因此較&lt;span class=&quot;accent&quot;&gt;著重在 AI 與設計稿間的還原度&lt;/span&gt;。" data-en="When I first designed this portfolio site, Figma MCP wasn&#x27;t mature yet, and there was no need for real-time logging or data export, so the focus was mainly on &lt;span class=&quot;accent&quot;&gt;how faithfully AI could restore the design&lt;/span&gt;.">在設計這個作品集網站初版時，Figma MCP 尚未成熟，且沒有需要即時紀錄或是輸出的功能，因此較<span class="accent">著重在 AI 與設計稿間的還原度</span>。</p>
-        <p data-zh="從作品集的經驗，認知到&lt;span class=&quot;accent&quot;&gt;與AI事先討論 Wireframe內容與標示&lt;/span&gt;，對於 AI 開發的精準程度有著絕大的幫助，因此也沿用到這次的設計開發流程中。" data-en="From that experience, I learned that &lt;span class=&quot;accent&quot;&gt;discussing the wireframe content and annotations with AI beforehand&lt;/span&gt; has a huge effect on how accurately AI can build — so I carried that lesson into this project&#x27;s workflow too.">從作品集的經驗，認知到<span class="accent">與AI事先討論 Wireframe內容與標示</span>，對於 AI 開發的精準程度有著絕大的幫助，因此也沿用到這次的設計開發流程中。</p>
-        <p data-zh="此外，在討論健身紀錄工具專案的實作方式時，也同時請 AI 協助&lt;span class=&quot;accent&quot;&gt;檢查我個人的 Server 等相關設定&lt;/span&gt;，意外的發現可以透過更改機型、使用 Cloud Run 等方式，讓&lt;span class=&quot;accent&quot;&gt;雲端花費瞬間歸零&lt;/span&gt;，是一個意外的小驚喜，是一個兼具實用與學習性的小專案，很期待下次的小專案。" data-en="On top of that, while discussing how to build the fitness tracker, I also had AI help &lt;span class=&quot;accent&quot;&gt;review my own server and related settings&lt;/span&gt; and discovered, to my surprise, that switching instance types and using Cloud Run could &lt;span class=&quot;accent&quot;&gt;drop my cloud costs to basically zero&lt;/span&gt; — a nice little bonus. It&#x27;s been a small project that&#x27;s both useful and a great learning experience, and I&#x27;m already looking forward to the next one.">此外，在討論健身紀錄工具專案的實作方式時，也同時請 AI 協助<span class="accent">檢查我個人的 Server 等相關設定</span>，意外的發現可以透過更改機型、使用 Cloud Run 等方式，讓<span class="accent">雲端花費瞬間歸零</span>，是一個意外的小驚喜，是一個兼具實用與學習性的小專案，很期待下次的小專案。</p>
+        <div class="head"><p class="note" data-zh="學習與反思" data-en="Reflection">學習與反思</p><h2 class="sec-title" data-zh="從作品集到健身紀錄&lt;br&gt;回頭運用每次的新知識與工具" data-en="From Portfolio to Fitness Tracker&lt;br&gt;Reusing What Each Project Teaches">從作品集到健身紀錄<br>回頭運用每次的新知識與工具</h2></div>
+        <p data-zh="做作品集初版時，Figma MCP 還&lt;span class=&quot;accent&quot;&gt;不成熟&lt;/span&gt;，也沒有即時紀錄或輸出的需求，重點放在 &lt;span class=&quot;accent&quot;&gt;AI 和設計稿的還原度&lt;/span&gt;。那次經驗讓我知道，先和 AI 討論 Wireframe 的內容與標示，對開發的&lt;span class=&quot;accent&quot;&gt;精準度&lt;/span&gt;幫助很大，因此此專案也維持同樣的協作方式。" data-en="When I built the first version of my portfolio, Figma MCP was still &lt;span class=&quot;accent&quot;&gt;immature&lt;/span&gt; and there was no need for live logging or export, so the focus was on &lt;span class=&quot;accent&quot;&gt;how faithfully AI reproduced the design&lt;/span&gt;. That taught me that discussing wireframe content and labels with AI first greatly improves &lt;span class=&quot;accent&quot;&gt;precision&lt;/span&gt;, so this project works the same way.">做作品集初版時，Figma MCP 還<span class="accent">不成熟</span>，也沒有即時紀錄或輸出的需求，重點放在 <span class="accent">AI 和設計稿的還原度</span>。那次經驗讓我知道，先和 AI 討論 Wireframe 的內容與標示，對開發的<span class="accent">精準度</span>幫助很大，因此此專案也維持同樣的協作方式。</p>
+        <p data-zh="每一次的版本更新，除了討論 Bug 外，加上 &lt;span class=&quot;accent&quot;&gt;Claude&lt;/span&gt; 更新後的增強，也同時重新檢查安全性、效能與資料聯動。過程中還請 AI &lt;span class=&quot;accent&quot;&gt;檢查我另一台個人雲端主機的設定&lt;/span&gt;，換機型、改用 Cloud Run 後，把&lt;span class=&quot;accent&quot;&gt;雲端花費降到零&lt;/span&gt;。" data-en="With each release, beyond discussing bugs, and as &lt;span class=&quot;accent&quot;&gt;Claude&lt;/span&gt; got stronger with updates, I also re-checked security, performance and data linking. Along the way I asked AI to &lt;span class=&quot;accent&quot;&gt;review the settings of another personal cloud server&lt;/span&gt;; changing the machine type and moving to Cloud Run brought the &lt;span class=&quot;accent&quot;&gt;cloud bill down to zero&lt;/span&gt;.">每一次的版本更新，除了討論 Bug 外，加上 <span class="accent">Claude</span> 更新後的增強，也同時重新檢查安全性、效能與資料聯動。過程中還請 AI <span class="accent">檢查我另一台個人雲端主機的設定</span>，換機型、改用 Cloud Run 後，把<span class="accent">雲端花費降到零</span>。</p>
+        <p data-zh="在這個專案裡，每一次的更新，都是這個 Web app、Claude、還有&lt;span class=&quot;accent&quot;&gt;我的成長&lt;/span&gt;，我玩得很開心。" data-en="In this project, every update was growth for the web app, for Claude, and for &lt;span class=&quot;accent&quot;&gt;myself&lt;/span&gt;. I had a great time.">在這個專案裡，每一次的更新，都是這個 Web app、Claude、還有<span class="accent">我的成長</span>，我玩得很開心。</p>
       </div>
     </div>
   </section>
+
 
 </main>
 
