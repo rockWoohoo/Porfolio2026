@@ -33,6 +33,7 @@ img { display: block; max-width: 100%; }
 .logo { display: block; width: 2.1rem; height: 2.1rem; background: var(--ink-text); -webkit-mask: url(../assets/images/favicon.svg) center / contain no-repeat; mask: url(../assets/images/favicon.svg) center / contain no-repeat; }
 .logo img { width: 100%; height: 100%; visibility: hidden; }
 .bar-nav { margin-left: auto; display: flex; gap: 1.6rem; font-weight: 900; }
+.bar-nav a, .lang span { white-space: nowrap; }
 .bar-nav a { padding: .1rem .2rem; box-shadow: inset 0 -0.35rem 0 transparent; transition: box-shadow .15s; }
 .bar-nav a:hover { box-shadow: inset 0 -0.35rem 0 var(--yellow); }
 .lang { display: flex; border: var(--b) solid var(--ink); font-weight: 900; font-size: .9rem; }
@@ -160,7 +161,16 @@ img { display: block; max-width: 100%; }
 }
 @media (max-width: 520px) {
   .logo { display: none; }
-  .bar-nav { margin-left: 0; }
+  .bar-nav { margin-left: 0; gap: .6rem; }
+  .bar-inner { gap: .6rem; justify-content: space-between; }
+  .lang span { padding-inline: .55rem; }
+}
+/* 更窄的手機（320～359px）：字級與間距再收一點 */
+@media (max-width: 359px) {
+  .bar-inner { padding-inline: .75rem; gap: .4rem; }
+  .bar-nav { gap: .4rem; font-size: .85rem; }
+  .lang { font-size: .8rem; }
+  .lang span { padding-inline: .4rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
