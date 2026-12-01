@@ -360,6 +360,16 @@ img { display: block; max-width: 100%; }
 .more .feat.fail { margin: .8rem 0 1.8rem; }
 .more .feat.fail li { background: var(--pink); }
 
+/* 速覽下方的段落跳轉按鈕 */
+.jump { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.1rem; margin-top: 2.8rem; }
+.jump > span { font-weight: 900; font-size: 1.05rem; }
+.jump .btn { font-size: 1.05rem; padding: .55rem 1.25rem; }
+@media (max-width: 520px) {
+  .jump { gap: .9rem; margin-top: 2.2rem; }
+  .jump > span { flex-basis: 100%; text-align: center; }
+  .jump .btn { font-size: 1rem; padding: .55rem .85rem; }
+}
+
 /* 新粗獷主義：全站其他頁面與共用元件（接在 style.css、case.css 之後載入） */
 
 /* ── 語言切換（可點）── */

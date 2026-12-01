@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/v2.css?v=1796114716">
+  <link rel="stylesheet" href="css/v2.css?v=1796140759">
   <script>
     /* Google Analytics（GA4）：本機預覽不送資料，只把事件印在 console 與 window.__gaDebug 方便檢查 */
     (function () {
@@ -334,6 +334,12 @@ section.aiw, section.fit-res { max-width: calc(48rem + 4rem); }
       <div><h3 data-zh="關鍵決策" data-en="Key Decisions">關鍵決策</h3><p data-zh="只做一個人需要的功能；做成 PWA、後來加上雲端同步，以及可標記會影響訓練成效的特殊紀錄。" data-en="Build only what one person needs; ship as a PWA, add cloud sync later, and let me mark special days that affect training results.">只做一個人需要的功能；做成 PWA、後來加上雲端同步，以及可標記會影響訓練成效的特殊紀錄。</p></div>
       <div><h3 data-zh="成果" data-en="Outcome">成果</h3><p data-zh="初版上線後每次訓練都用它記錄，完全取代原本的 Google Sheet；而 AI 教練已經能自動依紀錄資料，主動提出調整訓練與飲食的建議。" data-en="Since the first release I have logged every session with it, fully replacing my old Google Sheet; my AI coach now proactively suggests training and diet adjustments from the data.">初版上線後每次訓練都用它記錄，完全取代原本的 Google Sheet；而 AI 教練已經能自動依紀錄資料，主動提出調整訓練與飲食的建議。</p></div>
     </div>
+      <nav class="jump">
+        <span data-zh="跳到" data-en="Jump to">跳到</span>
+        <a class="btn" href="#decisions" data-zh="關鍵決策 ↓" data-en="Decisions ↓">關鍵決策 ↓</a>
+        <a class="btn" href="#results" data-zh="成效 ↓" data-en="Results ↓">成效 ↓</a>
+        <a class="btn" href="#reflection" data-zh="反思 ↓" data-en="Reflection ↓">反思 ↓</a>
+      </nav>
   </section>
 
   <section class="wrap sec">
@@ -376,7 +382,7 @@ section.aiw, section.fit-res { max-width: calc(48rem + 4rem); }
     </div>
   </section>
 
-  <section class="wrap decisions">
+  <section id="decisions" class="wrap decisions">
     <div class="sec-head"><h2 class="sec-title" data-zh="三個關鍵決策" data-en="Three Key Decisions">三個關鍵決策</h2></div>
     <article class="dec">
       <p class="dr-label" data-zh="決策 1" data-en="Decision 1">決策 1</p>
@@ -474,12 +480,12 @@ section.aiw, section.fit-res { max-width: calc(48rem + 4rem); }
     <p class="finding" data-zh="討論時 AI 建議過資安與隱私相關的修正。當時考量只有我一個使用者，也不想增加資料庫或伺服器費用，所以&lt;span class=&quot;accent&quot;&gt;先暫緩&lt;/span&gt;。2026 年 12 月由 AI 提醒後，回頭補上登入驗證與資料庫存取權限。" data-en="AI had suggested security and privacy fixes during discussions. With only one user and no wish to add database or server costs, I &lt;span class=&quot;accent&quot;&gt;put it off&lt;/span&gt;. In December 2026, after AI raised it again, I went back and added sign-in and database access control.">討論時 AI 建議過資安與隱私相關的修正。當時考量只有我一個使用者，也不想增加資料庫或伺服器費用，所以<span class="accent">先暫緩</span>。2026 年 12 月由 AI 提醒後，回頭補上登入驗證與資料庫存取權限。</p>
   </section>
 
-  <section class="result">
+  <section class="result" id="results">
     <div class="wrap">
       <div class="sec-head"><h2 class="sec-title" data-zh="使用成果" data-en="Results in Use">使用成果</h2><p class="note">Result</p></div>
       <dl class="nums">
         <div><dd data-zh="每次訓練" data-en="Every session">每次訓練</dd><dt data-zh="都用它記錄，其他日子記身體數值和特殊紀錄&lt;br&gt;完全取代原本的 Google Sheet" data-en="is logged here; on other days I record body data and special records&lt;br&gt;Fully replaced the old Google Sheet">都用它記錄，其他日子記身體數值和特殊紀錄<br>完全取代原本的 Google Sheet</dt></div>
-        <div><dd data-zh="約 4&lt;small&gt;小時&lt;/small&gt;" data-en="~4&lt;small&gt;hrs&lt;/small&gt;">約 4<small>小時</small></dd><dt data-zh="從發想到 V1.0 上線" data-en="from idea to V1.0 live">從發想到 V1.0 上線</dt></div>
+        <div><dd>67<small data-zh="天" data-en=" days">天</small></dd><dt data-zh="已記錄的訓練日&lt;br&gt;V1.0 上線至 2026/12/01" data-en="training days logged&lt;br&gt;from V1.0 launch to Dec 1, 2026">已記錄的訓練日<br>V1.0 上線至 2026/12/01</dt></div>
         <div><dd>13<small data-zh="次" data-en=" ">次</small></dd><dt data-zh="版更&lt;br&gt;持續修正問題、最佳化使用體驗" data-en="version updates&lt;br&gt;ongoing fixes and UX improvements">版更<br>持續修正問題、最佳化使用體驗</dt></div>
       </dl>
       <ul class="res-notes">
@@ -496,7 +502,7 @@ section.aiw, section.fit-res { max-width: calc(48rem + 4rem); }
         <div class="head"><p class="note" data-zh="下一步" data-en="Next">下一步</p><h2 class="sec-title" data-zh="兩種體組成儀器的對照" data-en="Comparing Two Body Composition Devices">兩種體組成儀器的對照</h2></div>
         <p data-zh="家用機只量體重和預估體脂，健身房的商用機還有肌肉量與各部位分布。我想對照兩邊的資料做分析，但商用機的數據還不夠，預計明年二月開始規劃與改版。" data-en="My home scale only gives weight and estimated body fat, while the gym&#x27;s commercial analyzer adds muscle mass and segmental distribution. I want to compare the two, but there isn&#x27;t enough commercial data yet; planning and updates start next February.">家用機只量體重和預估體脂，健身房的商用機還有肌肉量與各部位分布。我想對照兩邊的資料做分析，但商用機的數據還不夠，預計明年二月開始規劃與改版。</p>
       </div>
-      <div class="reflect-col">
+      <div class="reflect-col" id="reflection">
         <div class="head"><p class="note" data-zh="學習與反思" data-en="Reflection">學習與反思</p><h2 class="sec-title" data-zh="從作品集到健身紀錄&lt;br&gt;回頭運用每次的新知識與工具" data-en="From Portfolio to Fitness Tracker&lt;br&gt;Reusing What Each Project Teaches">從作品集到健身紀錄<br>回頭運用每次的新知識與工具</h2></div>
         <p data-zh="做作品集初版時，Figma MCP 還&lt;span class=&quot;accent&quot;&gt;不成熟&lt;/span&gt;，也沒有即時紀錄或輸出的需求，重點放在 &lt;span class=&quot;accent&quot;&gt;AI 和設計稿的還原度&lt;/span&gt;。那次經驗讓我知道，先和 AI 討論 Wireframe 的內容與標示，對開發的&lt;span class=&quot;accent&quot;&gt;精準度&lt;/span&gt;幫助很大，因此此專案也維持同樣的協作方式。" data-en="When I built the first version of my portfolio, Figma MCP was still &lt;span class=&quot;accent&quot;&gt;immature&lt;/span&gt; and there was no need for live logging or export, so the focus was on &lt;span class=&quot;accent&quot;&gt;how faithfully AI reproduced the design&lt;/span&gt;. That taught me that discussing wireframe content and labels with AI first greatly improves &lt;span class=&quot;accent&quot;&gt;precision&lt;/span&gt;, so this project works the same way.">做作品集初版時，Figma MCP 還<span class="accent">不成熟</span>，也沒有即時紀錄或輸出的需求，重點放在 <span class="accent">AI 和設計稿的還原度</span>。那次經驗讓我知道，先和 AI 討論 Wireframe 的內容與標示，對開發的<span class="accent">精準度</span>幫助很大，因此此專案也維持同樣的協作方式。</p>
         <p data-zh="每一次的版本更新，除了討論 Bug 外，加上 &lt;span class=&quot;accent&quot;&gt;Claude&lt;/span&gt; 更新後的增強，也同時重新檢查安全性、效能與資料聯動。過程中還請 AI &lt;span class=&quot;accent&quot;&gt;檢查我另一台個人雲端主機的設定&lt;/span&gt;，換機型、改用 Cloud Run 後，把&lt;span class=&quot;accent&quot;&gt;雲端花費降到零&lt;/span&gt;。" data-en="With each release, beyond discussing bugs, and as &lt;span class=&quot;accent&quot;&gt;Claude&lt;/span&gt; got stronger with updates, I also re-checked security, performance and data linking. Along the way I asked AI to &lt;span class=&quot;accent&quot;&gt;review the settings of another personal cloud server&lt;/span&gt;; changing the machine type and moving to Cloud Run brought the &lt;span class=&quot;accent&quot;&gt;cloud bill down to zero&lt;/span&gt;.">每一次的版本更新，除了討論 Bug 外，加上 <span class="accent">Claude</span> 更新後的增強，也同時重新檢查安全性、效能與資料聯動。過程中還請 AI <span class="accent">檢查我另一台個人雲端主機的設定</span>，換機型、改用 Cloud Run 後，把<span class="accent">雲端花費降到零</span>。</p>
@@ -522,6 +528,6 @@ section.aiw, section.fit-res { max-width: calc(48rem + 4rem); }
 
   <button id="go-top" type="button" aria-label="回到頂部"><img src="assets/images/icon-gototop.svg" alt=""></button>
 
-  <script src="js/v2.js?v=1796114716"></script>
+  <script src="js/v2.js?v=1796140759"></script>
 </body>
 </html>

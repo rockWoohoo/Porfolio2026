@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/v2.css?v=1796114716">
+  <link rel="stylesheet" href="css/v2.css?v=1796140759">
   <script>
     /* Google Analytics（GA4）：本機預覽不送資料，只把事件印在 console 與 window.__gaDebug 方便檢查 */
     (function () {
@@ -242,6 +242,10 @@ section.research, section.decisions, section.outcomes, section.pivot-sec { max-w
   .dec dt { justify-self: start; padding: .05rem 1rem; }
   .dec .flowcmp { grid-template-columns: 1fr; }
 }
+/* 回饋引言 */
+.pp-voice { margin: 1.6rem 0 0; background: #fff; border: var(--b) solid var(--ink); box-shadow: 8px 8px 0 var(--ink); padding: 1.8rem 2rem; text-align: center; }
+.pp-voice p { font-weight: 900; font-size: clamp(1.5rem, 3.6vw, 2.6rem); line-height: 1.45; text-wrap: balance; }
+.pp-voice cite { display: block; margin-top: .7rem; font-style: normal; font-weight: 700; font-size: 1rem; color: #555; }
 </style>
 <main class="pp">
 
@@ -290,6 +294,12 @@ section.research, section.decisions, section.outcomes, section.pivot-sec { max-w
       <div><h3 data-zh="關鍵決策" data-en="Key Decisions">關鍵決策</h3><p data-zh="首頁從地圖改為以付款為主；自動儲值降低付款阻力；兌換券系統轉為活動入場券。" data-en="Turn the home screen from a map into a payment screen; use auto top-up to cut friction; repurpose the voucher system into event ticketing.">首頁從地圖改為以付款為主；自動儲值降低付款阻力；兌換券系統轉為活動入場券。</p></div>
       <div><h3 data-zh="成果" data-en="Outcome">成果</h3><p data-zh="總註冊用戶 +61%，合作店家增加 76 間；單場售票活動售出上千張。" data-en="Registered users +61% and 76 more partner venues; a single ticketed event sold 1,000+ tickets.">總註冊用戶 +61%，合作店家增加 76 間；單場售票活動售出上千張。</p></div>
     </div>
+      <nav class="jump">
+        <span data-zh="跳到" data-en="Jump to">跳到</span>
+        <a class="btn" href="#decisions" data-zh="關鍵決策 ↓" data-en="Decisions ↓">關鍵決策 ↓</a>
+        <a class="btn" href="#results" data-zh="成效 ↓" data-en="Results ↓">成效 ↓</a>
+        <a class="btn" href="#reflection" data-zh="反思 ↓" data-en="Reflection ↓">反思 ↓</a>
+      </nav>
   </section>
 
   <section class="wrap sec">
@@ -343,7 +353,7 @@ section.research, section.decisions, section.outcomes, section.pivot-sec { max-w
     </div>
   </section>
 
-  <section class="wrap decisions">
+  <section id="decisions" class="wrap decisions">
     <div class="sec-head"><h2 class="sec-title" data-zh="三個關鍵決策" data-en="Three Key Decisions">三個關鍵決策</h2></div>
 
     <article class="dec">
@@ -455,22 +465,21 @@ section.research, section.decisions, section.outcomes, section.pivot-sec { max-w
     </div>
   </section>
 
-  <section class="result">
+  <section class="result" id="results">
     <div class="wrap">
       <div class="sec-head"><h2 class="sec-title" data-zh="改版後成效" data-en="Results After the Redesign">改版後成效</h2><p class="note">Result</p></div>
       <dl class="nums">
         <div><dd>+61%</dd><dt data-zh="總註冊用戶" data-en="Registered users">總註冊用戶</dt></div>
         <div><dd>+76<small data-zh="間" data-en=" ">間</small></dd><dt data-zh="合作店家" data-en="Partner venues">合作店家</dt></div>
-        <div><dd data-zh="上千&lt;small&gt;張&lt;/small&gt;" data-en="1,000+">上千<small>張</small></dd><dt data-zh="單場售票活動售出&lt;br&gt;另一場業內主題約 300 張" data-en="tickets sold for a single event&lt;br&gt;about 300 for an industry-themed one">單場售票活動售出<br>另一場業內主題約 300 張</dt></div>
+        <div><dd data-zh="上千&lt;small&gt;張&lt;/small&gt;" data-en="1,000+">上千<small>張</small></dd><dt data-zh="單場售票活動售出&lt;br&gt;共 2 場；另一場業內主題約 300 張" data-en="tickets sold for a single event&lt;br&gt;2 ticketed events; the other, industry-themed, about 300">單場售票活動售出<br>共 2 場；另一場業內主題約 300 張</dt></div>
       </dl>
-      <dl class="nums usage">
-        <div><dd>24<small data-zh="場" data-en=" ">場</small></dd><dt data-zh="店家合作活動" data-en="Venue collaboration events">店家合作活動</dt></div>
-        <div><dd data-zh="5&lt;small data-zh=&quot;場&quot; data-en=&quot; &quot;&gt;場&lt;/small&gt;" data-en="5">5<small data-zh="場" data-en=" ">場</small></dd><dt data-zh="政府、百貨等異業合作" data-en="Partnerships (government, department stores, etc.)">政府、百貨等異業合作</dt></div>
-        <div><dd>2<small data-zh="場" data-en=" ">場</small></dd><dt data-zh="售票活動" data-en="Ticketed events">售票活動</dt></div>
-      </dl>
+      <blockquote class="pp-voice">
+        <p data-zh="「簡單到沒道理有人不會用」" data-en="&quot;So simple there&#x27;s no way anyone couldn&#x27;t use it.&quot;">「簡單到沒道理有人不會用」</p>
+        <cite data-zh="改版後收到的用戶與店家回饋" data-en="Feedback from users and venues after the redesign">改版後收到的用戶與店家回饋</cite>
+      </blockquote>
       <ul class="res-notes">
         <li data-zh="期間：V2 上線後至 2026 年 4 月 15 日。" data-en="Period: from the V2 launch to April 15, 2026.">期間：V2 上線後至 2026 年 4 月 15 日。</li>
-        <li data-zh="註冊成長主要來自異業合作與線下活動帶來的新用戶，不能全部歸功於改版。" data-en="Sign-up growth came mainly from partnerships and offline events, so it can&#x27;t all be credited to the redesign.">註冊成長主要來自異業合作與線下活動帶來的新用戶，不能全部歸功於改版。</li>
+        <li data-zh="註冊成長主要來自異業合作與線下活動帶來的新用戶（期間店家合作活動 24 場，政府、百貨等異業合作 5 場），不能全部歸功於改版。" data-en="Sign-up growth came mainly from partnerships and offline events (24 venue collaboration events and 5 partnerships with government, department stores and others), so it can&#x27;t all be credited to the redesign.">註冊成長主要來自異業合作與線下活動帶來的新用戶（期間店家合作活動 24 場，政府、百貨等異業合作 5 場），不能全部歸功於改版。</li>
         <li data-zh="App Store 評價普遍正面；店家反映用戶的問題變少，大家操作相對熟練。" data-en="App Store reviews were largely positive; venues reported fewer user questions and more confident use.">App Store 評價普遍正面；店家反映用戶的問題變少，大家操作相對熟練。</li>
       </ul>
     </div>
@@ -486,7 +495,7 @@ section.research, section.decisions, section.outcomes, section.pivot-sec { max-w
           <li data-zh="&lt;b&gt;請朋友喝一杯沒上線：&lt;/b&gt;設計完成，但異業合作活動太多先放著，後由執行長決定暫緩。" data-en="&lt;b&gt;&quot;Buy a friend a drink&quot; not released:&lt;/b&gt; designed, but parked while too many partnership events were running; the CEO later decided to postpone it."><b>請朋友喝一杯沒上線：</b>設計完成，但異業合作活動太多先放著，後由執行長決定暫緩。</li>
         </ul>
       </div>
-      <div class="reflect-col">
+      <div class="reflect-col" id="reflection">
         <div class="head"><p class="note" data-zh="學習與反思" data-en="Reflection">學習與反思</p><h2 class="sec-title" data-zh="提高角色定位&lt;br&gt;以研究為本，事先規劃長期戰略" data-en="Think a Level Higher&lt;br&gt;Start from Research, Plan the Long Game">提高角色定位<br>以研究為本，事先規劃長期戰略</h2></div>
         <p data-zh="V1 在外包、時程與資源限制下，沒有足夠空間做研究和討論&lt;span class=&quot;accent&quot;&gt;未來戰略&lt;/span&gt;，上線後才透過研究發現產品定位的根本問題。" data-en="Under outsourcing, timeline and resource limits, V1 left little room for research or for discussing &lt;span class=&quot;accent&quot;&gt;long-term strategy&lt;/span&gt;. Only research after launch revealed a basic problem in product positioning.">V1 在外包、時程與資源限制下，沒有足夠空間做研究和討論<span class="accent">未來戰略</span>，上線後才透過研究發現產品定位的根本問題。</p>
         <p data-zh="實際在酒吧觀察用戶和服務人員結帳，看著一方試圖解釋你的產品、另一方在畫面上試圖完成任務，那種感受是訪談與問卷&lt;span class=&quot;accent&quot;&gt;難以取代的&lt;/span&gt;。" data-en="Watching guests and bar staff at checkout, one trying to explain your product and the other trying to get it done on screen, gives a sense &lt;span class=&quot;accent&quot;&gt;nothing can replace&lt;/span&gt;, not interviews or surveys.">實際在酒吧觀察用戶和服務人員結帳，看著一方試圖解釋你的產品、另一方在畫面上試圖完成任務，那種感受是訪談與問卷<span class="accent">難以取代的</span>。</p>
@@ -513,6 +522,6 @@ section.research, section.decisions, section.outcomes, section.pivot-sec { max-w
 
   <button id="go-top" type="button" aria-label="回到頂部"><img src="assets/images/icon-gototop.svg" alt=""></button>
 
-  <script src="js/v2.js?v=1796114716"></script>
+  <script src="js/v2.js?v=1796140759"></script>
 </body>
 </html>

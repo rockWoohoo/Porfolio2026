@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/v2.css?v=1796114716">
+  <link rel="stylesheet" href="css/v2.css?v=1796140759">
   <script>
     /* Google Analytics（GA4）：本機預覽不送資料，只把事件印在 console 與 window.__gaDebug 方便檢查 */
     (function () {
@@ -233,6 +233,12 @@ section.research { max-width: calc(48rem + 4rem); }
         <div><h3 data-zh="關鍵決策" data-en="Key Decisions">關鍵決策</h3><p data-zh="用計步與連續登入，讓人不開寶箱也能成長；用拼圖在採購限制下保證兌換。" data-en="Step counting and login streaks let players grow without opening boxes; puzzles guaranteed redemption within procurement limits.">用計步與連續登入，讓人不開寶箱也能成長；用拼圖在採購限制下保證兌換。</p></div>
         <div><h3 data-zh="成果" data-en="Outcome">成果</h3><p data-zh="相較接手前，總用戶 32 倍、日活 42 倍；Lv4 以上玩家從 0 人到超過 5,000 人。" data-en="Compared with before we took over: 32× total users and 42× daily active users. Players at Lv4 and above went from zero to over 5,000.">相較接手前，總用戶 32 倍、日活 42 倍；Lv4 以上玩家從 0 人到超過 5,000 人。</p></div>
       </div>
+      <nav class="jump">
+        <span data-zh="跳到" data-en="Jump to">跳到</span>
+        <a class="btn" href="#decisions" data-zh="關鍵決策 ↓" data-en="Decisions ↓">關鍵決策 ↓</a>
+        <a class="btn" href="#results" data-zh="成效 ↓" data-en="Results ↓">成效 ↓</a>
+        <a class="btn" href="#reflection" data-zh="反思 ↓" data-en="Reflection ↓">反思 ↓</a>
+      </nav>
     </section>
 
     <!-- 背景與目標 -->
@@ -324,7 +330,7 @@ section.research { max-width: calc(48rem + 4rem); }
     </section>
 
     <!-- 關鍵決策 -->
-    <section class="wrap">
+    <section id="decisions" class="wrap">
       <div class="sec-head"><h2 class="sec-title" data-zh="三個關鍵決策" data-en="Three Key Decisions">三個關鍵決策</h2></div>
 
       <article class="dec">
@@ -388,12 +394,12 @@ section.research { max-width: calc(48rem + 4rem); }
 
       <div class="d2 tp-d2">
         <div><h3 data-zh="照顧年長玩家" data-en="Designing for Older Players">照顧年長玩家</h3><p data-zh="逐欄位檢查字體隨裝置設定放大時是否爆版；可點元件做得更擬物，加上閃光特效引導點擊。" data-en="Every field was checked for layout breaks under larger system font sizes. Tappable elements became more skeuomorphic, with glint effects to invite taps.">逐欄位檢查字體隨裝置設定放大時是否爆版；可點元件做得更擬物，加上閃光特效引導點擊。</p></div>
-        <div><h3 data-zh="維持系統穩定" data-en="Keeping the System Stable">維持系統穩定</h3><p data-zh="針對較低階的裝置，請工程團隊特別做效能優化。" data-en="The engineering team optimized performance specifically for low-end devices.">針對較低階的裝置，請工程團隊特別做效能優化。</p><p data-zh="使用者成長超出預期，尖峰時段的伺服器容量也隨之成為新課題。" data-en="Growth exceeded expectations, and server capacity at peak hours became a new challenge.">使用者成長超出預期，尖峰時段的伺服器容量也隨之成為新課題。</p></div>
+        <div><h3 data-zh="維持系統穩定" data-en="Keeping the System Stable">維持系統穩定</h3><p data-zh="針對較低階的裝置，請工程團隊特別做效能優化。" data-en="The engineering team optimized performance specifically for low-end devices.">針對較低階的裝置，請工程團隊特別做效能優化。</p><p data-zh="使用者成長超出預期，尖峰時段的伺服器容量也隨之成為新課題。伺服器擴充需要時間，期間同步從 App 端著手最佳化。" data-en="Growth exceeded expectations, and server capacity at peak hours became a new challenge. Expanding it took time, so we optimized on the app side in the meantime.">使用者成長超出預期，尖峰時段的伺服器容量也隨之成為新課題。伺服器擴充需要時間，期間同步從 App 端著手最佳化。</p></div>
       </div>
     </section>
 
     <!-- 成效 -->
-    <section class="result">
+    <section class="result" id="results">
       <div class="wrap">
         <div class="sec-head">
           <h2 class="sec-title" data-zh="改版後成效" data-en="Results After the Redesign">改版後成效</h2>
@@ -458,7 +464,7 @@ section.research { max-width: calc(48rem + 4rem); }
     </section>
 
     <!-- 學習與反思 -->
-    <section class="wrap sec">
+    <section id="reflection" class="wrap sec">
       <div class="reflect">
         <div class="panel">
           <img src="assets/images/cs-tapower-v3-characterebo.webp" alt="電力即點吉祥物" loading="lazy">
@@ -472,7 +478,7 @@ section.research { max-width: calc(48rem + 4rem); }
           <p data-zh="玩家在意的程度遠遠超出我的預期，進客服的電話和評論都很熱烈。" data-en="Players cared far more than I expected, with lively calls to customer service and plenty of reviews.">玩家在意的程度遠遠超出我的預期，進客服的電話和評論都很熱烈。</p>
           <p data-zh="過程中我不斷在「用戶遊戲性」與「客戶 KPI」兩個角色間轉換；除了前端遊戲內容，也要持續豐富後台管理功能，才能真正滿足客戶。" data-en="I kept switching between two hats, player enjoyment and client KPIs. Beyond the game itself, the admin tools had to keep growing to truly serve the client.">過程中我不斷在「用戶遊戲性」與「客戶 KPI」兩個角色間轉換；除了前端遊戲內容，也要持續豐富後台管理功能，才能真正滿足客戶。</p>
           <p data-zh="我們團隊認為，這次大改版有助於扭轉大家對公部門設計呆板、老化的印象。" data-en="Our team believes this overhaul helped change the image of government design as stiff and dated.">我們團隊認為，這次大改版有助於扭轉大家對公部門設計呆板、老化的印象。</p>
-          <p data-zh="這份案子是我&lt;span class=&quot;accent&quot;&gt;首次主責，且連續維護改版四年的專案&lt;/span&gt;。雖然已於 App Store 下架，仍是我目前最完整、也十分滿意的設計經歷之一。" data-en="This was &lt;span class=&quot;accent&quot;&gt;the first project I led, and one I maintained and redesigned for four years&lt;/span&gt;. It has since been removed from the App Store, but it remains one of my most complete and satisfying design experiences.">這份案子是我<span class="accent">首次主責，且連續維護改版四年的專案</span>。雖然已於 App Store 下架，仍是我目前最完整、也十分滿意的設計經歷之一。</p>
+          <p data-zh="這份案子是我&lt;span class=&quot;accent&quot;&gt;首次主責，且連續維護改版三年的專案&lt;/span&gt;。雖然已於 App Store 下架，仍是我目前最完整、也十分滿意的設計經歷之一。" data-en="This was &lt;span class=&quot;accent&quot;&gt;the first project I led, and one I maintained and redesigned for three years&lt;/span&gt;. It has since been removed from the App Store, but it remains one of my most complete and satisfying design experiences.">這份案子是我<span class="accent">首次主責，且連續維護改版三年的專案</span>。雖然已於 App Store 下架，仍是我目前最完整、也十分滿意的設計經歷之一。</p>
         </div>
       </div>
     </section>
@@ -495,6 +501,6 @@ section.research { max-width: calc(48rem + 4rem); }
 
   <button id="go-top" type="button" aria-label="回到頂部"><img src="assets/images/icon-gototop.svg" alt=""></button>
 
-  <script src="js/v2.js?v=1796114716"></script>
+  <script src="js/v2.js?v=1796140759"></script>
 </body>
 </html>

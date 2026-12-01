@@ -29,6 +29,24 @@
     goTop.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
   }
 
+  // ── 速覽的段落跳轉 ──
+  // 目標上方的圖片是延後載入，先載完再捲動，落點才不會跑掉
+  $$('.jump a[href^="#"]').forEach((a) => a.addEventListener('click', async (e) => {
+    const target = $(a.getAttribute('href'));
+    if (!target) return;
+    e.preventDefault();
+    const above = $$('img[loading="lazy"]').filter((img) =>
+      !img.naturalWidth && (target.compareDocumentPosition(img) & Node.DOCUMENT_POSITION_PRECEDING));
+    const loaded = above.map((img) => new Promise((done) => {
+      img.addEventListener('load', done, { once: true });
+      img.addEventListener('error', done, { once: true });
+      img.loading = 'eager';
+    }));
+    await Promise.race([Promise.all(loaded), new Promise((done) => setTimeout(done, 1500))]);
+    history.replaceState(null, '', a.getAttribute('href'));
+    target.scrollIntoView();
+  }));
+
   // ── 數字跳動（成效區）──
   const counters = $$('[data-count]');
   if (counters.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
