@@ -242,6 +242,16 @@ section.research, section.decisions, section.outcomes, section.pivot-sec { max-w
   .dec dt { justify-self: start; padding: .05rem 1rem; }
   .dec .flowcmp { grid-template-columns: 1fr; }
 }
+/* UI Guideline 節錄：深色底板，與原稿背景同色 */
+.pp-guide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.2rem 1.6rem; margin-top: 1.8rem; padding: 2rem; background: #101012; border: var(--b) solid var(--ink); box-shadow: 8px 8px 0 var(--ink); }
+.pp-guide figure { min-width: 0; margin: 0; }
+.pp-guide .g-wide { grid-column: 1 / -1; }
+.pp-guide figcaption { color: #fff; font-weight: 900; font-size: 1.05rem; padding-bottom: .5rem; margin-bottom: .8rem; border-bottom: 1px solid #444; }
+.pp-guide a, .pp-guide picture { display: block; }
+.pp-guide img { display: block; width: 100%; height: auto; }
+@media (max-width: 600px) {
+  .pp-guide { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; padding: 1.1rem .9rem; }
+}
 /* 回饋引言 */
 .pp-voice { margin: 1.6rem 0 0; background: #fff; border: var(--b) solid var(--ink); box-shadow: 8px 8px 0 var(--ink); padding: 1.8rem 2rem; text-align: center; }
 .pp-voice p { font-weight: 900; font-size: clamp(1.5rem, 3.6vw, 2.6rem); line-height: 1.45; text-wrap: balance; }
@@ -456,6 +466,28 @@ section.research, section.decisions, section.outcomes, section.pivot-sec { max-w
         <figure class="shot-f"><img src="assets/images/cs-pp-card-paper.webp" alt="紙卡首頁上方區塊" loading="lazy"><figcaption class="cap" data-zh="紙卡" data-en="Paper">紙卡</figcaption></figure>
       </div>
     </div>
+
+    <h3 class="subhead" data-zh="UI Guideline 與工程交付" data-en="UI Guideline &amp; Handoff">UI Guideline 與工程交付</h3>
+    <p class="finding" data-zh="我負責擴充 UI Guideline。交付工程時用 Figma Dev Mode，另外把每一頁、每個元件的每個狀態逐一寫成文字說明。" data-en="I extended the UI Guideline. For handoff we used Figma Dev Mode, and I also wrote out every state of every component, page by page.">我負責擴充 UI Guideline。交付工程時用 Figma Dev Mode，另外把每一頁、每個元件的每個狀態逐一寫成文字說明。</p>
+    <div class="pp-guide">
+      <figure class="g-wide">
+        <figcaption data-zh="輸入元件：各種狀態" data-en="Inputs: every state">輸入元件：各種狀態</figcaption>
+        <a href="assets/images/cs-pp-guide-input.webp" target="_blank" rel="noopener"><picture><source media="(max-width: 600px)" srcset="assets/images/cs-pp-guide-input-m.webp"><img src="assets/images/cs-pp-guide-input.webp" alt="輸入框的預設、聚焦、已輸入、錯誤與停用狀態" width="1630" height="695" loading="lazy"></picture></a>
+      </figure>
+      <figure>
+        <figcaption data-zh="色彩" data-en="Color">色彩</figcaption>
+        <a href="assets/images/cs-pp-guide-color.webp" target="_blank" rel="noopener"><img src="assets/images/cs-pp-guide-color.webp" alt="主色、輔色與中性色階" width="1200" height="655" loading="lazy"></a>
+      </figure>
+      <figure>
+        <figcaption data-zh="字級" data-en="Type scale">字級</figcaption>
+        <a href="assets/images/cs-pp-guide-type.webp" target="_blank" rel="noopener"><img src="assets/images/cs-pp-guide-type.webp" alt="標題、按鈕與內文的字級和行高" width="1260" height="688" loading="lazy"></a>
+      </figure>
+      <figure class="g-wide">
+        <figcaption data-zh="圖示" data-en="Icons">圖示</figcaption>
+        <a href="assets/images/cs-pp-guide-icons.webp" target="_blank" rel="noopener"><picture><source media="(max-width: 600px)" srcset="assets/images/cs-pp-guide-icons-m.webp"><img src="assets/images/cs-pp-guide-icons.webp" alt="圖示庫" width="1900" height="180" loading="lazy"></picture></a>
+      </figure>
+    </div>
+    <p class="cap fine" data-zh="節錄自 PaperPlane UI Guideline，點圖可看大圖。" data-en="Excerpts from the PaperPlane UI Guideline. Tap an image to enlarge.">節錄自 PaperPlane UI Guideline，點圖可看大圖。</p>
 
     <h3 class="subhead" data-zh="AI 生成插圖" data-en="AI-Generated Illustrations">AI 生成插圖</h3>
     <p class="finding" data-zh="依既有插圖的材質樣式生成新插圖，並確保與最初的樣式一致。" data-en="New illustrations were generated from the existing material style, keeping them consistent with the original look.">依既有插圖的材質樣式生成新插圖，並確保與最初的樣式一致。</p>
