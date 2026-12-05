@@ -26,8 +26,8 @@
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/v2.css?v=1796140759">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/v3.css?v=1796452731">
   <script>
     /* Google Analytics（GA4）：本機預覽不送資料，只把事件印在 console 與 window.__gaDebug 方便檢查 */
     (function () {
@@ -61,126 +61,67 @@
   </header>
 
 <style>
-/* 台電頁專用樣式（只在本頁生效，不影響其他頁面） */
-.info .info-sm li, .info .info-sm p { font-size: 1.05rem; }
-.info .info-sm p.role-main { font-size: 1.5rem; }
+:root { --case: var(--c-tp); }
 .info .team-grid { display: grid; grid-template-columns: repeat(2, max-content); column-gap: 2rem; }
 
-.tldr { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
-.tldr > div { border: var(--b) solid var(--ink); background: #fff; box-shadow: 8px 8px 0 var(--ink); padding: 1.3rem 1.6rem 1.6rem; }
-.tldr > div:nth-child(3) { background: var(--yellow); }
-.tldr > div:nth-child(4) { background: var(--mint); }
-.tldr h3 { display: inline-block; background: var(--ink); color: var(--bg); font-weight: 900; font-size: .95rem; padding: .05rem .8rem; margin-bottom: .8rem; letter-spacing: .06em; }
-.tldr p { font-weight: 700; font-size: 1.2rem; line-height: 1.7; }
-
+/* V1.0 三張卡 */
 .v1-card .shot.pair { gap: 1rem; }
 .v1-card .shot.pair img { max-width: 46%; }
-.v1-card .shot.pair img.phone { border: 2px solid var(--ink); }
-.v1-card .shot.mods { flex-direction: column; gap: .8rem; }
+.v1-card .shot.mods { flex-direction: column; }
 .mods ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
-.mods li { border: 2px solid var(--ink); background: #fff; padding: .1rem .6rem; font-weight: 700; font-size: .9rem; }
+.mods li { border: 1px solid var(--ink); background: var(--paper); padding: .1rem .6rem; font-weight: 500; font-size: .9375rem; }
 
-.intro .sec-title.bg-title { font-size: clamp(2rem, 3.6vw, 3.2rem); }
-.bg-art { border: var(--b) solid var(--ink); box-shadow: 10px 10px 0 var(--ink); transform: rotate(-1.5deg); }
-/* 背景段落：桌機左圖右文，圖片頂端對齊黑色大標；手機依序為標題、文字、圖片 */
-.bg-intro .bg-label { justify-self: start; display: inline-block; }
-.bg-intro .bg-text .sec-title { margin: 0 0 2rem; }
-@media (min-width: 901px) {
-  .bg-intro { row-gap: 1.4rem; }
-  .bg-intro .bg-label { grid-column: 2; grid-row: 1; }
-  .bg-intro .bg-text { grid-column: 2; grid-row: 2; }
-  .bg-intro .bg-art { grid-column: 1; grid-row: 2; margin-top: 1.1rem; }
-}
-@media (max-width: 900px) {
-  .bg-intro { row-gap: 1.4rem; }
-  .bg-intro .bg-art { margin-top: 1rem; }
-}
-.bg-art img { display: block; width: 100%; }
-.goals { margin-top: 3.5rem; border: var(--b) solid var(--ink); background: #fff; box-shadow: 8px 8px 0 var(--ink); padding: 1.4rem 1.6rem 1.8rem; }
-.goals h3 { font-weight: 900; font-size: 1.1rem; }
-/* 四個目標桌機排成兩欄兩列，避免最後一個落單 */
-@media (min-width: 901px) { .goals .focus-tags { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .goals .focus-tags span { text-align: center; } }
-.goals .focus-tags { margin-top: .9rem; }
-.goals .focus-tags span:nth-child(4) { background: var(--blue); transform: rotate(1.2deg); }
+.bg-art img { width: 100%; }
 
-.subhead { font-weight: 900; font-size: 1.5rem; line-height: 1.4; margin: 3.5rem 0 1.4rem; }
-section.research { max-width: calc(48rem + 4rem); }
-.sec-head + .src-line { margin: -1.8rem 0 0; font-weight: 500; font-size: .95rem; color: #6f6b66; }
-
-.loop { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; }
-.loop li { border: var(--b) solid var(--ink); background: #fff; box-shadow: 4px 4px 0 var(--ink); padding: .4rem 1.1rem; font-weight: 900; }
-.loop li.arrow { border: 0; background: none; box-shadow: none; padding: 0; font-size: 1.3rem; }
-.loop li.weak { background: var(--pink); }
-.loop li.broken { border-style: dashed; box-shadow: none; background: transparent; }
+/* 研究：遊戲循環、等級分布、玩家畫面 */
+.loop { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.loop li { border: 1px solid var(--ink); padding: .35rem 1rem; font-weight: 700; }
+.loop li.arrow { border: 0; padding: 0; color: var(--muted); font-weight: 400; }
+.loop li.weak { background: var(--case); border-color: var(--case); }
+.loop li.broken { border-style: dashed; color: var(--muted); }
 
 .levels { display: grid; gap: .7rem; --pad: 11rem; }
-.levels > div { display: flex; gap: 1rem; align-items: center; font-weight: 900; }
-.levels span { flex: 0 0 5.5rem; justify-self: start; }
-.levels i { display: block; flex: 0 0 calc((100% - var(--pad)) * var(--w, 0) / 68); height: 1.9rem; border: var(--b) solid var(--ink); background: var(--blue); }
-.levels > div:last-child i { flex-basis: 0; width: 0; border-width: 0 0 0 var(--b); background: none; }
-.levels > div:last-child b { background: var(--pink); padding: 0 .5rem; }
-.finding { margin-top: 1.4rem; max-width: 52rem; font-size: 1.15rem; line-height: 1.85; }
+.levels > div { display: flex; gap: 1rem; align-items: center; font-weight: 700; }
+.levels span { flex: 0 0 5.5rem; }
+.levels b { font-family: var(--display); font-weight: 600; font-size: 1.25rem; }
+.levels i { display: block; flex: 0 0 calc((100% - var(--pad)) * var(--w, 0) / 68); height: 1.6rem; background: var(--brand); }
+.levels > div:last-child i { flex-basis: 0; width: 0; border-left: 2px solid var(--brand); height: 1.6rem; }
+.levels > div:last-child b { background: var(--case); padding: 0 .5rem; }
 
 .evi { display: grid; grid-template-columns: repeat(2, minmax(0, 17rem)); gap: 4rem; justify-content: center; }
-.evi figure img { width: 100%; border: var(--b) solid var(--ink); box-shadow: 8px 8px 0 var(--ink); }
-.evi figcaption { margin-top: 1rem; font-weight: 700; line-height: 1.6; }
+.evi figure img { width: 100%; filter: drop-shadow(0 14px 26px rgba(28, 33, 25, .22)); }
+.evi figcaption { margin-top: 1rem; font-size: var(--fs-small); line-height: 1.65; color: var(--muted); }
 
-.limits p small { display: block; font-weight: 500; font-size: 1rem; line-height: 1.7; margin-top: .5rem; }
+/* 關鍵決策：文字在左、圖在右 */
+.dec { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 4rem; align-items: center; }
 
-.dec { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 4rem; align-items: center; margin-bottom: 7rem; }
-.dec .dr-label { margin-bottom: 1rem; }
-.dec h3 { font-family: var(--display); font-weight: 800; font-size: clamp(1.7rem, 3vw, 2.5rem); line-height: 1.3; letter-spacing: .04em; margin-bottom: 1.6rem; text-wrap: balance; }
-.dec dl { display: grid; gap: 1.2rem; }
-.dec dl > div { display: grid; grid-template-columns: 4.4rem 1fr; gap: 1rem; align-items: start; }
-.dec dt { border: var(--b) solid var(--ink); background: #fff; font-weight: 900; text-align: center; padding: .05rem 0; }
-.dec dd { font-size: 1.1rem; line-height: 1.85; }
-.dec dl > div.cost dt { background: var(--ink); color: var(--bg); }
-.dec dl > div.cost dd { border-left: 8px solid var(--ink); padding-left: 1rem; }
-
-.arch-tag { position: absolute; left: -.7rem; top: -1.2rem; z-index: 1; background: var(--mint); border: var(--b) solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: .1rem .8rem; font-weight: 900; font-size: .95rem; transform: rotate(-4deg); }
-.arch { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
-.arch > div { border: var(--b) solid var(--ink); background: #fff; box-shadow: 6px 6px 0 var(--ink); }
-.arch h3 { background: var(--ink); color: var(--bg); text-align: center; font-weight: 900; padding: .4rem; }
-.arch ul { display: grid; gap: .45rem; padding: .8rem; text-align: center; }
-.arch li { font-size: .95rem; padding: .1rem .3rem; opacity: .55; }
-.arch li.new { opacity: 1; background: var(--mint); border: 2px solid var(--ink); font-weight: 900; }
-.tp-d2 { margin: 3.5rem 0 0; }
+/* V2 改了哪些地方 */
+.arch { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6rem; padding-top: 2.6rem; }
+.arch-tag { position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: .5rem; font-weight: 700; font-size: var(--fs-small); color: var(--muted); }
+.arch-tag::before { content: ""; width: 1rem; height: 1rem; background: var(--case); }
+.arch > div { border-top: 2px solid var(--ink); }
+.arch h3 { font-weight: 900; font-size: 1.125rem; padding: .7rem 0 .6rem; }
+.arch ul { display: grid; gap: .35rem; }
+.arch li { font-size: var(--fs-small); color: var(--muted); padding: .1rem .5rem; }
+.arch li.new { color: var(--ink); font-weight: 700; background: var(--case); }
+.tp-d2 { margin: 3.4rem 0 0; }
 .tp-d2 p + p { margin-top: .8rem; }
 
-.result .nums dd small { font-size: .42em; letter-spacing: .04em; margin: 0 .15em; }
-.result .nums.usage { margin-top: 1.6rem; }
-.result .nums.usage > div, .result .nums.usage > div:first-child { background: #fff; }
-@media (min-width: 901px) { .result .nums.usage { grid-template-columns: repeat(2, 1fr); } }
-.result .res-notes { margin-top: 2.4rem; display: grid; gap: .5rem; font-weight: 700; line-height: 1.7; }
-.result .res-notes li::before { content: "■ "; font-size: .6em; vertical-align: .15em; }
-
-/* 「好，還要再更好」：右側圖片區頂端對齊黑色大標（margin 補上行距與傾斜的落差） */
 @media (min-width: 901px) {
-  .more .char-panel { grid-row: 2 / span 2; margin-top: .9rem; padding: 3.2rem 2rem; }
+  .more .char-panel { grid-row: 2 / span 2; margin-top: .9rem; padding: 3.2rem 2rem 0; }
 }
-/* 手機與平板：mockup 下方同樣留白 */
+.reflect .sec-title .ph { display: inline-block; }
+
 @media (max-width: 900px) {
-  .more .char-panel { padding: 2rem 1rem; }
-}
-/* 英文版：決策欄標籤較長，欄寬加大 */
-@media (min-width: 901px) { html[lang="en"] .dec dl > div { grid-template-columns: 6.6rem 1fr; } }
-@media (min-width: 901px) { html[lang="en"] .loop { gap: .4rem; } html[lang="en"] .loop li:not(.arrow) { padding-inline: .6rem; font-size: .95rem; } }
-@media (max-width: 900px) {
-  .tldr, .dec { grid-template-columns: 1fr; gap: 1.6rem; }
-  .dec { margin-bottom: 5rem; }
+  .dec { grid-template-columns: 1fr; gap: 1.6rem; }
   .arch { grid-template-columns: 1fr 1fr; }
-  .loop { flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: .15rem; }
-  .loop li { padding: .2rem .9rem; }
-  .loop li.arrow { transform: rotate(90deg); margin-left: 2rem; font-size: 1rem; line-height: 1.3; }
-  .dec dl > div { grid-template-columns: 1fr; gap: .5rem; }
-  .dec dt { justify-self: start; padding: .05rem 1rem; }
+  .loop { flex-direction: column; align-items: flex-start; gap: .2rem; }
+  .loop li.arrow { transform: rotate(90deg); margin-left: 1.6rem; }
   .evi { grid-template-columns: 1fr 1fr; gap: 1.2rem; }
-  .evi figcaption { font-size: .9rem; }
   .levels { --pad: 9rem; }
   .levels > div { gap: .6rem; }
   .levels span { flex-basis: 4.4rem; }
 }
-.reflect .sec-title .ph { display: inline-block; }
 @media (max-width: 359px) { .reflect .sec-title { font-size: 1.45rem; } }
 </style>
 <main>
@@ -503,6 +444,7 @@ section.research { max-width: calc(48rem + 4rem); }
 
   <button id="go-top" type="button" aria-label="回到頂部"><img src="assets/images/icon-gototop.svg" alt=""></button>
 
-  <script src="js/v2.js?v=1796140759"></script>
+  <script src="js/v2.js?v=1796452731"></script>
+  <script src="js/v3.js?v=1796452731"></script>
 </body>
 </html>

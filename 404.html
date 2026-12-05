@@ -8,8 +8,8 @@
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/v2.css?v=1796140759">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/v3.css?v=1796452731">
   <script>
     /* Google Analytics（GA4）：本機預覽不送資料，只把事件印在 console 與 window.__gaDebug 方便檢查 */
     (function () {
@@ -42,6 +42,20 @@
     </div>
   </header>
 
+<style>
+/* 404：新風格（編輯式），只用深軍綠；貓圖保持乾淨，綠色漸層（左深右淡）當標題的底色 */
+:root { --case: var(--brand); }
+.nf { min-height: 72vh; display: grid; place-items: center; padding: 4rem var(--gutter) 5rem; }
+.nf-in { display: grid; grid-template-columns: auto 1fr; gap: 4.5rem; align-items: center; max-width: 64rem; }
+.nf-art img { display: block; width: 17rem; }
+.nf h1 { font-family: var(--display); font-weight: 700; font-size: clamp(3.4rem, 8vw, 7.4rem); line-height: .95; color: var(--ink); text-transform: uppercase; margin: 1rem 0 2.2rem; padding: .4em 1.2em .35em .3em; background: linear-gradient(90deg, color-mix(in oklch, var(--brand) 45%, var(--paper)) 0%, color-mix(in oklch, var(--brand) 0%, transparent) 100%); }
+@media (max-width: 900px) {
+  .nf { padding: 3rem var(--gutter) 4rem; }
+  .nf-in { grid-template-columns: 1fr; gap: 2.4rem; }
+  .nf-art { justify-self: start; }
+  .nf-art img { width: 12rem; }
+}
+</style>
 <main class="nf">
   <div class="nf-in">
     <div class="nf-art">
@@ -69,6 +83,7 @@
 
   <button id="go-top" type="button" aria-label="回到頂部"><img src="assets/images/icon-gototop.svg" alt=""></button>
 
-  <script src="js/v2.js?v=1796140759"></script>
+  <script src="js/v2.js?v=1796452731"></script>
+  <script src="js/v3.js?v=1796452731"></script>
 </body>
 </html>
