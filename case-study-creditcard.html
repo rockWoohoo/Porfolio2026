@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>銀行信用卡 App — Rock Wu</title>
+  <meta name="description" content="銀行信用卡 App：用研究把產品定位成「工具」，在核心系統換版、API 拿不到的限制下，逐項找出可行做法，分兩階段上線。">
+  <!-- Canonical -->
+  <link rel="canonical" href="https://rockisworking.tw/case-study-creditcard.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type"        content="article">
+  <meta property="og:url"         content="https://rockisworking.tw/case-study-creditcard.html">
+  <meta property="og:title"       content="銀行信用卡 App — Rock Wu">
+  <meta property="og:description" content="銀行信用卡 App：用研究把產品定位成「工具」，在核心系統換版、API 拿不到的限制下，逐項找出可行做法，分兩階段上線。">
+  <meta property="og:image"       content="https://rockisworking.tw/assets/images/cs-cc-hero-bg.webp">
+  <meta property="og:image:width"  content="1408">
+  <meta property="og:image:height" content="768">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="銀行信用卡 App — Rock Wu">
+  <meta name="twitter:description" content="銀行信用卡 App：用研究把產品定位成「工具」，在核心系統換版、API 拿不到的限制下，逐項找出可行做法，分兩階段上線。">
+  <meta name="twitter:image"       content="https://rockisworking.tw/assets/images/cs-cc-hero-bg.webp">
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/v3.css?v=1796452731">
+  <script>
+    /* Google Analytics（GA4）：本機預覽不送資料，只把事件印在 console 與 window.__gaDebug 方便檢查 */
+    (function () {
+      var id = 'G-4WFPJKY6EG';
+      var local = ['localhost', '127.0.0.1', '[::1]'].indexOf(location.hostname) > -1;
+      window.dataLayer = window.dataLayer || [];
+      if (local) {
+        window.gtag = function () { var a = [].slice.call(arguments); (window.__gaDebug = window.__gaDebug || []).push(a); console.info('[GA debug]', a); };
+        return;
+      }
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date()); gtag('config', id);
+      var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id; document.head.appendChild(s);
+    })();
+  </script>
+</head>
+<body data-root="">
+
+  <header class="bar">
+    <div class="bar-inner">
+      <a class="logo" href="index.html" aria-label="Rock Wu">
+        <img src="assets/images/favicon.svg" alt="">
+      </a>
+      <nav class="bar-nav" aria-label="主選單">
+        <a class="active" href="index.html#case-study">Case Study</a>
+        <a href="index.html#work">Works</a>
+        <a href="about.html">About</a>
+      </nav>
+      <div class="lang" role="group" aria-label="語言"><span class="on" data-lang="zh" role="button" tabindex="0">繁中</span><span data-lang="en" role="button" tabindex="0">EN</span></div>
+    </div>
+  </header>
+
+<style>
+:root { --case: oklch(.86 .09 340); }   /* 案例色：色相 340（從未分配候選挑選） */
+.case-ink { color: color-mix(in oklch, var(--case) 70%, var(--ink)); }
+
+/* 首屏 */
+.cs-title { font-size: clamp(2.8rem, 5.6vw, 5rem); }
+/* 英文版：案名改橫排（副標在上、標題在中、hashtag 在下），同視覺規範英文案名的排法 */
+html[lang="en"] .cs-hero-inner > div:first-child { grid-template-columns: 1fr; grid-template-rows: auto; grid-template-areas: "sub" "title" "tags"; align-self: center; row-gap: .35rem; }
+html[lang="en"] .cs-title { writing-mode: horizontal-tb; font-size: clamp(2.6rem, 4.6vw, 4.4rem); line-height: 1.05; letter-spacing: 0; }
+html[lang="en"] .cs-title small { display: block; margin-top: .15em; font-size: .45em; }
+html[lang="en"] .cs-sub { writing-mode: horizontal-tb; padding-top: 0; letter-spacing: .02em; }
+html[lang="en"] .cs-tags { flex-direction: row; flex-wrap: wrap; gap: .2rem 1.2rem; margin-top: .3rem; padding-bottom: 0; }
+@media (min-width: 901px) {
+  html[lang="en"] .cs-hero-inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+}
+.hero-note { max-width: var(--max); margin: .8rem auto 0; padding: 0 var(--gutter); text-align: right; font-size: var(--fs-meta); color: var(--muted); }
+
+
+/* 區塊：內文欄較窄 */
+.narrow { max-width: calc(56rem + 2 * var(--gutter)); }
+main .narrow .sec-head, #pay .sec-head { flex-direction: column; align-items: flex-start; gap: .7rem; margin-bottom: 1.6rem; }
+main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
+.body-p { font-size: var(--fs-body); line-height: 1.85; max-width: 52rem; }
+.body-p + .body-p { margin-top: 1rem; }
+.sub-h { font-weight: 900; font-size: 1.375rem; line-height: 1.45; margin: 3.4rem 0 1.2rem; }
+.fig { margin-top: 2.4rem; }
+.phones { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2.4rem); align-items: start; margin-top: 2.4rem; }
+.phones.two { --n: 2; max-width: 38rem; margin-left: auto; margin-right: auto; }
+.phones img { width: 100%; height: auto; }
+.phones figcaption { margin-top: .9rem; font-size: var(--fs-small); line-height: 1.6; color: var(--muted); }
+.phones figcaption b { display: block; color: var(--ink); font-weight: 700; }
+
+/* 我負責的範圍 */
+.scope-lead { font-weight: 900; font-size: clamp(1.4rem, 2.4vw, 1.875rem); line-height: 1.55; max-width: 48rem; margin-bottom: 2rem; }
+.scope3 { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
+.scope3 li { padding: 1rem 1.4rem 1.3rem 0; }
+.scope3 li + li { padding-left: 1.4rem; border-left: 1px solid var(--rule-soft); }
+.scope3 b { display: block; font-weight: 900; font-size: 1.125rem; margin-bottom: .4rem; }
+.scope3 p { line-height: 1.75; }
+
+/* 定位：兩種用戶 */
+.research-nums { margin-top: 2rem; }
+.research-nums dd small { font-size: .3em; }
+.persona { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem; margin-top: 3rem; }
+.persona > div { border-top: 2px solid var(--ink); padding-top: 1rem; }
+.persona .who { font-size: var(--fs-meta); letter-spacing: .1em; color: var(--muted); font-weight: 700; }
+.persona h3 { font-weight: 900; font-size: 1.25rem; line-height: 1.45; margin: .3rem 0 .7rem; }
+.persona p { line-height: 1.8; }
+.position { margin-top: 3rem; padding: 2rem 2.2rem 2.2rem; background: var(--brand); color: var(--paper); }
+.position .lab { font-size: var(--fs-meta); letter-spacing: .14em; opacity: .8; }
+.position p.big { font-weight: 900; font-size: clamp(1.3rem, 2.2vw, 1.625rem); line-height: 1.6; margin-top: .4rem; }
+.position p + p:not(.big) { margin-top: 1rem; line-height: 1.85; }
+
+/* 對帳的人：引言 */
+.quote { margin-top: 2rem; padding: 1.4rem 0 1.4rem 1.4rem; border-left: 3px solid var(--case); font-size: var(--fs-lead); line-height: 1.75; font-weight: 500; }
+.d3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin-top: 2.4rem; }
+.d3 > div { border-top: 1px solid var(--rule); padding-top: 1rem; }
+.d3 h3 { font-weight: 900; font-size: 1.125rem; line-height: 1.45; margin-bottom: .5rem; }
+.d3 p { line-height: 1.8; }
+
+/* 限制：逐項確認的四種結果 */
+.verdict { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 2rem; border-top: 2px solid var(--ink); }
+.verdict li { padding: 1rem 1.2rem 1.3rem 0; }
+.verdict li + li { padding-left: 1.2rem; border-left: 1px solid var(--rule-soft); }
+.verdict b { display: inline-block; font-weight: 900; font-size: 1.0625rem; margin-bottom: .5rem; padding: .1rem .5rem; background: color-mix(in oklch, var(--case) 45%, var(--paper)); }
+.verdict p { line-height: 1.75; }
+.verdict a { color: inherit; text-underline-offset: .2em; }
+.phase { margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.phase > div { padding: 1.4rem 1.6rem 1.6rem; background: linear-gradient(180deg, color-mix(in oklch, var(--case) 45%, var(--paper)) 0%, color-mix(in oklch, var(--case) 8%, var(--paper)) 100%); }
+.phase .lab { font-size: var(--fs-small); font-weight: 700; color: var(--muted); letter-spacing: .1em; }
+.phase .rule { font-weight: 900; font-size: 1.375rem; line-height: 1.5; margin: .3rem 0 1.1rem; text-wrap: balance; }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: .45rem; }
+.chips li { border: 1px solid color-mix(in oklch, var(--ink) 35%, transparent); padding: .15rem .6rem; font-size: var(--fs-meta); line-height: 1.6; color: var(--muted); background: #fff; }
+
+/* 他行繳費：代碼換算圖解 */
+.code { margin-top: 1rem; }
+.code-eq { display: flex; flex-wrap: wrap; align-items: stretch; gap: .5rem; }
+.code-eq .seg { display: flex; flex-direction: column; justify-content: space-between; gap: .4rem; padding: .6rem .8rem; border: 1px solid var(--ink); background: var(--paper); }
+.code-eq .seg small { font-size: var(--fs-meta); color: var(--muted); line-height: 1.4; }
+.code-eq .seg span { font-family: var(--display); font-weight: 600; font-size: 1.5rem; letter-spacing: .06em; font-variant-numeric: tabular-nums; }
+.code-eq .seg.conv { background: color-mix(in oklch, var(--case) 45%, var(--paper)); }
+.code-eq .op { align-self: center; font-weight: 700; color: var(--muted); }
+.code-out { margin-top: .8rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1rem; padding-top: .8rem; border-top: 1px solid var(--rule); }
+.code-out small { font-size: var(--fs-small); font-weight: 700; color: var(--muted); }
+.code-out span { font-family: var(--display); font-weight: 600; font-size: clamp(1.5rem, 3.4vw, 2.25rem); letter-spacing: .06em; overflow-wrap: anywhere; }
+.code-out span i { font-style: normal; background: color-mix(in oklch, var(--case) 55%, var(--paper)); }
+.code-cap { margin-top: .6rem; font-size: var(--fs-meta); color: var(--muted); }
+.payflow { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 0; margin-top: 1rem; }
+.payflow li { display: flex; align-items: center; font-weight: 700; }
+.payflow li span { border: 1px solid var(--ink); padding: .35rem .75rem; background: var(--paper); }
+.payflow li.app span { background: color-mix(in oklch, var(--case) 45%, var(--paper)); }
+.payflow li + li::before { content: "→"; color: var(--muted); margin: 0 .45rem; }
+
+/* 沒爭取到的 */
+.lost { margin-top: 1rem; max-width: 52rem; }
+.lost > div { border-top: 1px dashed var(--ink); padding-top: 1rem; }
+.lost h3 { font-weight: 900; font-size: 1.25rem; line-height: 1.45; margin-bottom: .7rem; }
+.lost p { line-height: 1.8; }
+.lost p + p { margin-top: .8rem; }
+
+/* 測試：發現 → 修改 */
+.tests { margin-top: 2rem; border-top: 2px solid var(--ink); }
+.tests > div { display: grid; grid-template-columns: 8rem minmax(0, 1fr) 2rem minmax(0, 1fr); gap: 1.2rem; padding: 2rem 0 2.2rem; border-bottom: 1px solid var(--rule-soft); }
+.tests .arrow { padding-top: 1.55rem; text-align: center; font-weight: 700; font-size: 1.25rem; color: color-mix(in oklch, var(--case) 70%, var(--ink)); }
+.tests .before dd { color: var(--muted); }
+.tests .after dd { font-weight: 700; color: var(--ink); border-left: 3px solid var(--case); padding-left: .9rem; }
+.tests h3 { font-weight: 900; font-size: 1.125rem; line-height: 1.45; }
+.tests dt { font-size: var(--fs-meta); letter-spacing: .1em; font-weight: 700; color: var(--muted); margin-bottom: .3rem; }
+.tests dd { line-height: 1.75; }
+.tests .after dt { color: var(--brand); padding-left: calc(.9rem + 3px); }
+
+/* 成果與反思 */
+.timeline { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 2rem; border-top: 1px solid var(--rule); }
+.timeline li { padding: 1.2rem 1.4rem 1.4rem 0; }
+.timeline li + li { padding-left: 1.4rem; border-left: 1px solid var(--rule); }
+.timeline .t { display: block; font-family: var(--display); font-weight: 600; font-size: clamp(2rem, 3.6vw, 2.75rem); line-height: 1; color: var(--brand); }
+.timeline p { margin-top: .6rem; font-size: var(--fs-small); line-height: 1.65; color: var(--muted); }
+.res-why { font-weight: 900; font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.6; margin-top: 2.4rem; max-width: 48rem; }
+
+@media (max-width: 900px) {
+  .cs-title { font-size: min(9.6vw, 4.2rem); }
+  .cs-media { aspect-ratio: 5 / 4; }
+  .hero-note { text-align: left; }
+  .scope3, .persona, .d3, .phase, .verdict, .timeline { grid-template-columns: 1fr; }
+  .research-nums { grid-template-columns: 1fr 1fr; }
+  .scope3 li, .scope3 li + li, .verdict li, .verdict li + li, .timeline li, .timeline li + li { padding: 1rem 0 1.2rem; border-left: 0; }
+  .scope3 li + li, .verdict li + li, .timeline li + li { border-top: 1px solid var(--rule-soft); }
+  .tests > div { grid-template-columns: 1fr; gap: .6rem; padding: 1.6rem 0 1.8rem; }
+  .tests .arrow { padding-top: 0; text-align: left; transform: rotate(90deg); width: 1.2rem; }
+  .phones { --n: 2; }
+  .phones.three > :last-child { grid-column: 1 / -1; max-width: calc(50% - .5rem); }
+  .position { padding: 1.8rem 1.4rem 2rem; }
+}
+@media (max-width: 420px) {
+  .research-nums { grid-template-columns: 1fr; }
+  .code-eq .seg span { font-size: 1.25rem; }
+}
+</style>
+<main>
+
+    <!-- Hero -->
+    <section class="cs-hero">
+      <div class="cs-hero-inner">
+        <div>
+          <div class="cs-tags" data-zh="
+            &lt;span&gt;#金融科技&lt;/span&gt;&lt;span&gt;#銀行業&lt;/span&gt;&lt;span&gt;#使用者研究&lt;/span&gt;&lt;span&gt;#規格盤點&lt;/span&gt;&lt;span&gt;#管理後台&lt;/span&gt;
+          " data-en="&lt;span&gt;#FinTech&lt;/span&gt;&lt;span&gt;#Banking&lt;/span&gt;&lt;span&gt;#UserResearch&lt;/span&gt;&lt;span&gt;#SpecAudit&lt;/span&gt;&lt;span&gt;#AdminPanel&lt;/span&gt;">
+            <span data-zh="#金融科技" data-en="#FinTech">#金融科技</span><span>#銀行業</span><span>#使用者研究</span><span>#規格盤點</span><span>#管理後台</span>
+          </div>
+          <p class="cs-sub" data-zh="不是每個產品都需要如影隨形" data-en="Not Every Product Needs to Follow You Everywhere">不是每個產品都需要如影隨形</p>
+          <h1 class="cs-title" data-zh="銀行信用卡&lt;small&gt;App&lt;/small&gt;" data-en="Bank Credit Card&lt;small&gt;App&lt;/small&gt;">銀行信用卡<small>App</small></h1>
+        </div>
+        <div class="cs-media">
+          <img class="bg" src="assets/images/cs-cc-hero-bg.webp" alt="" width="1408" height="768">
+          <img class="ph ph-side" src="assets/images/cs-cc-hero-side-tilt.webp" alt="" width="700" height="1190">
+          <img class="ph ph-main" src="assets/images/cs-cc-hero-main.webp" alt="信用卡 App 首頁：未出帳金額、剩餘額度與各卡消費" width="600" height="1230">
+        </div>
+      </div>
+      <p class="hero-note" data-zh="畫面中的銀行標誌與字樣已移除，以保護客戶資訊" data-en="Bank logos and wording have been removed to protect client information">畫面中的銀行標誌與字樣已移除，以保護客戶資訊</p>
+    </section>
+
+    <!-- 角色與範圍 -->
+    <div class="info">
+      <div class="info-sm">
+        <h2>Role</h2>
+        <p class="role-main">UX Designer</p>
+        <ul>
+          <li data-zh="使用者研究：與主管平行分工" data-en="User research: split in parallel with my lead">使用者研究：與主管平行分工</li>
+          <li data-zh="資訊架構與規格盤點" data-en="Information architecture &amp;amp; spec audit">資訊架構與規格盤點</li>
+          <li data-zh="App 與管理後台 Wireframe" data-en="App &amp;amp; admin panel wireframes">App 與管理後台 Wireframe</li>
+          <li data-zh="易用性測試規劃與主持" data-en="Usability test planning &amp;amp; moderation">易用性測試規劃與主持</li>
+          <li data-zh="直接向銀行報告與討論" data-en="Presented to and worked directly with the bank">直接向銀行報告與討論</li>
+        </ul>
+      </div>
+      <div class="info-sm">
+        <h2>Team</h2>
+        <p class="role-main">果思設計</p>
+        <ul><li>UX Lead × 1</li><li data-zh="UX × 1（我）" data-en="UX × 1 (me)">UX × 1（我）</li><li data-zh="UX 實習生 × 1" data-en="UX Intern × 1">UX 實習生 × 1</li><li>UI × 2</li><li>PM × 1</li><li data-zh="iOS × 1、Android × 1、後端 × 3" data-en="iOS × 1, Android × 1, Back-end × 3">iOS × 1、Android × 1、後端 × 3</li></ul>
+      </div>
+      <div class="info-sm">
+        <h2>Period</h2>
+        <p class="role-main">2020–2022</p>
+        <ul><li data-zh="iOS／Android App＋管理後台" data-en="iOS / Android app + admin panel">iOS／Android App＋管理後台</li><li data-zh="分兩階段上線" data-en="Launched in two phases">分兩階段上線</li><li data-zh="委託公司保密" data-en="Client confidential">委託公司保密</li></ul>
+      </div>
+    </div>
+    <div class="info-gap"></div>
+
+    <!-- 1. 我負責的範圍 -->
+    <section class="wrap sec narrow">
+      <div class="sec-head"><span class="tagline" data-zh="我負責的範圍" data-en="My Scope">我負責的範圍</span><h2 class="sec-title" data-zh="從研究到後台，由我對銀行直接溝通" data-en="From research to the admin panel, I worked directly with the bank">從研究到後台，由我對銀行直接溝通</h2></div>
+      <p class="scope-lead" data-zh="這是該銀行第一支獨立信用卡 App：&lt;br class=&quot;nl&quot;&gt;查帳、繳費、辦卡、開卡、點數，全都要在這一站完成。" data-en="The bank&#x27;s first standalone credit card app:&lt;br class=&quot;nl&quot;&gt;checking bills, paying, applying for and activating cards, and points, all in one place.">這是該銀行第一支獨立信用卡 App：<br class="nl">查帳、繳費、辦卡、開卡、點數，全都要在這一站完成。</p>
+      <ul class="scope3">
+        <li><b data-zh="研究" data-en="Research">研究</b><p data-zh="和主管平行分工完成研究。&lt;br class=&quot;nl&quot;&gt;向銀行報告時，由主管講研究發現與結論，我講設計規劃與功能展示。" data-en="My lead and I split the research in parallel.&lt;br class=&quot;nl&quot;&gt;When presenting to the bank, my lead covered findings and conclusions; I covered design planning and feature walkthroughs.">和主管平行分工完成研究。<br class="nl">向銀行報告時，由主管講研究發現與結論，我講設計規劃與功能展示。</p></li>
+        <li><b data-zh="規劃與設計" data-en="Planning &amp;amp; Design">規劃與設計</b><p data-zh="資訊架構與規格盤點、App 與管理後台 Wireframe、易用性測試，都由我負責。" data-en="Information architecture and spec audit, app and admin panel wireframes, and usability testing were all mine.">資訊架構與規格盤點、App 與管理後台 Wireframe、易用性測試，都由我負責。</p></li>
+        <li><b data-zh="溝通" data-en="Communication">溝通</b><p data-zh="從設計規劃開始，各模組的設計說明、每期 Wireframe 報告與專案會議，都是我直接和銀行開會討論、定案。" data-en="From design planning onward, module design briefs, wireframe reviews, and project meetings were all discussed and decided directly between me and the bank.">從設計規劃開始，各模組的設計說明、每期 Wireframe 報告與專案會議，都是我直接和銀行開會討論、定案。</p></li>
+      </ul>
+      <nav class="jump" data-zh="
+        &lt;span&gt;跳到&lt;/span&gt;
+        &lt;a class=&quot;btn&quot; href=&quot;#limits&quot;&gt;面對限制 ↓&lt;/a&gt;
+        &lt;a class=&quot;btn&quot; href=&quot;#pay&quot;&gt;他行繳費 ↓&lt;/a&gt;
+        &lt;a class=&quot;btn&quot; href=&quot;#results&quot;&gt;成果 ↓&lt;/a&gt;
+      " data-en="&lt;span&gt;Jump to&lt;/span&gt; &lt;a class=&quot;btn&quot; href=&quot;#limits&quot;&gt;Constraints ↓&lt;/a&gt; &lt;a class=&quot;btn&quot; href=&quot;#pay&quot;&gt;Inter-bank payment ↓&lt;/a&gt; &lt;a class=&quot;btn&quot; href=&quot;#results&quot;&gt;Result ↓&lt;/a&gt;">
+        <span>跳到</span>
+        <a class="btn" href="#limits">面對限制 ↓</a>
+        <a class="btn" href="#pay">他行繳費 ↓</a>
+        <a class="btn" href="#results">成果 ↓</a>
+      </nav>
+    </section>
+
+    <!-- 2. 定位 -->
+    <section class="wrap sec narrow">
+      <div class="sec-head"><span class="tagline" data-zh="定位" data-en="Positioning">定位</span><h2 class="sec-title" data-zh="銀行想要黏著度，用戶只想快點辦完事" data-en="The bank wanted engagement; users just wanted to get things done">銀行想要黏著度，用戶只想快點辦完事</h2></div>
+      <p class="body-p" data-zh="提案時，銀行的目標是&lt;span class=&quot;hl&quot;&gt;「創造更多用戶開啟 App 的動機」&lt;/span&gt;，以此搜集資料做精準行銷。&lt;br class=&quot;nl&quot;&gt;在這個前提之下，我們先做研究，確認卡友到底為了什麼打開信用卡 App，並將研究對象鎖定 40 歲以下的卡友，幫銀行在既有的中高齡客群之外，拓展年輕用戶。" data-en="At the pitch, the bank&#x27;s goal was &lt;span class=&quot;hl&quot;&gt;&quot;give users more reasons to open the app&quot;&lt;/span&gt;, collecting data for targeted marketing.&lt;br class=&quot;nl&quot;&gt;With that in mind, we started with research to learn why cardholders actually open a credit card app, focusing on cardholders under 40 to help the bank reach younger users beyond its existing middle-aged and older base.">提案時，銀行的目標是<span class="hl">「創造更多用戶開啟 App 的動機」</span>，以此搜集資料做精準行銷。<br class="nl">在這個前提之下，我們先做研究，確認卡友到底為了什麼打開信用卡 App，並將研究對象鎖定 40 歲以下的卡友，幫銀行在既有的中高齡客群之外，拓展年輕用戶。</p>
+      <dl class="nums research-nums">
+        <div><dt data-zh="問卷（招募＋使用習慣）" data-en="Surveys (screening + usage habits)">問卷（招募＋使用習慣）</dt><dd data-zh="800&lt;small&gt;份以上&lt;/small&gt;" data-en="800&lt;small&gt;+ responses&lt;/small&gt;">800<small>份以上</small></dd></div>
+        <div><dt data-zh="電訪篩選卡友" data-en="Cardholders screened by phone">電訪篩選卡友</dt><dd data-zh="12&lt;small&gt;位&lt;/small&gt;" data-en="12&lt;small&gt; people&lt;/small&gt;">12<small>位</small></dd></div>
+        <div><dt data-zh="深度訪談，並以卡片分類排出功能權重" data-en="In-depth interviews, plus card sorting to rank features">深度訪談，並以卡片分類排出功能權重</dt><dd data-zh="6&lt;small&gt;位&lt;/small&gt;" data-en="6&lt;small&gt; people&lt;/small&gt;">6<small>位</small></dd></div>
+      </dl>
+      <h3 class="sub-h" data-zh="研究後的使用者分群" data-en="User Segments from Research">研究後的使用者分群</h3>
+      <div class="persona" style="margin-top:0">
+        <div>
+          <span class="who" data-zh="在意優惠 × 帳務嚴謹" data-en="Deal-driven × Meticulous with bills">在意優惠 × 帳務嚴謹</span>
+          <h3 data-zh="追求回饋、帳務清楚的小資族" data-en="Reward-chasing, budget-tracking young professionals">追求回饋、帳務清楚的小資族</h3>
+          <p data-zh="比較過各家回饋才刷卡，會設鬧鐘搶活動登錄。&lt;br class=&quot;nl&quot;&gt;最在意登錄步驟重複，以及點數沒被提醒就過期。" data-en="Compares rewards across banks before paying, and sets alarms to grab limited promotions.&lt;br class=&quot;nl&quot;&gt;Cares most about repetitive registration steps and points expiring without a reminder.">比較過各家回饋才刷卡，會設鬧鐘搶活動登錄。<br class="nl">最在意登錄步驟重複，以及點數沒被提醒就過期。</p>
+        </div>
+        <div>
+          <span class="who" data-zh="不在意優惠 × 帳務隨性" data-en="Not deal-driven × Relaxed with bills">不在意優惠 × 帳務隨性</span>
+          <h3 data-zh="一切從簡、怕麻煩的上班族" data-en="Keep-it-simple office workers">一切從簡、怕麻煩的上班族</h3>
+          <p data-zh="多用自動扣款，只在出帳時確認一下。&lt;br class=&quot;nl&quot;&gt;優惠資訊太多反而覺得被打擾。" data-en="Mostly uses auto-pay and checks in only when the bill arrives.&lt;br class=&quot;nl&quot;&gt;Too many promotions feel like noise.">多用自動扣款，只在出帳時確認一下。<br class="nl">優惠資訊太多反而覺得被打擾。</p>
+        </div>
+      </div>
+      <p class="body-p" style="margin-top:2rem" data-zh="兩種人的共同點是：&lt;span class=&quot;hl&quot;&gt;下載 App 是為了處理卡務&lt;/span&gt;，能不打客服就不要打。&lt;br class=&quot;nl&quot;&gt;卡片分類測試排出的權重也很一致：卡片帳務遠遠領先，接著才是活動登錄、優惠、點數。" data-en="What both have in common: &lt;span class=&quot;hl&quot;&gt;they download the app to handle card tasks&lt;/span&gt;, and would rather not call customer service.&lt;br class=&quot;nl&quot;&gt;Card sorting agreed: card accounts came far ahead, followed by promotion registration, deals, and points.">兩種人的共同點是：<span class="hl">下載 App 是為了處理卡務</span>，能不打客服就不要打。<br class="nl">卡片分類測試排出的權重也很一致：卡片帳務遠遠領先，接著才是活動登錄、優惠、點數。</p>
+      <div class="position">
+        <span class="lab" data-zh="研究結論" data-en="Research conclusion">研究結論</span>
+        <p class="big" data-zh="信用卡 App 是高頻、短時、目標明確的工具，不是讓人停留、探索的內容平台。" data-en="A credit card app is a high-frequency, short-session tool with clear goals, not a content platform for lingering and browsing.">信用卡 App 是高頻、短時、目標明確的工具，不是讓人停留、探索的內容平台。</p>
+        <p data-zh="雖與銀行預期不同，但在研究報告會議後，銀行有被研究結果說服，但仍希望保留互動與行銷的空間。&lt;br class=&quot;nl&quot;&gt;我們的做法是盡量讓行銷功能不擋路：Banner 放在首屏，但用戶可以關閉，這次使用中不再出現；砸蛋、刮刮樂等活動依用戶身份不定期出現，入口改成固定在右下角的浮動按鈕，不佔用主要功能的位置。" data-en="This differed from what the bank expected, but after the research presentation the bank was persuaded, while still wanting room for engagement and marketing.&lt;br class=&quot;nl&quot;&gt;Our approach was to keep marketing out of the way: the banner sits on the first screen but can be closed for the rest of the session; games like egg-smashing and scratch cards appear occasionally based on user profile, with their entry fixed as a floating button in the bottom-right corner, never taking space from core features.">雖與銀行預期不同，但在研究報告會議後，銀行有被研究結果說服，但仍希望保留互動與行銷的空間。<br class="nl">我們的做法是盡量讓行銷功能不擋路：Banner 放在首屏，但用戶可以關閉，這次使用中不再出現；砸蛋、刮刮樂等活動依用戶身份不定期出現，入口改成固定在右下角的浮動按鈕，不佔用主要功能的位置。</p>
+      </div>
+      <div class="phones two">
+        <figure class="shot-f"><img src="assets/images/cs-cc-home1.webp" alt="首頁：常用功能、未出帳金額與各卡消費" width="750" height="1624" loading="lazy"><figcaption data-zh="&lt;b&gt;一般狀態&lt;/b&gt;第一屏就是帳務：未出帳金額、剩餘額度、各卡消費。" data-en="&lt;b&gt;Default&lt;/b&gt;The first screen is all about accounts: unbilled amount, available credit, and spending per card."><b>一般狀態</b>第一屏就是帳務：未出帳金額、剩餘額度、各卡消費。</figcaption></figure>
+        <figure class="shot-f"><img src="assets/images/cs-cc-home-banner.webp" alt="首頁上方出現可關閉的 Banner，右下角是遊樂場的浮動入口" width="750" height="1624" loading="lazy"><figcaption data-zh="&lt;b&gt;有活動時&lt;/b&gt;Banner 右上角可以關閉，這次使用中不再出現；遊樂場出現在右下角的浮動入口。" data-en="&lt;b&gt;During promotions&lt;/b&gt;The banner can be closed from its top-right corner for the rest of the session; the game entry floats in the bottom-right."><b>有活動時</b>Banner 右上角可以關閉，這次使用中不再出現；遊樂場出現在右下角的浮動入口。</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- 3. 對帳的人 -->
+    <section class="wrap sec narrow">
+      <div class="sec-head"><span class="tagline" data-zh="研究裡的震撼" data-en="A Research Eye-opener">研究裡的震撼</span><h2 class="sec-title" data-zh="一位帶著計算機逐行對帳的受訪者" data-en="The interviewee who reconciled every line with a calculator">一位帶著計算機逐行對帳的受訪者</h2></div>
+      <p class="body-p" data-zh="我自己是不在意消費細節、也不記帳的人。在這次訪談中實際見到精打細算型的卡友，才知道他們有多認真：&lt;br class=&quot;nl&quot;&gt;有人帶了收集成冊的一百多張信用卡來展示，有人會為了領首刷禮就辦一張卡。" data-en="I don&#x27;t track spending details and don&#x27;t keep a budget. Meeting deal-savvy cardholders in these interviews showed me how serious they are:&lt;br class=&quot;nl&quot;&gt;one brought a binder of 100+ credit cards to show us, another would sign up for a card just for the welcome gift.">我自己是不在意消費細節、也不記帳的人。在這次訪談中實際見到精打細算型的卡友，才知道他們有多認真：<br class="nl">有人帶了收集成冊的一百多張信用卡來展示，有人會為了領首刷禮就辦一張卡。</p>
+      <p class="quote" data-zh="有位受訪者現場示範他每個月怎麼記帳：&lt;br class=&quot;nl&quot;&gt;拿出紙本帳單，逐行對齊項目，用計算機加總，再依每張卡的回饋比例，&lt;span class=&quot;hl&quot;&gt;回推自己有沒有拿到該拿的點數&lt;/span&gt;。少了就打給客服；如果是自己選錯消費分類或忘記登錄活動，會懊悔很久。&lt;br class=&quot;nl&quot;&gt;他對每間銀行都會這麼做，還會刻意請銀行將關帳日期設定在同一天，才能方便他記帳。" data-en="One interviewee showed us how he does his books each month:&lt;br class=&quot;nl&quot;&gt;he takes out the paper statements, matches every line, totals them on a calculator, then uses each card&#x27;s reward rate to &lt;span class=&quot;hl&quot;&gt;work out whether he got every point he was owed&lt;/span&gt;. If anything is missing, he calls customer service; if he picked the wrong spending category or forgot to register for a promotion, he regrets it for a long time.&lt;br class=&quot;nl&quot;&gt;He does this for every bank, and even asks each bank to set the same statement closing date so his bookkeeping is easier.">有位受訪者現場示範他每個月怎麼記帳：<br class="nl">拿出紙本帳單，逐行對齊項目，用計算機加總，再依每張卡的回饋比例，<span class="hl">回推自己有沒有拿到該拿的點數</span>。少了就打給客服；如果是自己選錯消費分類或忘記登錄活動，會懊悔很久。<br class="nl">他對每間銀行都會這麼做，還會刻意請銀行將關帳日期設定在同一天，才能方便他記帳。</p>
+      <p class="body-p" style="margin-top:2rem" data-zh="這讓我重新思考帳單該長什麼樣子。對這群人來說，帳單不只是「繳多少錢」，而是核對回饋的依據。問卷也印證了這點：主動查優惠的人約五成，但會使用點數的人超過八成。" data-en="It made me rethink what a bill should look like. For these users, a bill isn&#x27;t just &quot;how much to pay&quot;; it&#x27;s the basis for checking rewards. The survey backed this up: about half actively look up deals, but over 80% use their points.">這讓我重新思考帳單該長什麼樣子。對這群人來說，帳單不只是「繳多少錢」，而是核對回饋的依據。問卷也印證了這點：主動查優惠的人約五成，但會使用點數的人超過八成。</p>
+      <div class="d3">
+        <div>
+          <h3 data-zh="點數回饋獨立成一區" data-en="Rewards get their own section">點數回饋獨立成一區</h3>
+          <p data-zh="帳單裡直接看到這期拿到的紅利與現金點數，不用另外去點數頁查。&lt;br class=&quot;nl&quot;&gt;原本還想按卡別拆分、標示是否達上限，但沒能實現（見後段）。" data-en="The bill shows this period&#x27;s bonus and cash points right away, with no need to visit the points page.&lt;br class=&quot;nl&quot;&gt;We also wanted to split rewards by card and flag caps, but that didn&#x27;t happen (see below).">帳單裡直接看到這期拿到的紅利與現金點數，不用另外去點數頁查。<br class="nl">原本還想按卡別拆分、標示是否達上限，但沒能實現（見後段）。</p>
+        </div>
+        <div>
+          <h3 data-zh="帳單明細才需要依金額排序" data-en="Only bill details need sorting by amount">帳單明細才需要依金額排序</h3>
+          <p data-zh="帳單在記帳時需要以日期排序；想查大筆消費時就會以金額排序。&lt;br class=&quot;nl&quot;&gt;即時消費的重點是確認最近一筆扣得對不對、有沒有被盜刷，所以維持依時間排列。" data-en="For bookkeeping, a bill is read by date; to find large purchases, it&#x27;s sorted by amount.&lt;br class=&quot;nl&quot;&gt;Real-time transactions are about checking that the latest charge is right and not fraudulent, so they stay in time order.">帳單在記帳時需要以日期排序；想查大筆消費時就會以金額排序。<br class="nl">即時消費的重點是確認最近一筆扣得對不對、有沒有被盜刷，所以維持依時間排列。</p>
+        </div>
+        <div>
+          <h3 data-zh="單筆消費可以加備註" data-en="Notes on individual purchases">單筆消費可以加備註</h3>
+          <p data-zh="很多消費從店名看不出買了什麼，可以直接在明細上註記，方便對帳。&lt;span class=&quot;hl&quot;&gt;在即時消費的註記也會一併帶入到帳單中&lt;/span&gt;。" data-en="Many merchant names don&#x27;t say what was bought, so users can add a note to the item for reconciling. &lt;span class=&quot;hl&quot;&gt;Notes added to real-time transactions carry over to the bill&lt;/span&gt;.">很多消費從店名看不出買了什麼，可以直接在明細上註記，方便對帳。<span class="hl">在即時消費的註記也會一併帶入到帳單中</span>。</p>
+        </div>
+      </div>
+      <div class="phones three">
+        <figure class="shot-f"><img src="assets/images/cs-cc-bill.webp" alt="帳單：本期應繳總額、繳款截止日、點數回饋與各卡帳單" width="750" height="2132" loading="lazy"><figcaption data-zh="&lt;b&gt;帳單&lt;/b&gt;先看繳費狀態，以及應繳總額與截止日，下方是點數回饋與各卡帳單。" data-en="&lt;b&gt;Bill&lt;/b&gt;Payment status, amount due, and due date come first, followed by rewards and each card&#x27;s bill."><b>帳單</b>先看繳費狀態，以及應繳總額與截止日，下方是點數回饋與各卡帳單。</figcaption></figure>
+        <figure class="shot-f"><img src="assets/images/cs-cc-bill-amount.webp" alt="帳單明細切換成依金額排序" width="750" height="1624" loading="lazy"><figcaption data-zh="&lt;b&gt;帳單明細&lt;/b&gt;依使用者需求，可以切換依日期或依金額排序。" data-en="&lt;b&gt;Bill details&lt;/b&gt;Users can switch between sorting by date or by amount."><b>帳單明細</b>依使用者需求，可以切換依日期或依金額排序。</figcaption></figure>
+        <figure class="shot-f"><img src="assets/images/cs-cc-realtime.webp" alt="即時消費列表，依時間排列" width="750" height="1978" loading="lazy"><figcaption data-zh="&lt;b&gt;即時消費&lt;/b&gt;依時間排列，確認最近一筆有沒有問題。" data-en="&lt;b&gt;Real-time transactions&lt;/b&gt;In time order, to check the latest charge."><b>即時消費</b>依時間排列，確認最近一筆有沒有問題。</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- 4. 面對限制 -->
+    <section id="limits" class="wrap sec narrow">
+      <div class="sec-head"><span class="tagline" data-zh="面對限制" data-en="Constraints">面對限制</span><h2 class="sec-title" data-zh="文件和現況對不上，新系統仍在開發中" data-en="The docs didn&#x27;t match reality, and the new system was still in development">文件和現況對不上，新系統仍在開發中</h2></div>
+      <p class="body-p" data-zh="資訊架構完成後，我把每個功能的欄位、流程和資料來源逐項盤點，對照銀行提供的技術文件後，發現文件和實際情況不符。同時銀行又剛好要&lt;span class=&quot;hl&quot;&gt;更換核心系統&lt;/span&gt;，還沒有任何單位能保證改版完的資料結構會長什麼樣子，而我們還需要依賴這些正確資訊來建置中台與管理後台，這些不確定讓許多功能難以確認可行性，設計與開發的排程一度被打亂。" data-en="With the information architecture in place, I audited every feature&#x27;s fields, flows, and data sources against the bank&#x27;s technical documents, and found they didn&#x27;t match reality. At the same time, the bank was &lt;span class=&quot;hl&quot;&gt;replacing its core system&lt;/span&gt;, and no team could say what the new data structure would look like. We relied on that information to build the middleware and admin panel, so the uncertainty made many features hard to confirm and threw the design and development schedule off for a while.">資訊架構完成後，我把每個功能的欄位、流程和資料來源逐項盤點，對照銀行提供的技術文件後，發現文件和實際情況不符。同時銀行又剛好要<span class="hl">更換核心系統</span>，還沒有任何單位能保證改版完的資料結構會長什麼樣子，而我們還需要依賴這些正確資訊來建置中台與管理後台，這些不確定讓許多功能難以確認可行性，設計與開發的排程一度被打亂。</p>
+      <p class="body-p" data-zh="我根據我方系統分析師事前和銀行資訊單位的討論，把需要確認的功能拉成清單，在一場四個半小時的會議上，與業務、主管一起逐項和銀行討論，盡可能&lt;span class=&quot;hl&quot;&gt;爭取最完整的功能設計&lt;/span&gt;。&lt;br class=&quot;nl&quot;&gt;最後每一項都會落到四種結果之一：" data-en="Based on our systems analyst&#x27;s earlier talks with the bank&#x27;s IT team, I listed every feature that needed confirming. In a four-and-a-half-hour meeting, together with our account manager and my lead, we went through them one by one with the bank, &lt;span class=&quot;hl&quot;&gt;pushing for the most complete feature set possible&lt;/span&gt;.&lt;br class=&quot;nl&quot;&gt;Each item ended up in one of four outcomes:">我根據我方系統分析師事前和銀行資訊單位的討論，把需要確認的功能拉成清單，在一場四個半小時的會議上，與業務、主管一起逐項和銀行討論，盡可能<span class="hl">爭取最完整的功能設計</span>。<br class="nl">最後每一項都會落到四種結果之一：</p>
+      <ul class="verdict">
+        <li><b data-zh="照做，但調整" data-en="Keep, with adjustments">照做，但調整</b><p data-zh="活動登錄只能列出「未額滿、符合資格」的活動。&lt;br class=&quot;nl&quot;&gt;研究想做的預先上架與追蹤，先在設計上保留空間。" data-en="Promotion registration could only list promotions that were open and the user was eligible for.&lt;br class=&quot;nl&quot;&gt;The pre-listing and follow features from research kept room in the design for later.">活動登錄只能列出「未額滿、符合資格」的活動。<br class="nl">研究想做的預先上架與追蹤，先在設計上保留空間。</p></li>
+        <li><b data-zh="找替代做法" data-en="Find a workaround">找替代做法</b><p data-zh="他行繳費拿不到全國繳費網 API，改由 App 幫用戶把繳費代碼算好。&lt;a href=&quot;#pay&quot;&gt;見下一段範例&lt;/a&gt;" data-en="Without the national payment site&#x27;s API for inter-bank payment, the app calculates the payment code for users instead. &lt;a href=&quot;#pay&quot;&gt;See the next section&lt;/a&gt;">他行繳費拿不到全國繳費網 API，改由 App 幫用戶把繳費代碼算好。<a href="#pay">見下一段範例</a></p></li>
+        <li><b data-zh="延到第二階段" data-en="Move to Phase 2">延到第二階段</b><p data-zh="各卡回饋類別、按卡別看回饋明細，要等核心系統換版後才有資料。" data-en="Reward categories and per-card reward details needed data from the new core system.">各卡回饋類別、按卡別看回饋明細，要等核心系統換版後才有資料。</p></li>
+        <li><b data-zh="直接決定不做" data-en="Drop it">直接決定不做</b><p data-zh="他行帳戶的自動扣繳申請（ACH），維持走線下作業。" data-en="Applying for auto-pay from another bank&#x27;s account (ACH) stayed an offline process.">他行帳戶的自動扣繳申請（ACH），維持走線下作業。</p></li>
+      </ul>
+      <h3 class="sub-h" data-zh="拆成兩階段上線" data-en="Launching in two phases">拆成兩階段上線</h3>
+      <p class="body-p" data-zh="如果等核心系統換版後才啟動，加上設計與開發，第一版最快要隔年下半年才能上線，而同業早已推出信用卡 App 多年，因此銀行端急切地希望能盡快上線。&lt;br class=&quot;nl&quot;&gt;我們建議拆成兩階段：&lt;span class=&quot;hl&quot;&gt;先做不受換版影響的功能&lt;/span&gt;，儘快上線、開始累積用戶數據，再依數據迭代。" data-en="Waiting for the core system switch would have pushed the first release to the second half of the following year, while competitors had offered credit card apps for years, so the bank was eager to launch as soon as possible.&lt;br class=&quot;nl&quot;&gt;We proposed two phases: &lt;span class=&quot;hl&quot;&gt;build the features unaffected by the switch first&lt;/span&gt;, launch early, start collecting user data, then iterate on it.">如果等核心系統換版後才啟動，加上設計與開發，第一版最快要隔年下半年才能上線，而同業早已推出信用卡 App 多年，因此銀行端急切地希望能盡快上線。<br class="nl">我們建議拆成兩階段：<span class="hl">先做不受換版影響的功能</span>，儘快上線、開始累積用戶數據，再依數據迭代。</p>
+      <div class="phase">
+        <div>
+          <span class="lab" data-zh="第一階段" data-en="Phase 1">第一階段</span>
+          <p class="rule" data-zh="流程可微調、不受換版影響的" data-en="Flows can be adjusted and unaffected by the switch">流程可微調、不受換版影響的</p>
+          <ul class="chips"><li data-zh="登入註冊" data-en="Login &amp;amp; sign-up">登入註冊</li><li data-zh="開卡" data-en="Card activation">開卡</li><li data-zh="首頁" data-en="Home">首頁</li><li data-zh="帳單" data-en="Bills">帳單</li><li data-zh="繳費" data-en="Payment">繳費</li><li data-zh="辦新卡" data-en="New card application">辦新卡</li><li data-zh="點數" data-en="Points">點數</li><li data-zh="優惠" data-en="Deals">優惠</li><li data-zh="管理後台" data-en="Admin panel">管理後台</li></ul>
+        </div>
+        <div>
+          <span class="lab" data-zh="第二階段" data-en="Phase 2">第二階段</span>
+          <p class="rule" data-zh="換版後才確定能做，或權重較低的" data-en="Only confirmed after the switch, or lower priority">換版後才確定能做，或權重較低的</p>
+          <ul class="chips"><li data-zh="回饋分卡別" data-en="Rewards by card">回饋分卡別</li><li data-zh="行動支付綁定" data-en="Mobile wallet linking">行動支付綁定</li><li data-zh="帳單分期" data-en="Bill installments">帳單分期</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 他行繳費 -->
+    <section id="pay" class="wrap sec decisions">
+      <div class="sec-head"><span class="tagline" data-zh="關鍵決策" data-en="Key Decision">關鍵決策</span><h2 class="sec-title" data-zh="API 拿不到，就先幫用戶把代碼算好" data-en="No API, so we calculated the code for users">API 拿不到，就先幫用戶把代碼算好</h2></div>
+      <article class="dec">
+        <dl>
+          <div><dt data-zh="情境" data-en="Context">情境</dt><dd><span class="dd-t" data-zh="用他行帳戶繳卡費，需要在全國繳費網輸入「銷帳編號」，告訴繳費網這次要繳哪一筆費用。&lt;br class=&quot;nl&quot;&gt;但原帳單上只寫了換算規則，代碼要用戶自己算：" data-en="To pay a credit card bill from another bank&#x27;s account, users enter a &quot;bill reference number&quot; on the national bill payment site, telling it which bill to pay.&lt;br class=&quot;nl&quot;&gt;But the statement only explained the formula; users had to calculate the code themselves:">用他行帳戶繳卡費，需要在全國繳費網輸入「銷帳編號」，告訴繳費網這次要繳哪一筆費用。<br class="nl">但原帳單上只寫了換算規則，代碼要用戶自己算：</span>
+            <div class="code">
+              <div class="code-eq">
+                <div class="seg" data-zh="&lt;small&gt;銀行指定的固定數字&lt;/small&gt;&lt;span&gt;123321&lt;/span&gt;" data-en="&lt;small&gt;A fixed number set by the bank&lt;/small&gt;&lt;span&gt;123321&lt;/span&gt;"><small>銀行指定的固定數字</small><span>123321</span></div>
+                <span class="op">＋</span>
+                <div class="seg conv" data-zh="&lt;small&gt;身分證字號開頭的英文字母，換成兩位數字&lt;/small&gt;&lt;span&gt;A → 01&lt;/span&gt;" data-en="&lt;small&gt;The first letter of the national ID, converted to two digits&lt;/small&gt;&lt;span&gt;A → 01&lt;/span&gt;"><small>身分證字號開頭的英文字母，換成兩位數字</small><span>A → 01</span></div>
+                <span class="op">＋</span>
+                <div class="seg" data-zh="&lt;small&gt;身分證字號的其餘數字&lt;/small&gt;&lt;span&gt;123456789&lt;/span&gt;" data-en="&lt;small&gt;The remaining digits of the national ID&lt;/small&gt;&lt;span&gt;123456789&lt;/span&gt;"><small>身分證字號的其餘數字</small><span>123456789</span></div>
+              </div>
+              <p class="code-out" data-zh="&lt;small&gt;＝ 繳費代碼&lt;/small&gt;&lt;span&gt;123321&lt;i&gt;01&lt;/i&gt;123456789&lt;/span&gt;" data-en="&lt;small&gt;= Payment code&lt;/small&gt;&lt;span&gt;123321&lt;i&gt;01&lt;/i&gt;123456789&lt;/span&gt;"><small>＝ 繳費代碼</small><span>123321<i>01</i>123456789</span></p>
+              <p class="code-cap" data-zh="數字皆為示意。" data-en="All numbers are illustrative.">數字皆為示意。</p>
+            </div>
+          </dd></div>
+          <div><dt data-zh="限制" data-en="Constraint">限制</dt><dd data-zh="專案一開始，我們就請銀行儘早申請全國繳費網的 API，但一直沒有拿到，遺憾到第二階段也沒有。&lt;br class=&quot;nl&quot;&gt;我也試圖想在跳轉網頁時直接幫用戶填入欄位，可惜技術上做不到。" data-en="From day one, we asked the bank to apply for the national payment site&#x27;s API, but it never came through, not even by Phase 2.&lt;br class=&quot;nl&quot;&gt;I also tried to have the fields filled in automatically when redirecting to the site, but it wasn&#x27;t technically possible.">專案一開始，我們就請銀行儘早申請全國繳費網的 API，但一直沒有拿到，遺憾到第二階段也沒有。<br class="nl">我也試圖想在跳轉網頁時直接幫用戶填入欄位，可惜技術上做不到。</dd></div>
+          <div><dt data-zh="決定" data-en="Decision">決定</dt><dd><span class="dd-t" data-zh="在範圍確認的會議上，我提出替代做法：不等 API，App 先幫用戶完成最麻煩的那一步。用戶選擇他行繳費後，App &lt;span class=&quot;hl&quot;&gt;先幫用戶算好代碼&lt;/span&gt;，複製後前往全國繳費網貼上即可，第一階段就上線。" data-en="In the scoping meeting, I proposed a workaround: instead of waiting for the API, the app handles the most tedious step. After users choose inter-bank payment, the app &lt;span class=&quot;hl&quot;&gt;calculates the code for them&lt;/span&gt;; they copy it and paste it on the national payment site. It shipped in Phase 1.">在範圍確認的會議上，我提出替代做法：不等 API，App 先幫用戶完成最麻煩的那一步。用戶選擇他行繳費後，App <span class="hl">先幫用戶算好代碼</span>，複製後前往全國繳費網貼上即可，第一階段就上線。</span>
+            <ol class="payflow" aria-label="他行繳費流程">
+              <li data-zh="&lt;span&gt;帳單&lt;/span&gt;" data-en="&lt;span&gt;Bill&lt;/span&gt;"><span>帳單</span></li>
+              <li data-zh="&lt;span&gt;選擇他行帳戶繳費&lt;/span&gt;" data-en="&lt;span&gt;Choose another bank&#x27;s account&lt;/span&gt;"><span>選擇他行帳戶繳費</span></li>
+              <li class="app" data-zh="&lt;span&gt;App 算好代碼&lt;/span&gt;" data-en="&lt;span&gt;App calculates the code&lt;/span&gt;"><span>App 算好代碼</span></li>
+              <li class="app" data-zh="&lt;span&gt;一鍵複製&lt;/span&gt;" data-en="&lt;span&gt;Copy in one tap&lt;/span&gt;"><span>一鍵複製</span></li>
+              <li data-zh="&lt;span&gt;前往全國繳費網貼上&lt;/span&gt;" data-en="&lt;span&gt;Paste on the payment site&lt;/span&gt;"><span>前往全國繳費網貼上</span></li>
+              <li data-zh="&lt;span&gt;完成繳費&lt;/span&gt;" data-en="&lt;span&gt;Payment done&lt;/span&gt;"><span>完成繳費</span></li>
+            </ol>
+          </dd></div>
+          <div class="cost"><dt data-zh="取捨" data-en="Trade-off">取捨</dt><dd data-zh="用戶還是要離開 App、多貼上一次，不是最理想的體驗；但最容易出錯的換算不用再自己來，功能也不必等一個不知道何時才會到的 API。" data-en="Users still leave the app and paste once more, which isn&#x27;t ideal; but they no longer do the error-prone calculation themselves, and the feature didn&#x27;t have to wait for an API with no arrival date.">用戶還是要離開 App、多貼上一次，不是最理想的體驗；但最容易出錯的換算不用再自己來，功能也不必等一個不知道何時才會到的 API。</dd></div>
+        </dl>
+        <div class="phones three">
+          <figure class="shot-f"><img src="assets/images/cs-cc-pay-code.webp" alt="他行帳戶轉帳繳費：App 列出信用卡機構、算好的銷帳編號與未繳金額，旁邊有複製按鈕" width="750" height="1334" loading="lazy"><figcaption data-zh="&lt;b&gt;App 算好代碼&lt;/b&gt;列出繳費網要填的資訊，銷帳編號旁就是「複製」。" data-en="&lt;b&gt;Code calculated&lt;/b&gt;Lists what the payment site needs, with &quot;Copy&quot; right next to the reference number."><b>App 算好代碼</b>列出繳費網要填的資訊，銷帳編號旁就是「複製」。</figcaption></figure>
+          <figure class="shot-f"><img src="assets/images/cs-cc-pay-copied.webp" alt="點擊複製後跳出「已複製銷帳編號」的提示" width="750" height="1334" loading="lazy"><figcaption data-zh="&lt;b&gt;一鍵複製&lt;/b&gt;複製成功後提示，再按「前往全國繳費網」。" data-en="&lt;b&gt;Copied&lt;/b&gt;A confirmation appears, then users tap &quot;Go to the national payment site&quot;."><b>一鍵複製</b>複製成功後提示，再按「前往全國繳費網」。</figcaption></figure>
+          <figure class="shot-f"><img src="assets/images/cs-cc-paynet.webp" alt="全國繳費網的信用卡費頁面，要填寫信用卡機構、銷帳編號、繳款金額" width="750" height="1624" loading="lazy"><figcaption data-zh="&lt;b&gt;全國繳費網&lt;/b&gt;用戶複製代碼後，貼到「銷帳編號」欄位。" data-en="&lt;b&gt;National payment site&lt;/b&gt;Users paste the copied code into the &quot;bill reference number&quot; field."><b>全國繳費網</b>用戶複製代碼後，貼到「銷帳編號」欄位。</figcaption></figure>
+        </div>
+      </article>
+    </section>
+
+    <!-- 6. 沒爭取到的 -->
+    <section class="wrap sec narrow">
+      <div class="sec-head"><span class="tagline" data-zh="沒爭取到的" data-en="What We Couldn&#x27;t Win">沒爭取到的</span><h2 class="sec-title" data-zh="最重要的功能，卻等不到" data-en="The most important feature never arrived">最重要的功能，卻等不到</h2></div>
+      <div class="lost">
+        <div>
+          <h3 data-zh="回饋拆分：等到最後，才知道做不到" data-en="Reward breakdown: waiting until the end to learn it couldn&#x27;t be done">回饋拆分：等到最後，才知道做不到</h3>
+          <p data-zh="帳單裡的&lt;span class=&quot;hl&quot;&gt;消費分類與回饋來源拆分&lt;/span&gt;（例如線上購物回饋、百貨回饋等），是研究中最重要的需求之一，所以我希望第一階段就上線，當作產品亮點。但因為資料要等核心系統換版，就先順延到了第二階段。" data-en="Splitting the bill by &lt;span class=&quot;hl&quot;&gt;spending category and reward source&lt;/span&gt; (e.g. online shopping rewards, department store rewards) was one of the most important needs from research, so I wanted it in Phase 1 as a product highlight. But the data depended on the core system switch, so it was moved to Phase 2.">帳單裡的<span class="hl">消費分類與回饋來源拆分</span>（例如線上購物回饋、百貨回饋等），是研究中最重要的需求之一，所以我希望第一階段就上線，當作產品亮點。但因為資料要等核心系統換版，就先順延到了第二階段。</p>
+          <p data-zh="然而到了第二階段執行後期，銀行才回覆根據內部回饋統計的方式，系統其實做不到。" data-en="Late in Phase 2, the bank finally told us that, given how it calculates rewards internally, the system couldn&#x27;t support it.">然而到了第二階段執行後期，銀行才回覆根據內部回饋統計的方式，系統其實做不到。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 驗證 -->
+    <section class="wrap sec narrow">
+      <div class="sec-head"><span class="tagline" data-zh="驗證" data-en="Validation">驗證</span><h2 class="sec-title" data-zh="依據功能逐一推進，邊做邊測" data-en="Feature by feature, testing as we went">依據功能逐一推進，邊做邊測</h2></div>
+      <p class="body-p" data-zh="App 設計在每階段功能完成時，中間會執行易用性測試。每場 6 位受測者，受測者是銀行內部同仁，但刻意避開信用卡相關部門，測試前的訪談先確認了他們對信用卡跟理財觀點，與一般上班族無異；測試完成之後，我也&lt;span class=&quot;hl&quot;&gt;另外找了不同理財習慣的親友&lt;/span&gt;再驗證，結果差異不大。" data-en="Each time a stage of the app design was finished, we ran a usability test with 6 participants. They were bank employees, but we deliberately avoided credit card departments, and pre-test interviews confirmed their views on credit cards and money were no different from typical office workers. After testing, I &lt;span class=&quot;hl&quot;&gt;also checked with friends and family with different money habits&lt;/span&gt;, and the results were much the same.">App 設計在每階段功能完成時，中間會執行易用性測試。每場 6 位受測者，受測者是銀行內部同仁，但刻意避開信用卡相關部門，測試前的訪談先確認了他們對信用卡跟理財觀點，與一般上班族無異；測試完成之後，我也<span class="hl">另外找了不同理財習慣的親友</span>再驗證，結果差異不大。</p>
+      <div class="tests">
+        <div>
+          <h3 data-zh="登入" data-en="Login">登入</h3>
+          <dl class="before"><dt data-zh="發現" data-en="Finding">發現</dt><dd data-zh="原本參考行動銀行，用分頁切換網銀會員與信用卡會員。用戶分不清兩者，預設信用卡會員還讓網銀會員輸錯。" data-en="Following the mobile banking app, we first used tabs to switch between online banking members and credit card members. Users couldn&#x27;t tell them apart, and defaulting to credit card members led online banking members to enter the wrong details.">原本參考行動銀行，用分頁切換網銀會員與信用卡會員。用戶分不清兩者，預設信用卡會員還讓網銀會員輸錯。</dd></dl>
+          <span class="arrow" aria-hidden="true">→</span>
+          <dl class="after"><dt data-zh="修改" data-en="Change">修改</dt><dd data-zh="改成兩步驟：先確認身份，再輸入資料；加上「兩種會員有什麼差異」的說明，並記住登入過的身份。" data-en="Split into two steps: confirm the account type first, then enter details; added an explanation of how the two memberships differ, and remembered the last account type used.">改成兩步驟：先確認身份，再輸入資料；加上「兩種會員有什麼差異」的說明，並記住登入過的身份。</dd></dl>
+        </div>
+        <div>
+          <h3 data-zh="熟齡場" data-en="Older-adult session">熟齡場</h3>
+          <dl class="before"><dt data-zh="發現" data-en="Finding">發現</dt><dd data-zh="銀行在研究報告會議上提醒要顧及中高齡卡友，我們主動加開一場熟齡測試。部分受測者會把剩餘額度誤讀成說明文字，也分不清即時消費和未出帳。" data-en="At the research presentation, the bank asked us to keep older cardholders in mind, so we added an extra test with older users. Some read available credit as explanatory text, and couldn&#x27;t tell real-time transactions from unbilled amounts.">銀行在研究報告會議上提醒要顧及中高齡卡友，我們主動加開一場熟齡測試。部分受測者會把剩餘額度誤讀成說明文字，也分不清即時消費和未出帳。</dd></dl>
+          <span class="arrow" aria-hidden="true">→</span>
+          <dl class="after"><dt data-zh="修改" data-en="Change">修改</dt><dd data-zh="強化剩餘額度與常用功能的文字。UI 也調整了最小字級與行距，帳單等內容可以跟著系統字級放大。" data-en="Strengthened the text for available credit and quick actions. UI also adjusted the minimum font size and line spacing, and content such as bills scales with the system font size.">強化剩餘額度與常用功能的文字。UI 也調整了最小字級與行距，帳單等內容可以跟著系統字級放大。</dd></dl>
+        </div>
+        <div>
+          <h3 data-zh="點數兌換" data-en="Points redemption">點數兌換</h3>
+          <dl class="before"><dt data-zh="發現" data-en="Finding">發現</dt><dd data-zh="用戶想不操作就看到點數、只看「我換得到的」、知道換完還剩多少。" data-en="Users wanted to see their points without tapping, see only what they could afford, and know what they&#x27;d have left.">用戶想不操作就看到點數、只看「我換得到的」、知道換完還剩多少。</dd></dl>
+          <span class="arrow" aria-hidden="true">→</span>
+          <dl class="after"><dt data-zh="修改" data-en="Change">修改</dt><dd data-zh="第一屏顯示紅利與現金點數；商品列表加上「我能兌換」篩選；選好支付方式後顯示兌換後餘額；加上「使用最大數量」快捷。" data-en="Bonus and cash points on the first screen; a &quot;Can redeem&quot; filter on the product list; remaining balance shown after choosing a payment method; and a &quot;Use maximum&quot; shortcut.">第一屏顯示紅利與現金點數；商品列表加上「我能兌換」篩選；選好支付方式後顯示兌換後餘額；加上「使用最大數量」快捷。</dd></dl>
+        </div>
+      </div>
+      <div class="phones three">
+        <figure class="shot-f"><img src="assets/images/cs-cc-login.webp" alt="登入頁：先選信用卡會員或網銀會員，下方有「不同會員登入有什麼差別」的說明入口" width="750" height="1624" loading="lazy"><figcaption data-zh="&lt;b&gt;先選身份&lt;/b&gt;信用卡會員與網銀會員分成兩個按鈕，下方是差異說明的入口。" data-en="&lt;b&gt;Choose account type first&lt;/b&gt;Credit card and online banking members get separate buttons, with a link to the differences below."><b>先選身份</b>信用卡會員與網銀會員分成兩個按鈕，下方是差異說明的入口。</figcaption></figure>
+        <figure class="shot-f"><img src="assets/images/cs-cc-login-diff.webp" alt="會員身份差異的說明表：申辦資格、基本功能、能否申請帳戶自動扣款" width="750" height="1334" loading="lazy"><figcaption data-zh="&lt;b&gt;差異說明&lt;/b&gt;用表格說清楚兩種會員的申辦資格與能用的功能。" data-en="&lt;b&gt;Differences&lt;/b&gt;A table spells out eligibility and available features for each membership."><b>差異說明</b>用表格說清楚兩種會員的申辦資格與能用的功能。</figcaption></figure>
+        <figure class="shot-f"><img src="assets/images/cs-cc-points.webp" alt="紅利點數兌換：上方顯示紅利與現金點數，商品列表可切換「我能兌換」" width="750" height="1624" loading="lazy"><figcaption data-zh="&lt;b&gt;紅利點數兌換&lt;/b&gt;第一屏就看到紅利與現金點數，商品可以切換只看「我能兌換」。" data-en="&lt;b&gt;Bonus points redemption&lt;/b&gt;Points are visible on the first screen, and the list can be filtered to &quot;Can redeem&quot;."><b>紅利點數兌換</b>第一屏就看到紅利與現金點數，商品可以切換只看「我能兌換」。</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- 8. 成果 -->
+    <section class="result" id="results">
+      <div class="wrap narrow">
+        <div class="sec-head"><span class="tagline">Result</span><h2 class="sec-title" data-zh="併入改版的網路銀行 App 後，繳費與帳單等信用卡相關功能，仍沿用原本的設計" data-en="After moving into the redesigned banking app, credit card features like payment and bills kept our original design">併入改版的網路銀行 App 後，繳費與帳單等信用卡相關功能，仍沿用原本的設計</h2></div>
+        <ol class="timeline">
+          <li><span class="t">2021.11</span><p data-zh="第一階段上架" data-en="Phase 1 launched">第一階段上架</p></li>
+          <li><span class="t">2022.06</span><p data-zh="第二階段上架" data-en="Phase 2 launched">第二階段上架</p></li>
+          <li><span class="t">2024.08</span><p data-zh="功能併入銀行的行動銀行 App" data-en="Features merged into the bank&#x27;s mobile banking app">功能併入銀行的行動銀行 App</p></li>
+        </ol>
+        <p class="res-why" data-zh="上線約三年後，銀行決定將原本老舊的網路銀行 App 大幅翻修，且決定將信用卡功能併入新版行動銀行 App。&lt;br class=&quot;nl&quot;&gt;但繳費、帳單、辦卡、開卡等信用卡功能，仍沿用我們當初的設計，只是換了新的視覺。" data-en="About three years after launch, the bank overhauled its outdated banking app and moved the credit card features into the new mobile banking app.&lt;br class=&quot;nl&quot;&gt;Payment, bills, card applications, and activation still follow our original design, with only a new visual style.">上線約三年後，銀行決定將原本老舊的網路銀行 App 大幅翻修，且決定將信用卡功能併入新版行動銀行 App。<br class="nl">但繳費、帳單、辦卡、開卡等信用卡功能，仍沿用我們當初的設計，只是換了新的視覺。</p>
+        <ul class="res-notes">
+          <li data-zh="第二階段後期的辦卡欄位整合與之後的第三版，由實習生接手，我沒有參與。" data-en="Late Phase 2 card-application field integration and the later third version were handed to our intern; I wasn&#x27;t involved.">第二階段後期的辦卡欄位整合與之後的第三版，由實習生接手，我沒有參與。</li>
+          <li data-zh="接案專案在交付後無法取得使用數據，因此不列成效數字。" data-en="As an agency project, usage data wasn&#x27;t available after delivery, so no performance numbers are listed.">接案專案在交付後無法取得使用數據，因此不列成效數字。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 9. 反思 -->
+    <section class="wrap sec narrow">
+      <div class="sec-head"><span class="tagline" data-zh="回頭看" data-en="Looking Back">回頭看</span><h2 class="sec-title" data-zh="期望或失望，都是自己的選擇" data-en="Expectation or disappointment is a choice">期望或失望，都是自己的選擇</h2></div>
+      <p class="body-p" data-zh="這是我首次經手銀行業的產品，也認知到銀行業&lt;span class=&quot;hl&quot;&gt;求穩、求安全的特殊性&lt;/span&gt;，讓他們在產品規劃或資訊整合上有一定的限制。尤其要介接不同系統的資料庫、撈取資料進中台統合時，在資安與技術上都有很大的考驗，導致部分理想的設計無法實現。" data-en="This was my first banking product, and I came to see how the industry&#x27;s &lt;span class=&quot;hl&quot;&gt;focus on stability and security&lt;/span&gt; limits product planning and data integration. Pulling data from different systems&#x27; databases into the middleware was a big test for both security and engineering, and some ideal designs couldn&#x27;t be realized.">這是我首次經手銀行業的產品，也認知到銀行業<span class="hl">求穩、求安全的特殊性</span>，讓他們在產品規劃或資訊整合上有一定的限制。尤其要介接不同系統的資料庫、撈取資料進中台統合時，在資安與技術上都有很大的考驗，導致部分理想的設計無法實現。</p>
+      <p class="body-p" data-zh="雖然心中多少有些失落，但了解原委後，才發現是當時的自己&lt;span class=&quot;hl&quot;&gt;考慮太少&lt;/span&gt;。從這個專案起，如果不是我們全權開發的產品，我就會在專案確定啟動時，盡可能積極地向對方的技術團隊拿到所有 API 文件，或其他可以參考的規格表。" data-en="I was a little disappointed, but once I understood why, I realized I &lt;span class=&quot;hl&quot;&gt;hadn&#x27;t thought far enough ahead&lt;/span&gt;. Since this project, whenever we aren&#x27;t building the whole product ourselves, I push to get every API document and reference spec from the client&#x27;s tech team as soon as the project is confirmed.">雖然心中多少有些失落，但了解原委後，才發現是當時的自己<span class="hl">考慮太少</span>。從這個專案起，如果不是我們全權開發的產品，我就會在專案確定啟動時，盡可能積極地向對方的技術團隊拿到所有 API 文件，或其他可以參考的規格表。</p>
+      <p class="body-p" data-zh="雖然沒達到心目中的理想，但我還是特別用自己做的 App 辦了一張卡，並在日常中使用。&lt;br class=&quot;nl&quot;&gt;其實我心裡還是蠻喜歡這個產品的啦！" data-en="It didn&#x27;t reach the ideal I had in mind, but I still applied for a card through the app I designed and use it day to day.&lt;br class=&quot;nl&quot;&gt;Honestly, I still really like this product!">雖然沒達到心目中的理想，但我還是特別用自己做的 App 辦了一張卡，並在日常中使用。<br class="nl">其實我心裡還是蠻喜歡這個產品的啦！</p>
+    </section>
+
+</main>
+
+  <footer id="contact" class="foot">
+    <div class="foot-inner">
+      <p class="foot-label">Contact</p>
+      <a class="foot-mail" href="mailto:rockisworking@gmail.com">rockisworking@gmail.com</a>
+      <nav class="foot-nav" aria-label="頁尾選單">
+        <a href="index.html#case-study">Case Study</a>
+        <a href="index.html#work">Works</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </footer>
+
+  <button id="go-top" type="button" aria-label="回到頂部"><img src="assets/images/icon-gototop.svg" alt=""></button>
+
+  <script src="js/v2.js?v=1796452731"></script>
+  <script src="js/v3.js?v=1796452731"></script>
+</body>
+</html>

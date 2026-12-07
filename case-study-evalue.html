@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EVALUE 充電車 App — Rock Wu</title>
+  <meta name="description" content="EVALUE 充電車 App：在站點還少的導入期市場，用研究定出入門找樁的策略，並在槍頭手順、註冊門檻等限制下，讓用戶盡快體驗品牌優勢。">
+  <!-- Canonical -->
+  <link rel="canonical" href="https://rockisworking.tw/case-study-evalue.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type"        content="article">
+  <meta property="og:url"         content="https://rockisworking.tw/case-study-evalue.html">
+  <meta property="og:title"       content="EVALUE 充電車 App — Rock Wu">
+  <meta property="og:description" content="EVALUE 充電車 App：在站點還少的導入期市場，用研究定出入門找樁的策略，並在槍頭手順、註冊門檻等限制下，讓用戶盡快體驗品牌優勢。">
+  <meta property="og:image"       content="https://rockisworking.tw/assets/images/ev-hero-bg.webp">
+  <meta property="og:image:width"  content="1408">
+  <meta property="og:image:height" content="768">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="EVALUE 充電車 App — Rock Wu">
+  <meta name="twitter:description" content="EVALUE 充電車 App：在站點還少的導入期市場，用研究定出入門找樁的策略，並在槍頭手順、註冊門檻等限制下，讓用戶盡快體驗品牌優勢。">
+  <meta name="twitter:image"       content="https://rockisworking.tw/assets/images/ev-hero-bg.webp">
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/v3.css?v=1796452731">
+  <script>
+    /* Google Analytics（GA4）：本機預覽不送資料，只把事件印在 console 與 window.__gaDebug 方便檢查 */
+    (function () {
+      var id = 'G-4WFPJKY6EG';
+      var local = ['localhost', '127.0.0.1', '[::1]'].indexOf(location.hostname) > -1;
+      window.dataLayer = window.dataLayer || [];
+      if (local) {
+        window.gtag = function () { var a = [].slice.call(arguments); (window.__gaDebug = window.__gaDebug || []).push(a); console.info('[GA debug]', a); };
+        return;
+      }
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date()); gtag('config', id);
+      var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id; document.head.appendChild(s);
+    })();
+  </script>
+</head>
+<body data-root="">
+
+  <header class="bar">
+    <div class="bar-inner">
+      <a class="logo" href="index.html" aria-label="Rock Wu">
+        <img src="assets/images/favicon.svg" alt="">
+      </a>
+      <nav class="bar-nav" aria-label="主選單">
+        <a class="active" href="index.html#case-study">Case Study</a>
+        <a href="index.html#work">Works</a>
+        <a href="about.html">About</a>
+      </nav>
+      <div class="lang" role="group" aria-label="語言"><span class="on" data-lang="zh" role="button" tabindex="0">繁中</span><span data-lang="en" role="button" tabindex="0">EN</span></div>
+    </div>
+  </header>
+
+<style>
+:root { --case: oklch(.86 .09 205); }   /* 案例色：色相 205（從未分配候選挑選；與 edoc 的 250 差 45°，首頁排序時不要相鄰） */
+.case-ink { color: color-mix(in oklch, var(--case) 70%, var(--ink)); }
+
+/* 首屏：案名是英文，不直排，改成橫排大字（副標在上、hashtag 在下），同視覺規範 */
+.cs-hero-inner > div:first-child { grid-template-columns: 1fr; grid-template-rows: auto; grid-template-areas: "sub" "title" "tags"; align-self: center; row-gap: .35rem; }
+.cs-title { writing-mode: horizontal-tb; font-family: var(--display); font-weight: 700; line-height: .9; letter-spacing: 0; color: var(--brand); font-size: clamp(3.4rem, 8vw, 7.2rem); }
+.cs-title small { display: block; margin-top: .2em; font-family: var(--text); font-weight: 900; font-size: .36em; line-height: 1.2; letter-spacing: .04em; color: var(--ink); }
+.cs-sub { writing-mode: horizontal-tb; padding-top: 0; letter-spacing: .04em; }
+.cs-tags { flex-direction: row; flex-wrap: wrap; gap: .2rem 1.2rem; margin-top: .3rem; padding-bottom: 0; }
+@media (min-width: 901px) {
+  .cs-hero-inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .cs-media .ph-main { left: auto; right: 3%; }
+  .cs-media .ph-side { left: auto; right: 30%; }
+  .cs-media::before { left: -12%; width: 70%; }   /* 色塊往左突出到底圖外 */
+  html[lang="en"] .cs-media::before { left: -3%; width: 62%; }   /* 英文標籤較長，色塊少突出一點 */
+}
+.hero-note { max-width: var(--max); margin: .8rem auto 0; padding: 0 var(--gutter); text-align: right; font-size: var(--fs-meta); color: var(--muted); }
+
+/* 兩支手機錯落傾斜：後方一支向左斜、前方一支向右斜，底部對齊 */
+.cs-media > img.bg { inset: 0 0 14% 4%; width: 96%; object-position: 70% 50%; }   /* 底圖：讓右側的充電樁與人露在手機旁 */
+.cs-media .ph { transform-origin: 50% 100%; }
+.cs-media .ph-side { height: 80%; bottom: 7%; transform: rotate(-9deg); }
+.cs-media .ph-main { height: 84%; bottom: 4%; transform: rotate(3deg); }
+
+/* 區塊：內文欄較窄 */
+.narrow { max-width: calc(56rem + 2 * var(--gutter)); }
+main .narrow .sec-head { flex-direction: column; align-items: flex-start; gap: .7rem; margin-bottom: 1.6rem; }
+main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
+.body-p { font-size: var(--fs-body); line-height: 1.85; max-width: 52rem; }
+.body-p + .body-p { margin-top: 1rem; }
+.sub-h { font-weight: 900; font-size: 1.375rem; line-height: 1.45; margin: 3.4rem 0 1.2rem; }
+.fig { margin-top: 2.4rem; }
+.fig img { width: 100%; height: auto; display: block; border: 1px solid var(--rule-soft); background: #fff; }
+.fig figcaption, .photos figcaption { margin-top: .7rem; font-size: var(--fs-small); line-height: 1.6; color: var(--muted); }
+.fig figcaption b, .photos figcaption b { display: block; color: var(--ink); font-weight: 700; }
+.phones { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2.4rem); align-items: start; margin-top: 2.4rem; }
+.phones.two { --n: 2; max-width: 38rem; margin-left: auto; margin-right: auto; }
+.phones img { width: 100%; height: auto; }
+.phones figcaption { margin-top: .9rem; font-size: var(--fs-small); line-height: 1.6; color: var(--muted); }
+.phones figcaption b { display: block; color: var(--ink); font-weight: 700; }
+.photos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(.8rem, 2vw, 1.6rem); margin-top: 2rem; align-items: start; }
+.photos figure:first-child { grid-row: span 2; }
+.photos figure:first-child img { aspect-ratio: 3 / 4; }
+.photos img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+
+/* 我負責的範圍：主導／交接／不是我做的 */
+.scope-lead { font-weight: 900; font-size: clamp(1.4rem, 2.4vw, 1.875rem); line-height: 1.55; max-width: 48rem; margin-bottom: 2rem; }
+.own { display: grid; grid-template-columns: 1.25fr 1fr; gap: 0 2.4rem; border-top: 2px solid var(--ink); }
+.own > div { padding: 1.1rem 0 1.4rem; }
+.own .col2 { border-left: 1px solid var(--rule-soft); padding-left: 2.4rem; }
+.own h3 { font-weight: 900; font-size: 1.125rem; margin-bottom: .6rem; }
+.own h3 span { display: inline-block; padding: .1rem .5rem; background: color-mix(in oklch, var(--case) 45%, var(--paper)); }
+.own ul { list-style: none; display: grid; gap: .5rem; }
+.own li { line-height: 1.75; padding-left: 1rem; position: relative; }
+.own li::before { content: "—"; position: absolute; left: 0; color: var(--muted); }
+.own .none { margin-top: 1.4rem; padding-top: 1rem; border-top: 1px dashed var(--ink); }
+
+/* 研究：三個洞察、設計方向 */
+@media (min-width: 901px) { .research-nums { grid-template-columns: repeat(4, 1fr); } }
+.d3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin-top: 2.4rem; }
+.d3 > div { border-top: 1px solid var(--rule); padding-top: 1rem; }
+.d3 h3 { font-weight: 900; font-size: 1.125rem; line-height: 1.45; margin-bottom: .5rem; }
+.d3 p { line-height: 1.8; }
+.position { margin-top: 3rem; padding: 2rem 2.2rem 2.2rem; background: var(--brand); color: var(--paper); }
+.position .lab { font-size: var(--fs-meta); letter-spacing: .14em; opacity: .8; }
+.position p.big { font-weight: 900; font-size: clamp(1.3rem, 2.2vw, 1.625rem); line-height: 1.6; margin-top: .4rem; }
+.position p + p:not(.big) { margin-top: 1rem; line-height: 1.85; }
+
+/* 取捨：研究說的 vs 我的主張 */
+.versus { display: grid; grid-template-columns: 1fr 1fr; margin-top: 2rem; border-top: 2px solid var(--ink); }
+.versus > div { padding: 1.2rem 1.6rem 1.6rem 0; }
+.versus > div + div { padding: 1.2rem 0 1.6rem 1.6rem; border-left: 1px solid var(--rule-soft); background: linear-gradient(90deg, color-mix(in oklch, var(--case) 22%, var(--paper)) 0%, var(--paper) 100%); padding-left: 1.6rem; }
+.versus .lab { font-size: var(--fs-meta); letter-spacing: .1em; font-weight: 700; color: var(--muted); }
+.versus h3 { font-weight: 900; font-size: 1.25rem; line-height: 1.5; margin: .3rem 0 .7rem; }
+.versus p { line-height: 1.8; }
+.contrast { list-style: none; display: grid; grid-template-columns: 1fr 1fr; margin-top: 1.6rem; border-top: 1px solid var(--ink); }
+.contrast li { padding: 1rem 1.4rem 1.2rem 0; }
+.contrast li + li { padding-left: 1.4rem; border-left: 1px solid var(--rule-soft); }
+.contrast b { display: block; font-weight: 900; margin-bottom: .4rem; }
+.contrast p { line-height: 1.75; }
+.contrast .ico { display: block; height: 8.4rem; width: auto; max-width: 100%; margin: .2rem 0 .6rem -.4rem; mix-blend-mode: multiply; }
+
+/* 沒做到的 */
+.lost { margin-top: 1rem; display: grid; gap: 2.4rem; max-width: 52rem; }
+.lost > div { border-top: 1px dashed var(--ink); padding-top: 1rem; }
+.lost h3 { font-weight: 900; font-size: 1.25rem; line-height: 1.45; margin-bottom: .7rem; }
+.lost p { line-height: 1.8; }
+.lost .one-phone { max-width: 16rem; margin-top: 1.4rem; }
+.lost .car { display: grid; grid-template-columns: 21rem minmax(0, 21rem); gap: 2.4rem; align-items: start; }
+.lost .car .one-phone { max-width: none; }
+.lost .car .one-phone { margin-top: 0; }
+.lost .one-phone img { width: 100%; height: auto; }
+.lost .one-phone figcaption { margin-top: .7rem; font-size: var(--fs-small); line-height: 1.6; color: var(--muted); }
+
+/* 成果與反思 */
+.timeline { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 2rem; border-top: 1px solid var(--rule); }
+.timeline li { padding: 1.2rem 1.4rem 1.4rem 0; }
+.timeline li + li { padding-left: 1.4rem; border-left: 1px solid var(--rule); }
+.timeline .t { display: block; font-family: var(--display); font-weight: 600; font-size: clamp(2rem, 3.6vw, 2.75rem); line-height: 1; color: var(--brand); }
+.timeline p { margin-top: .6rem; font-size: var(--fs-small); line-height: 1.65; color: var(--muted); }
+.res-why { font-weight: 900; font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.6; margin-top: 2.4rem; max-width: 48rem; }
+.store { margin-top: 2rem; max-width: 34rem; background: #fff; border: 1px solid var(--rule-soft); }
+.store img { width: 100%; height: auto; display: block; }
+
+@media (max-width: 900px) {
+  .cs-title { font-size: min(18vw, 5.6rem); }
+  .cs-media { aspect-ratio: 5 / 4; }
+  .hero-note { text-align: left; }
+  .own, .d3, .versus, .contrast, .timeline { grid-template-columns: 1fr; }
+  .own .col2 { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule-soft); }
+  .versus > div, .versus > div + div { padding: 1.2rem 0 1.4rem; border-left: 0; }
+  .versus > div + div { border-top: 1px solid var(--rule-soft); padding-left: 1rem; }
+  .contrast li, .contrast li + li { padding: 1rem 0 1.2rem; border-left: 0; }
+  .contrast li + li, .timeline li + li { border-top: 1px solid var(--rule-soft); }
+  .timeline li, .timeline li + li { padding: 1rem 0 1.2rem; border-left: 0; }
+  .lost .car { grid-template-columns: 1fr; gap: 1.2rem; }
+  .lost .car .one-phone { max-width: 17rem; }
+  .photos { grid-template-columns: 1fr; }
+  .photos figure:first-child { grid-row: auto; }
+  .photos img, .photos figure:first-child img { aspect-ratio: 16 / 10; }
+  .photos figure:first-child img { aspect-ratio: 3 / 4; max-width: 22rem; }
+  .phones { --n: 2; }
+  .phones.three > :last-child { grid-column: 1 / -1; max-width: calc(50% - .5rem); }
+  .position { padding: 1.8rem 1.4rem 2rem; }
+}
+</style>
+<main>
+
+    <!-- Hero -->
+    <section class="cs-hero">
+      <div class="cs-hero-inner">
+        <div>
+          <div class="cs-tags" data-zh="
+            &lt;span&gt;#IoT&lt;/span&gt;&lt;span&gt;#軟硬整合&lt;/span&gt;&lt;span&gt;#使用者研究&lt;/span&gt;&lt;span&gt;#產品策略&lt;/span&gt;
+          " data-en="&lt;span&gt;#IoT&lt;/span&gt;&lt;span&gt;#HW-SWIntegration&lt;/span&gt;&lt;span&gt;#UserResearch&lt;/span&gt;&lt;span&gt;#ProductStrategy&lt;/span&gt;">
+            <span>#IoT</span><span>#軟硬整合</span><span>#使用者研究</span><span>#產品策略</span>
+          </div>
+          <p class="cs-sub" data-zh="讓用戶快速體驗品牌優勢" data-en="Help Users Experience the Brand&#x27;s Strengths, Fast">讓用戶快速體驗品牌優勢</p>
+          <h1 class="cs-title" data-zh="EVALUE&lt;small&gt;充電車 App&lt;/small&gt;" data-en="EVALUE&lt;small&gt;Charging App&lt;/small&gt;">EVALUE<small>充電車 App</small></h1>
+        </div>
+        <div class="cs-media">
+          <img class="bg" src="assets/images/ev-hero-bg.webp" alt="" width="1408" height="768">
+          <img class="ph ph-side" src="assets/images/ev-hero-side.webp" alt="站點資訊頁：站點名稱、空位數、場域照片、地址與停車格" width="802" height="1664">
+          <img class="ph ph-main" src="assets/images/ev-hero-main.webp" alt="地圖首頁：自有站點顯示 DC 與 AC 剩餘樁數，其他品牌站點是較小的閃電圖標" width="802" height="1664">
+        </div>
+      </div>
+      <p class="hero-note" data-zh="畫面中的車廠標誌已移除，以保護合作資訊" data-en="Automaker logos in the screens have been removed to protect partner information">畫面中的車廠標誌已移除，以保護合作資訊</p>
+    </section>
+
+    <!-- 角色與範圍 -->
+    <div class="info">
+      <div class="info-sm">
+        <h2>Role</h2>
+        <p class="role-main">UX Designer</p>
+        <ul>
+          <li data-zh="前期研究：訪談、問卷、實地走訪" data-en="Early research: interviews, surveys, on-site visits">前期研究：訪談、問卷、實地走訪</li>
+          <li data-zh="研究結論與設計提案" data-en="Research conclusions and design proposal">研究結論與設計提案</li>
+          <li data-zh="User Story Mapping 與資訊架構" data-en="User story mapping and information architecture">User Story Mapping 與資訊架構</li>
+          <li data-zh="易用性測試" data-en="Usability testing">易用性測試</li>
+          <li data-zh="第一階段線框：建立基本結構，後段交接並 review" data-en="Phase 1 wireframes: built the base structure, then handed off and reviewed">第一階段線框：建立基本結構，後段交接並 review</li>
+        </ul>
+      </div>
+      <div class="info-sm">
+        <h2>Team</h2>
+        <p class="role-main">果思設計</p>
+        <ul><li data-zh="UX 2：我、新人 UX（接手後期設計）" data-en="UX × 2: me, plus a newer UX designer (took over the later design)">UX 2：我、新人 UX（接手後期設計）</li><li data-zh="UI 2、PM 1" data-en="UI × 2, PM × 1">UI 2、PM 1</li><li data-zh="iOS 2、Android 2" data-en="iOS × 2, Android × 2">iOS 2、Android 2</li></ul>
+      </div>
+      <div class="info-sm">
+        <h2>Period</h2>
+        <p class="role-main">2021–2022</p>
+        <ul><li data-zh="iOS／Android App" data-en="iOS / Android app">iOS／Android App</li><li data-zh="第一階段 2022.03 上線" data-en="Phase 1 launched 2022.03">第一階段 2022.03 上線</li><li data-zh="委託公司保密" data-en="Client kept confidential">委託公司保密</li></ul>
+      </div>
+    </div>
+    <div class="info-gap"></div>
+
+    <!-- 1. 我負責的範圍 -->
+    <section class="wrap sec narrow">
+      <div class="sec-head"><span class="tagline" data-zh="我負責的範圍" data-en="My Scope">我負責的範圍</span><h2 class="sec-title" data-zh="我先研究與定義產品，新人接手後續" data-en="I Defined the Product Through Research; a New Designer Took It From There">我先研究與定義產品，新人接手後續</h2></div>
+      <p class="scope-lead" data-zh="面對一個正在導入期的產品市場，與剛起步的品牌。我需要先把研究變成設計方向。" data-en="A product market still in its early stage, and a brand just getting started. I had to turn research into design direction first.">面對一個正在導入期的產品市場，與剛起步的品牌。我需要先把研究變成設計方向。</p>
+      <div class="own">
+        <div>
+          <h3 data-zh="&lt;span&gt;我主導&lt;/span&gt;" data-en="&lt;span&gt;What I led&lt;/span&gt;"><span>我主導</span></h3>
+          <ul>
+            <li data-zh="前期研究：需求訪談、專家訪談、用戶訪談、問卷，以及兩次站點實地觀察" data-en="Early research: stakeholder interviews, expert interviews, user interviews, surveys, and two on-site station visits">前期研究：需求訪談、專家訪談、用戶訪談、問卷，以及兩次站點實地觀察</li>
+            <li data-zh="研究結論與設計提案，User Story Mapping 與資訊架構" data-en="Research conclusions and design proposal, user story mapping, information architecture">研究結論與設計提案，User Story Mapping 與資訊架構</li>
+            <li data-zh="易用性測試" data-en="Usability testing">易用性測試</li>
+            <li data-zh="專案前期的每週例會：向客戶報告、討論並定案" data-en="Weekly meetings in the early phase: reported to the client, discussed, and got decisions">專案前期的每週例會：向客戶報告、討論並定案</li>
+          </ul>
+        </div>
+        <div class="col2">
+          <h3 data-zh="&lt;span&gt;我交接出去&lt;/span&gt;" data-en="&lt;span&gt;What I handed off&lt;/span&gt;"><span>我交接出去</span></h3>
+          <ul>
+            <li data-zh="Workshop：由新人主持，我在場監督" data-en="Workshop: run by the new designer, with me present to supervise">Workshop：由新人主持，我在場監督</li>
+            <li data-zh="第一階段線框：WF基本結構建立完成後交給新人接手，我負責 review" data-en="Phase 1 wireframes: once the base wireframe structure was done, I handed it over and reviewed">第一階段線框：WF基本結構建立完成後交給新人接手，我負責 review</li>
+            <li data-zh="專案後段的每週例會，交給新人" data-en="Weekly meetings in the later phase, handed to the new designer">專案後段的每週例會，交給新人</li>
+          </ul>
+        </div>
+      </div>
+      <nav class="jump">
+        <span data-zh="跳到" data-en="Jump to">跳到</span>
+        <a class="btn" href="#trade" data-zh="站點取捨 ↓" data-en="Station trade-off ↓">站點取捨 ↓</a>
+        <a class="btn" href="#lost" data-zh="沒做到的 ↓" data-en="What didn&#x27;t happen ↓">沒做到的 ↓</a>
+        <a class="btn" href="#results" data-zh="成果 ↓" data-en="Result ↓">成果 ↓</a>
+      </nav>
+    </section>
+
+    <!-- 2. 研究 -->
+    <section class="wrap sec narrow">
+      <div class="sec-head"><span class="tagline" data-zh="研究" data-en="Research">研究</span><h2 class="sec-title" data-zh="研究與訪談很重要，但到現場更重要" data-en="Research and Interviews Matter, but Being There Matters More">研究與訪談很重要，但到現場更重要</h2></div>
+      <p class="body-p" data-zh="專案中，我先和客戶四個部門個別進行需求訪談，再訪談三位專家與四位車主，並做了 200 多份問卷；Prototype 完成後，也做了六場易用性測試。&lt;br&gt;但最有印象與影響力的，是我&lt;span class=&quot;hl&quot;&gt;親身走到充電站&lt;/span&gt;那一刻。" data-en="In this project I first held separate requirement interviews with four departments on the client side, then interviewed three experts and four car owners, and ran a survey with 200+ responses. After the prototype, I also ran six usability tests.&lt;br&gt;But what left the deepest mark was the moment I &lt;span class=&quot;hl&quot;&gt;walked into a charging station myself&lt;/span&gt;.">專案中，我先和客戶四個部門個別進行需求訪談，再訪談三位專家與四位車主，並做了 200 多份問卷；Prototype 完成後，也做了六場易用性測試。<br>但最有印象與影響力的，是我<span class="hl">親身走到充電站</span>那一刻。</p>
+      <dl class="nums research-nums">
+        <div><dt data-zh="需求訪談：IT、客服、產品營運、行銷各一場" data-en="Requirement interviews: IT, customer service, product operations, marketing, one each">需求訪談：IT、客服、產品營運、行銷各一場</dt><dd data-zh="4&lt;small&gt;場&lt;/small&gt;" data-en="4&lt;small&gt; sessions&lt;/small&gt;">4<small>場</small></dd></div>
+        <div><dt data-zh="專家訪談：電動車市場、軟體趨勢、車主行為" data-en="Expert interviews: EV market, software trends, car owner behavior">專家訪談：電動車市場、軟體趨勢、車主行為</dt><dd data-zh="3&lt;small&gt;位&lt;/small&gt;" data-en="3&lt;small&gt; experts&lt;/small&gt;">3<small>位</small></dd></div>
+        <div><dt data-zh="用戶訪談，另有五個品牌的脈絡訪查" data-en="User interviews, plus context visits to five brands">用戶訪談，另有五個品牌的脈絡訪查</dt><dd data-zh="4&lt;small&gt;場&lt;/small&gt;" data-en="4&lt;small&gt; sessions&lt;/small&gt;">4<small>場</small></dd></div>
+        <div><dt data-zh="易用性測試" data-en="Usability tests">易用性測試</dt><dd data-zh="6&lt;small&gt;場&lt;/small&gt;" data-en="6&lt;small&gt; sessions&lt;/small&gt;">6<small>場</small></dd></div>
+      </dl>
+      <h3 class="sub-h" data-zh="站點現場：問題不在畫面上" data-en="On Site at the Station: The Problem Isn&#x27;t on the Screen">站點現場：問題不在畫面上</h3>
+      <p class="body-p" data-zh="站點觀察有兩次。第一次在專案剛啟動時，我隨機找了一個有充電樁的停車場，從進場、停車、掃樁一路實際走一次，看設備、環境與動線，並記錄下方照片與團隊分享。&lt;br&gt;第二次由客戶帶領到品牌旗艦充電站，了解品牌產品實際的設備與操作。" data-en="I made two station visits. The first was right after the project started: I picked a parking lot with chargers at random and walked through the whole process, from entering and parking to scanning the charger, looking at the equipment, environment, and flow, and recorded the photos below to share with the team.&lt;br&gt;The second time, the client took us to the brand&#x27;s flagship charging station to see the actual equipment and how it&#x27;s operated.">站點觀察有兩次。第一次在專案剛啟動時，我隨機找了一個有充電樁的停車場，從進場、停車、掃樁一路實際走一次，看設備、環境與動線，並記錄下方照片與團隊分享。<br>第二次由客戶帶領到品牌旗艦充電站，了解品牌產品實際的設備與操作。</p>
+      <div class="photos">
+        <figure><img class="photo-mono" src="assets/images/ev-field-sign.webp" alt="停車場的進出場與充電程序立牌" loading="lazy"><figcaption data-zh="&lt;b&gt;立牌&lt;/b&gt;進場、停車、啟動、充電、繳費、整線、離場，共七步。" data-en="&lt;b&gt;Sign&lt;/b&gt;Enter, park, start, charge, pay, return the cable, leave: seven steps in all."><b>立牌</b>進場、停車、啟動、充電、繳費、整線、離場，共七步。</figcaption></figure>
+        <figure><img class="photo-mono" src="assets/images/ev-field-pay.webp" alt="繳費機旁貼著臨時的說明紙條" loading="lazy"><figcaption data-zh="&lt;b&gt;繳費機&lt;/b&gt;機器旁臨時貼上的說明紙條，現場的指引常靠紙條補洞。" data-en="&lt;b&gt;Payment machine&lt;/b&gt;A makeshift note taped next to the machine; on site, paper notes often patch the gaps in guidance."><b>繳費機</b>機器旁臨時貼上的說明紙條，現場的指引常靠紙條補洞。</figcaption></figure>
+        <figure><img class="photo-mono" src="assets/images/ev-field-dc.webp" alt="DC 快充樁同時有 CHAdeMO 與 CCS1 兩種槍頭，螢幕旁貼著操作流程" loading="lazy"><figcaption data-zh="&lt;b&gt;DC 快充樁&lt;/b&gt;同一支樁有兩種槍頭，操作流程貼在螢幕旁。" data-en="&lt;b&gt;DC fast charger&lt;/b&gt;One charger has two kinds of plugs, with the instructions posted beside the screen."><b>DC 快充樁</b>同一支樁有兩種槍頭，操作流程貼在螢幕旁。</figcaption></figure>
+      </div>
+      <div class="d3">
+        <div>
+          <h3 data-zh="人、機器與環境一起要考慮" data-en="People, Machines, and Environment Together">人、機器與環境一起要考慮</h3>
+          <p data-zh="有些露天的充電樁，遇到下雨時車主需要一手撐傘一手拿槍，還要拿手機操作；當用戶忽略了任何一個環節，充電體驗就會非常艱困。" data-en="Some outdoor chargers get rained on, and the owner has to hold an umbrella in one hand, the plug in the other, and operate a phone as well. If the user misses any one step, the charging experience gets very hard.">有些露天的充電樁，遇到下雨時車主需要一手撐傘一手拿槍，還要拿手機操作；當用戶忽略了任何一個環節，充電體驗就會非常艱困。</p>
+        </div>
+        <div>
+          <h3 data-zh="啟動失敗兩次，用戶就放棄" data-en="Fail to Start Twice and Users Give Up">啟動失敗兩次，用戶就放棄</h3>
+          <p data-zh="易用性測試裡，用戶不想乾等，也不能接受反覆失敗。啟動這一步只有兩次機會，就決定了他們對該品牌的評價。" data-en="In usability tests, users didn&#x27;t want to wait around and couldn&#x27;t accept repeated failures. The start step gives only two chances, and that decides how they judge the brand.">易用性測試裡，用戶不想乾等，也不能接受反覆失敗。啟動這一步只有兩次機會，就決定了他們對該品牌的評價。</p>
+        </div>
+        <div>
+          <h3 data-zh="第一次接觸 App 就是要充電了" data-en="Their First Contact with the App Is When They Need to Charge">第一次接觸 App 就是要充電了</h3>
+          <p data-zh="已經要充電的新用戶要先：下載、填註冊欄位、收 OTP、綁信用卡、再收一次 OTP，之後才輪到掃樁。而每一個步驟都是潛在的流失點。" data-en="A new user who already needs to charge has to: download the app, fill in registration fields, receive an OTP, link a credit card, and receive another OTP, and only then scan the charger. Every one of these steps is a potential drop-off.">已經要充電的新用戶要先：下載、填註冊欄位、收 OTP、綁信用卡、再收一次 OTP，之後才輪到掃樁。而每一個步驟都是潛在的流失點。</p>
+        </div>
+      </div>
+      <div class="position">
+        <span class="lab" data-zh="設計方向" data-en="Design Direction">設計方向</span>
+        <p class="big" data-zh="讓用戶最快體驗到這個品牌的優點。" data-en="Let users experience the brand&#x27;s strengths as fast as possible.">讓用戶最快體驗到這個品牌的優點。</p>
+        <p data-zh="那時 EVALUE 的站點還不多，品牌也剛起步。與其要求用戶先認同品牌，不如讓第一次使用順到不用思考，並讓自家站點的好處一眼就看得到。當一位新車主第一次打開 App 來充電，就是留住他的機會。若用戶使用體驗良好，就會有較高的回訪率，反之亦然。&lt;br&gt;「第一次接觸的感受」，後面的取捨，都圍著這件事。" data-en="At the time EVALUE had few stations, and the brand was just starting out. Rather than ask users to buy into the brand first, I wanted the first use to be so smooth they didn&#x27;t have to think, and the benefits of the brand&#x27;s own stations visible at a glance. When a new EV owner opens the app to charge for the first time, that is the chance to keep them. A good experience means a higher return rate, and the reverse is also true.&lt;br&gt;Every trade-off after this revolves around that “first impression.”">那時 EVALUE 的站點還不多，品牌也剛起步。與其要求用戶先認同品牌，不如讓第一次使用順到不用思考，並讓自家站點的好處一眼就看得到。當一位新車主第一次打開 App 來充電，就是留住他的機會。若用戶使用體驗良好，就會有較高的回訪率，反之亦然。<br>「第一次接觸的感受」，後面的取捨，都圍著這件事。</p>
+      </div>
+      <figure class="fig">
+        <img src="assets/images/ev-ia.webp" alt="資訊架構：尋找充電站、充電流程、會員資料、歷史帳單、獎勵與優惠、付款方式設定、購買方案，紅字為第二階段項目" width="2304" height="1105" loading="lazy">
+        <figcaption data-zh="&lt;b&gt;資訊架構&lt;/b&gt;把研究收斂成「尋找充電站」與「充電流程」兩條主線；紅字是第二階段的項目。" data-en="&lt;b&gt;Information architecture&lt;/b&gt;Research distilled into two main lines, “Find a station” and “Charging flow”; items in red are Phase 2."><b>資訊架構</b>把研究收斂成「尋找充電站」與「充電流程」兩條主線；紅字是第二階段的項目。</figcaption>
+      </figure>
+    </section>
+
+    <!-- 3. 讓用戶快速抵達 -->
+    <section class="wrap sec narrow">
+      <div class="sec-head"><span class="tagline" data-zh="快速抵達" data-en="Getting There Fast">快速抵達</span><h2 class="sec-title" data-zh="第一次使用，要在最短時間內充到電" data-en="The First Use Should Get Users Charging in the Shortest Time">第一次使用，要在最短時間內充到電</h2></div>
+      <p class="body-p" data-zh="舊流程要走完下載、註冊欄位、註冊 OTP、綁信用卡、綁卡 OTP，才輪到掃樁。&lt;br&gt;我在提案中把它拆成三個斷點，並主張用 Apple、Google 登入搭配 App Clips（免下載），掃完設備的 QR code，就能直接進入充電。" data-en="The old flow required downloading, registration fields, registration OTP, linking a credit card, and a card OTP before users could scan a charger.&lt;br&gt;In my proposal I split it into three break points and argued for Apple and Google sign-in plus App Clips (no download): scan the equipment&#x27;s QR code and go straight into charging.">舊流程要走完下載、註冊欄位、註冊 OTP、綁信用卡、綁卡 OTP，才輪到掃樁。<br>我在提案中把它拆成三個斷點，並主張用 Apple、Google 登入搭配 App Clips（免下載），掃完設備的 QR code，就能直接進入充電。</p>
+      <figure class="fig">
+        <img src="assets/images/ev-clips.webp" alt="改版前後對照：改版前有三個斷點、需要填寫註冊欄位與兩次 OTP；改版後掃現場 QR code 後以 Apple 或 Google 登入與授權即可啟用充電" width="2190" height="940" loading="lazy">
+        <figcaption data-zh="&lt;b&gt;提案時的前後對照&lt;/b&gt;上排是當時的流程與三個斷點，下排是提案中的做法。" data-en="&lt;b&gt;Before and after in the proposal&lt;/b&gt;The top row is the flow at the time with its three break points; the bottom row is what I proposed."><b>提案時的前後對照</b>上排是當時的流程與三個斷點，下排是提案中的做法。</figcaption>
+      </figure>
+      <p class="body-p" style="margin-top:2rem" data-zh="&lt;span class=&quot;hl&quot;&gt;App Clips 最後沒有做出來。&lt;/span&gt;因為需要另外申請，而並未取得同意。&lt;br&gt;既然註冊躲不掉，我們就把它縮到最小。" data-en="&lt;span class=&quot;hl&quot;&gt;App Clips didn&#x27;t get built in the end.&lt;/span&gt; It required a separate application, and approval wasn&#x27;t granted.&lt;br&gt;Since registration couldn&#x27;t be avoided, we shrank it to the minimum."><span class="hl">App Clips 最後沒有做出來。</span>因為需要另外申請，而並未取得同意。<br>既然註冊躲不掉，我們就把它縮到最小。</p>
+      <h3 class="sub-h" data-zh="註冊欄位最小化" data-en="Minimizing Registration Fields">註冊欄位最小化</h3>
+      <p class="body-p" data-zh="第一階段的註冊，必填只有&lt;span class=&quot;hl&quot;&gt;手機 OTP、姓名、Email&lt;/span&gt;（電子發票）。用手機 OTP 取代密碼，既能驗證身分，久沒打開也不用擔心忘記密碼；若是快速登入，也可以直接用 Apple 帳戶繼續。" data-en="In the Phase 1 registration, the only required fields are &lt;span class=&quot;hl&quot;&gt;phone OTP, name, and email&lt;/span&gt; (for e-invoices). A phone OTP replaces the password: it verifies identity, and users don&#x27;t have to worry about forgetting a password after a long time away. With quick sign-in, they can also just continue with their Apple account.">第一階段的註冊，必填只有<span class="hl">手機 OTP、姓名、Email</span>（電子發票）。用手機 OTP 取代密碼，既能驗證身分，久沒打開也不用擔心忘記密碼；若是快速登入，也可以直接用 Apple 帳戶繼續。</p>
+      <p class="body-p" data-zh="客戶當然想多收一些資料。而我們沒有直接拒絕，而是逐項討論，哪些才是真的必要。留下來後，其餘欄位都改成選填，並用「全部填寫完成即可領取獎勵 50 點」為誘因，讓用戶體驗過後，願意自己到會員中心補填個人及車款與車牌資料。" data-en="Of course the client wanted to collect more data. We didn&#x27;t refuse outright; we went through the fields one by one to decide which were truly necessary. Everything else became optional, with “complete everything to claim a 50-point reward” as the incentive, so that after trying the app, users would fill in their personal, car model, and plate details in the member center on their own.">客戶當然想多收一些資料。而我們沒有直接拒絕，而是逐項討論，哪些才是真的必要。留下來後，其餘欄位都改成選填，並用「全部填寫完成即可領取獎勵 50 點」為誘因，讓用戶體驗過後，願意自己到會員中心補填個人及車款與車牌資料。</p>
+      <div class="phones three">
+        <figure class="shot-f"><img src="assets/images/ev-login.webp" alt="登入頁：輸入手機號碼取得簡訊驗證碼，下方可用 Apple 帳戶繼續" width="750" height="1624" loading="lazy"><figcaption data-zh="&lt;b&gt;登入&lt;/b&gt;手機號碼加簡訊驗證碼，或直接用 Apple 帳戶繼續。" data-en="&lt;b&gt;Sign-in&lt;/b&gt;Phone number plus SMS code, or continue straight with an Apple account."><b>登入</b>手機號碼加簡訊驗證碼，或直接用 Apple 帳戶繼續。</figcaption></figure>
+        <figure class="shot-f"><img src="assets/images/ev-profile.webp" alt="個人資料設定：姓名與 Email 為必填，生日、性別、暱稱、居住地選填，全部填寫完成可領取 50 點" width="750" height="1624" loading="lazy"><figcaption data-zh="&lt;b&gt;個人資料&lt;/b&gt;必填只有姓名與 Email；其他選填，填完送點數。" data-en="&lt;b&gt;Profile&lt;/b&gt;Only name and email are required; the rest is optional, and completing it earns points."><b>個人資料</b>必填只有姓名與 Email；其他選填，填完送點數。</figcaption></figure>
+        <figure class="shot-f"><img src="assets/images/ev-car.webp" alt="編輯愛車資料：廠牌、車型、車牌，右上角可略過" width="750" height="1624" loading="lazy"><figcaption data-zh="&lt;b&gt;愛車資料&lt;/b&gt;可以略過，之後在會員中心補填。" data-en="&lt;b&gt;Car details&lt;/b&gt;Can be skipped and filled in later from the member center."><b>愛車資料</b>可以略過，之後在會員中心補填。</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- 4. 讓用戶順利啟動 -->
+    <section class="wrap sec narrow">
+      <div class="sec-head"><span class="tagline" data-zh="順利啟動" data-en="Smooth Start">順利啟動</span><h2 class="sec-title" data-zh="硬體改不了，就讓 App 多走一步" data-en="Can&#x27;t Change the Hardware, So the App Takes One More Step">硬體改不了，就讓 App 多走一步</h2></div>
+      <p class="body-p" data-zh="DC 快充樁有兩種槍頭，手順剛好相反：CHAdeMO 要先插槍再啟動，CCS1 要先啟動再插槍，而韌體不能改，也和客戶來回確認了很多次。&lt;br&gt;結論是：設備修改困難，就讓 App 去判斷樁有沒有正確連接、出電，並一步步帶用戶進行充電。" data-en="DC fast chargers come with two kinds of plugs whose steps are exactly opposite: CHAdeMO needs the plug in before starting, CCS1 needs starting before the plug goes in. The firmware couldn&#x27;t be changed, and we confirmed that with the client many times.&lt;br&gt;The conclusion: if the equipment is hard to change, let the app work out whether the charger is properly connected and delivering power, and walk the user through charging step by step.">DC 快充樁有兩種槍頭，手順剛好相反：CHAdeMO 要先插槍再啟動，CCS1 要先啟動再插槍，而韌體不能改，也和客戶來回確認了很多次。<br>結論是：設備修改困難，就讓 App 去判斷樁有沒有正確連接、出電，並一步步帶用戶進行充電。</p>
+      <p class="body-p" data-zh="易用性測試時，使用者面對沒用過的電樁常會不知道下一步是什麼。所以我們設計在充電開始前，App 會根據不同槍頭顯示引導說明，並停五秒，讓用戶確認是否有將槍頭接好。若停在同一個步驟太久，則會主動跳出提示，這讓出錯時能直接告訴用戶下一步該怎麼做，而不只是顯示錯誤。" data-en="In usability tests, users facing a charger they hadn&#x27;t used before often didn&#x27;t know what to do next. So before charging starts, the app shows guidance for each plug type and pauses for five seconds so users can confirm the plug is connected. If they stay on one step too long, a prompt appears on its own. When something goes wrong, this lets us tell users what to do next instead of just showing an error.">易用性測試時，使用者面對沒用過的電樁常會不知道下一步是什麼。所以我們設計在充電開始前，App 會根據不同槍頭顯示引導說明，並停五秒，讓用戶確認是否有將槍頭接好。若停在同一個步驟太久，則會主動跳出提示，這讓出錯時能直接告訴用戶下一步該怎麼做，而不只是顯示錯誤。</p>
+      <div class="phones three">
+        <figure class="shot-f"><img src="assets/images/ev-guide-chademo.webp" alt="CHAdeMO 啟動引導：啟動前請先連接充電槍" width="750" height="1624" loading="lazy"><figcaption data-zh="&lt;b&gt;CHAdeMO&lt;/b&gt;進頁先確認有沒有插槍：「啟動前，請先連接充電槍」。" data-en="&lt;b&gt;CHAdeMO&lt;/b&gt;The page first checks whether the plug is in: “Before starting, please connect the charging plug.”"><b>CHAdeMO</b>進頁先確認有沒有插槍：「啟動前，請先連接充電槍」。</figcaption></figure>
+        <figure class="shot-f"><img src="assets/images/ev-guide-ccs1.webp" alt="CCS1 啟動引導：點擊啟動充電後再插槍，若已插槍請先拔槍再點啟動" width="750" height="1624" loading="lazy"><figcaption data-zh="&lt;b&gt;CCS1&lt;/b&gt;「點擊啟動充電後再插槍」；已經插槍的人，先拔再啟動。" data-en="&lt;b&gt;CCS1&lt;/b&gt;“Tap Start Charging, then plug in”; if it&#x27;s already plugged in, unplug it first and then start."><b>CCS1</b>「點擊啟動充電後再插槍」；已經插槍的人，先拔再啟動。</figcaption></figure>
+        <figure class="shot-f"><img src="assets/images/ev-error-ccs1.webp" alt="啟動出錯：請先拔出充電槍，再點擊啟動" width="750" height="1624" loading="lazy"><figcaption data-zh="&lt;b&gt;出錯時&lt;/b&gt;直接說下一步：「請先拔出充電槍，再點擊啟動」。" data-en="&lt;b&gt;On error&lt;/b&gt;Say the next step directly: “Please unplug the charging plug, then tap Start.”"><b>出錯時</b>直接說下一步：「請先拔出充電槍，再點擊啟動」。</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- 5. 站點取捨 -->
+    <section id="trade" class="wrap sec narrow">
+      <div class="sec-head"><span class="tagline" data-zh="取捨" data-en="Trade-off">取捨</span><h2 class="sec-title" data-zh="與研究相反的策略，我主張放進其他品牌的站點" data-en="A Strategy Against the Research: I Argued for Including Other Brands&#x27; Stations">與研究相反的策略，我主張放進其他品牌的站點</h2></div>
+      <p class="body-p" data-zh="其他品牌的站點有兩種，一種是由客戶協助建置，但隸屬於其他品牌的充電樁，客戶明確要求一定要放，沒有討論空間；另一個真正需要取捨的，是&lt;span class=&quot;hl&quot;&gt;其他品牌與公用的充電樁&lt;/span&gt;要不要放，以及放了之後怎麼呈現。" data-en="Other brands&#x27; stations come in two kinds. One is chargers the client helped build but that belong to other brands; the client explicitly required them, so there was nothing to discuss. The other, which truly needed a trade-off, was &lt;span class=&quot;hl&quot;&gt;other brands&#x27; and public chargers&lt;/span&gt;: whether to include them, and how to present them if so.">其他品牌的站點有兩種，一種是由客戶協助建置，但隸屬於其他品牌的充電樁，客戶明確要求一定要放，沒有討論空間；另一個真正需要取捨的，是<span class="hl">其他品牌與公用的充電樁</span>要不要放，以及放了之後怎麼呈現。</p>
+      <div class="versus">
+        <div>
+          <span class="lab" data-zh="使用者訪談" data-en="User interviews">使用者訪談</span>
+          <h3 data-zh="市場有領先者，用戶說不需要" data-en="The Market Has a Leader, and Users Say They Don&#x27;t Need Us">市場有領先者，用戶說不需要</h3>
+          <p data-zh="由訪談得知，當時市場上已經有幾個專門尋找站點的熱門 App ，都涵蓋了很多站點。用戶會打開 EVALUE，就只想找這個品牌的站點，以使用當時領先業界的「快充優勢」。" data-en="The interviews showed that several popular apps built just for finding stations already existed, each covering many stations. Users open EVALUE only to find this brand&#x27;s stations, to use its “fast-charging advantage,” which was industry-leading at the time.">由訪談得知，當時市場上已經有幾個專門尋找站點的熱門 App ，都涵蓋了很多站點。用戶會打開 EVALUE，就只想找這個品牌的站點，以使用當時領先業界的「快充優勢」。</p>
+        </div>
+        <div>
+          <span class="lab" data-zh="我的主張" data-en="My Argument">我的主張</span>
+          <h3 data-zh="放進來，成為入門找樁的 App" data-en="Include Them and Become the Entry-Level Station Finder">放進來，成為入門找樁的 App</h3>
+          <p data-zh="當時 EVALUE 的站點不多，會員也不多，使用機會較少。所以我希望它有機會先成為新車主找站的第一個 App，而不只是服務既有會員。當新車主先習慣使用這個 App 之後，才更有機會留下來。" data-en="EVALUE had few stations and few members then, so there were few chances to use it. I wanted it to first become the app new EV owners use to find stations, not just a service for existing members. Once new owners got used to the app, they&#x27;d be more likely to stay.">當時 EVALUE 的站點不多，會員也不多，使用機會較少。所以我希望它有機會先成為新車主找站的第一個 App，而不只是服務既有會員。當新車主先習慣使用這個 App 之後，才更有機會留下來。</p>
+        </div>
+      </div>
+      <p class="body-p" style="margin-top:2rem" data-zh="客戶一開始雖然有點抗拒，但在了解這麼做的分析跟理由後，就接受了這個建議。&lt;br&gt;但要放，就要更強調自家站點的優勢。因此兩種站點，要在介面上做出明顯的區隔：" data-en="The client was a little resistant at first, but after understanding the analysis and reasoning behind it, they accepted the recommendation.&lt;br&gt;But if we were going to include them, we had to emphasize our own stations&#x27; strengths even more. So the two kinds of stations had to be clearly distinguished in the interface:">客戶一開始雖然有點抗拒，但在了解這麼做的分析跟理由後，就接受了這個建議。<br>但要放，就要更強調自家站點的優勢。因此兩種站點，要在介面上做出明顯的區隔：</p>
+      <ul class="contrast">
+        <li><b data-zh="自家站點" data-en="Own stations">自家站點</b><img class="ico" src="assets/images/ev-icons-own.webp" alt="自家站點圖標：AC 點、DC 點、混合點，方塊內顯示剩餘樁數" width="920" height="340" loading="lazy"><p data-zh="地圖上的圖標直接顯示 DC、AC 的剩餘樁數；點進站點資訊，看得到場域照片、停車格、營業時間與停車費，知道可以去哪裡坐、有多少樁能用。" data-en="The map icon shows the remaining DC and AC chargers directly; the station page shows site photos, parking spaces, opening hours, and parking fees, so you know where to go, where to sit, and how many chargers are available.">地圖上的圖標直接顯示 DC、AC 的剩餘樁數；點進站點資訊，看得到場域照片、停車格、營業時間與停車費，知道可以去哪裡坐、有多少樁能用。</p></li>
+        <li><b data-zh="其他品牌站點" data-en="Other brands&#x27; stations">其他品牌站點</b><img class="ico ico-s" src="assets/images/ev-icons-other.webp" alt="其他品牌站點圖標：小圓形閃電" width="240" height="340" loading="lazy"><p data-zh="只是一個較小的閃電圖標，告訴用戶「那邊有一個站點」，而我們確實也難以取得更多資訊。" data-en="Just a smaller lightning icon that tells users “there&#x27;s a station over there”; and indeed it was hard for us to get more information.">只是一個較小的閃電圖標，告訴用戶「那邊有一個站點」，而我們確實也難以取得更多資訊。</p></li>
+      </ul>
+      <div class="phones">
+        <figure class="shot-f"><img src="assets/images/ev-map-home.webp" alt="地圖首頁" width="750" height="1624" loading="lazy"><figcaption data-zh="&lt;b&gt;地圖首頁&lt;/b&gt;一眼就看到哪裡有自家站點、各剩幾支樁。" data-en="&lt;b&gt;Map home&lt;/b&gt;See at a glance where our own stations are and how many chargers each has free."><b>地圖首頁</b>一眼就看到哪裡有自家站點、各剩幾支樁。</figcaption></figure>
+        <figure class="shot-f"><img src="assets/images/ev-station-a.webp" alt="站點資訊頁上半：站名、DC 與 AC 空位數、場域照片、地址、停車格與營業時間" width="750" height="1316" loading="lazy"><figcaption data-zh="&lt;b&gt;站點資訊（上）&lt;/b&gt;站名、DC 與 AC 的空位數、場域照片、地址與停車格。" data-en="&lt;b&gt;Station info (top)&lt;/b&gt;Station name, free DC and AC chargers, site photos, address, and parking spaces."><b>站點資訊（上）</b>站名、DC 與 AC 的空位數、場域照片、地址與停車格。</figcaption></figure>
+        <figure class="shot-f"><img src="assets/images/ev-station-b.webp" alt="站點資訊頁下半：停車費、DC 快充與 AC 充電樁的使用狀態、故障回報、掃碼啟動充電" width="750" height="1382" loading="lazy"><figcaption data-zh="&lt;b&gt;站點資訊（下）&lt;/b&gt;各支樁的規格與使用狀態，底部可直接掃碼啟動充電。" data-en="&lt;b&gt;Station info (bottom)&lt;/b&gt;Specs and status of each charger; scan to start charging right from the bottom."><b>站點資訊（下）</b>各支樁的規格與使用狀態，底部可直接掃碼啟動充電。</figcaption></figure>
+      </div>
+      <h3 class="sub-h" data-zh="2026 的現在：他牌站點已經不顯示了" data-en="2026 Today: Other Brands&#x27; Stations Are No Longer Shown">2026 的現在：他牌站點已經不顯示了</h3>
+      <p class="body-p" data-zh="近年客戶大幅增建充電樁，已經足以支撐車主在台灣找樁的需求，現在上架的版本已經沒有其他品牌的站點。這是我離開專案之後的改版，細節與內容就不多說明。" data-en="In recent years the client has built many more chargers, enough to meet drivers&#x27; needs for finding chargers in Taiwan, and the version now on the store no longer has other brands&#x27; stations. This redesign came after I left the project, so I won&#x27;t go into the details.">近年客戶大幅增建充電樁，已經足以支撐車主在台灣找樁的需求，現在上架的版本已經沒有其他品牌的站點。這是我離開專案之後的改版，細節與內容就不多說明。</p>
+      <p class="body-p" data-zh="我的判斷是：當初選擇『放入他牌站點』這個取捨，剛好符合&lt;span class=&quot;hl&quot;&gt;品牌剛起步、站點不多、知名度還沒打開&lt;/span&gt;的那個階段。先放進其他品牌，讓 App 成為新車主找樁的第一個 App；後期自有站點夠多了，就不再需要其他站點支撐。" data-en="My judgment: choosing to “include other brands&#x27; stations” fit that stage exactly, when the &lt;span class=&quot;hl&quot;&gt;brand was just starting out, stations were few, and awareness hadn&#x27;t opened up&lt;/span&gt;. Include other brands first so the app becomes the first one new EV owners use to find chargers; later, once the brand&#x27;s own stations were enough, other stations were no longer needed to prop it up.">我的判斷是：當初選擇『放入他牌站點』這個取捨，剛好符合<span class="hl">品牌剛起步、站點不多、知名度還沒打開</span>的那個階段。先放進其他品牌，讓 App 成為新車主找樁的第一個 App；後期自有站點夠多了，就不再需要其他站點支撐。</p>
+      <h3 class="sub-h" data-zh="另一個沒有簡化的步驟：充電評價" data-en="Another Step We Didn&#x27;t Simplify: Charging Reviews">另一個沒有簡化的步驟：充電評價</h3>
+      <p class="body-p" data-zh="我們刻意地保留了充電後的邀請評價，因為在當時電動車還不普及，各款車主都有自己的社群，&lt;span class=&quot;hl&quot;&gt;車主間分享的意願很強&lt;/span&gt;，也很願意留下評價與回饋。&lt;br&gt;這些評價除了能累積品牌信用度，也能回傳給客戶，讓客戶即時知道哪支樁出了問題。&lt;br&gt;我給客戶的建議是：異常的樁先在系統內下架，再通知工程人員前往檢查。App 有確實回傳至後端，但後端為客戶公司所屬，是否有採納這個建議我們不得而知。" data-en="We deliberately kept the review invitation after charging. EVs weren&#x27;t common then, and owners of each model had their own communities, where &lt;span class=&quot;hl&quot;&gt;owners were very willing to share&lt;/span&gt; and happy to leave reviews and feedback.&lt;br&gt;Besides building the brand&#x27;s credibility, the reviews could be sent back to the client so they would know right away which charger had a problem.&lt;br&gt;My recommendation to the client was: take a faulty charger offline in the system first, then notify engineers to inspect it. The app did send the data to the back end, but the back end belongs to the client&#x27;s company, so we don&#x27;t know whether the recommendation was adopted.">我們刻意地保留了充電後的邀請評價，因為在當時電動車還不普及，各款車主都有自己的社群，<span class="hl">車主間分享的意願很強</span>，也很願意留下評價與回饋。<br>這些評價除了能累積品牌信用度，也能回傳給客戶，讓客戶即時知道哪支樁出了問題。<br>我給客戶的建議是：異常的樁先在系統內下架，再通知工程人員前往檢查。App 有確實回傳至後端，但後端為客戶公司所屬，是否有採納這個建議我們不得而知。</p>
+    </section>
+
+    <!-- 6. 沒做到的 -->
+    <section id="lost" class="wrap sec narrow">
+      <div class="sec-head"><span class="tagline" data-zh="沒做到的" data-en="What Didn&#x27;t Happen">沒做到的</span><h2 class="sec-title" data-zh="兩個我心中的遺珠之憾" data-en="Two Things I Still Wish We Had Done">兩個我心中的遺珠之憾</h2></div>
+      <div class="lost">
+        <div>
+          <h3 data-zh="App Clips：需要申請，但沒有通過" data-en="App Clips: It Needed an Application, but It Didn&#x27;t Pass">App Clips：需要申請，但沒有通過</h3>
+          <p data-zh="那時 &lt;span class=&quot;hl&quot;&gt;App Clips 剛推出&lt;/span&gt;，ChargeSpot 與漢堡王都已導入並成為成功案例，我們認為它非常適合這個產品：掃完現場的 QR code，用 Apple ID 就能立刻開始第一次充電。順利的話，用戶之後會下載完整版；就算沒下載，也記得有這麼方便的充電服務，對品牌留下印象。所以我在提案中特別強調它。" data-en="&lt;span class=&quot;hl&quot;&gt;App Clips had just launched&lt;/span&gt;, and ChargeSpot and Burger King had already adopted it as success stories. We thought it suited this product perfectly: scan the QR code on site and start your first charge right away with an Apple ID. If things went well, users would later download the full app; even if they didn&#x27;t, they&#x27;d remember how convenient the charging service was and keep an impression of the brand. So I emphasized it in the proposal.">那時 <span class="hl">App Clips 剛推出</span>，ChargeSpot 與漢堡王都已導入並成為成功案例，我們認為它非常適合這個產品：掃完現場的 QR code，用 Apple ID 就能立刻開始第一次充電。順利的話，用戶之後會下載完整版；就算沒下載，也記得有這麼方便的充電服務，對品牌留下印象。所以我在提案中特別強調它。</p>
+          <p style="margin-top:.8rem" data-zh="最後因為申請沒有通過，故沒有機會實作。" data-en="In the end the application didn&#x27;t pass, so we never got to build it.">最後因為申請沒有通過，故沒有機會實作。</p>
+        </div>
+        <div class="car">
+          <figure class="one-phone shot-f"><img src="assets/images/ev-charging.webp" alt="充電中畫面：功率、已充電量、預估費用與目前電量，一台固定的車與流動的充電線" width="750" height="1624" loading="lazy"><figcaption data-zh="充電中狀態：當前電量、費用與動態的充電線，車是固定的。" data-en="Charging state: current battery level, cost, and an animated charging line; the car is fixed.">充電中狀態：當前電量、費用與動態的充電線，車是固定的。</figcaption></figure>
+          <div>
+            <h3 data-zh="車款與車色：素材不足" data-en="Car Model and Color: Not Enough Assets">車款與車色：素材不足</h3>
+            <p data-zh="既然我們搜集了客戶的車款，那充電中的畫面，我希望車子的樣式能隨用戶登記的車款與車色而改變。但因為沒有各車款的素材，沒能做到，所以每位用戶看到的都是同一台車。&lt;br&gt;註記：當時的電動車款並不多，至多七款。到今天這會是個大工程。" data-en="Since we collected users&#x27; car models, I wanted the car on the charging screen to change with the model and color each user registered. But we had no assets for each model, so it didn&#x27;t happen, and every user sees the same car.&lt;br&gt;Note: there weren&#x27;t many EV models then, at most seven. Today this would be a big job.">既然我們搜集了客戶的車款，那充電中的畫面，我希望車子的樣式能隨用戶登記的車款與車色而改變。但因為沒有各車款的素材，沒能做到，所以每位用戶看到的都是同一台車。<br>註記：當時的電動車款並不多，至多七款。到今天這會是個大工程。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 成果 -->
+    <section class="result" id="results">
+      <div class="wrap narrow">
+        <div class="sec-head"><span class="tagline" data-zh="Result" data-en="Result">Result</span><h2 class="sec-title" data-zh="上線至今，EVALUE 仍上架在 App Store，絕大部分仍是當初設計的版本" data-en="Still on the App Store Today, Mostly the Version I Designed">上線至今，EVALUE 仍上架在 App Store，絕大部分仍是當初設計的版本</h2></div>
+        <ol class="timeline">
+          <li><span class="t">2021.07</span><p data-zh="專案啟動，開始前期研究" data-en="Project kickoff; early research begins">專案啟動，開始前期研究</p></li>
+          <li><span class="t">2021.08</span><p data-zh="研究結論與設計提案" data-en="Research conclusions and design proposal">研究結論與設計提案</p></li>
+          <li><span class="t">2022.03</span><p data-zh="第一階段，iOS 與 Android 雙平台上線" data-en="Phase 1: launched on both iOS and Android">第一階段，iOS 與 Android 雙平台上線</p></li>
+        </ol>
+        <p class="res-why" data-zh="從 2022 年上線到現在，我們當初設計的架構與畫面，仍是現在使用的樣子。" data-en="From the 2022 launch until now, the structure and screens we designed are still what&#x27;s in use.">從 2022 年上線到現在，我們當初設計的架構與畫面，仍是現在使用的樣子。</p>
+        <figure class="store"><img src="assets/images/ev-appstore.webp" alt="App Store 上的 EVALUE 電動車充電站 App" width="1130" height="400" loading="lazy"></figure>
+        <ul class="res-notes">
+          <li data-zh="近幾年有新增了功能，並無算進這份案例。" data-en="A few features have been added in recent years; they aren&#x27;t counted in this case study.">近幾年有新增了功能，並無算進這份案例。</li>
+          <li data-zh="商店評價會受站點數量、硬體表現與收費標準影響，難以歸因到設計，所以不列評分。" data-en="Store ratings are affected by station count, hardware performance, and pricing, so they&#x27;re hard to attribute to design; I don&#x27;t list a rating.">商店評價會受站點數量、硬體表現與收費標準影響，難以歸因到設計，所以不列評分。</li>
+          <li data-zh="接案專案在交付後無法取得使用數據，因此不列成效數字。" data-en="Agency projects don&#x27;t give us usage data after delivery, so I don&#x27;t list outcome figures.">接案專案在交付後無法取得使用數據，因此不列成效數字。</li>
+          <li data-zh="線框後段交由新人執行、我負責 review；上線與第二階段由團隊接手，這份案例只寫到我經手的部分。" data-en="The later wireframes were done by the new designer with me reviewing; launch and Phase 2 were taken over by the team, and this case study covers only the part I handled.">線框後段交由新人執行、我負責 review；上線與第二階段由團隊接手，這份案例只寫到我經手的部分。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 8. 反思 -->
+    <section class="wrap sec narrow">
+      <div class="sec-head"><span class="tagline" data-zh="回頭看" data-en="Looking Back">回頭看</span><h2 class="sec-title" data-zh="越新的產品市場，擁有越多的可能性" data-en="The Newer the Product Market, the More Possibilities">越新的產品市場，擁有越多的可能性</h2></div>
+      <p class="body-p" data-zh="回想這個案子，我們訪談、研究與實地調查中都下了不少功夫，也因此對於電動車這個新興市場有了更深入的了解。我當初設計的資訊架構到現在仍在使用，或多或少有些成就感。到專案後期，接手的新人對我當初設計站點的方式做了些優化，我認為修正方向十分正確，也讓我能放心的把第二階段交給他接手。" data-en="Looking back, we put a lot of work into interviews, research, and on-site investigation, and came away understanding the emerging EV market much better. The information architecture I designed is still in use today, which gives me some sense of accomplishment. Late in the project, the new designer who took over refined how I&#x27;d designed the stations; I thought the changes were exactly right, and that let me hand Phase 2 over with confidence.">回想這個案子，我們訪談、研究與實地調查中都下了不少功夫，也因此對於電動車這個新興市場有了更深入的了解。我當初設計的資訊架構到現在仍在使用，或多或少有些成就感。到專案後期，接手的新人對我當初設計站點的方式做了些優化，我認為修正方向十分正確，也讓我能放心的把第二階段交給他接手。</p>
+      <p class="body-p" data-zh="我最有把握的判斷，是他牌站點的取捨。用戶訪談的確告訴我不需要其他品牌的站點，這是真的；但對一個站點還不多的品牌，需要有誘因跟理由先讓人願意打開 App，也是真的。我沒有在兩者之間選邊，而是兩個都放進設計：其他品牌的站點放進來，但&lt;span class=&quot;hl&quot;&gt;永遠強調自家品牌站點的優勢&lt;/span&gt;，讓使用者第一眼就能看到自有品牌站點。" data-en="The judgment I&#x27;m most sure of is the trade-off on other brands&#x27; stations. User interviews did tell me they didn&#x27;t need other brands&#x27; stations, and that was true; but for a brand with few stations, giving people an incentive and a reason to open the app in the first place was also true. I didn&#x27;t pick a side. I put both into the design: other brands&#x27; stations came in, but &lt;span class=&quot;hl&quot;&gt;we always emphasized the advantages of our own stations&lt;/span&gt;, so that users see the brand&#x27;s own stations first.">我最有把握的判斷，是他牌站點的取捨。用戶訪談的確告訴我不需要其他品牌的站點，這是真的；但對一個站點還不多的品牌，需要有誘因跟理由先讓人願意打開 App，也是真的。我沒有在兩者之間選邊，而是兩個都放進設計：其他品牌的站點放進來，但<span class="hl">永遠強調自家品牌站點的優勢</span>，讓使用者第一眼就能看到自有品牌站點。</p>
+    </section>
+
+</main>
+
+  <footer id="contact" class="foot">
+    <div class="foot-inner">
+      <p class="foot-label">Contact</p>
+      <a class="foot-mail" href="mailto:rockisworking@gmail.com">rockisworking@gmail.com</a>
+      <nav class="foot-nav" aria-label="頁尾選單">
+        <a href="index.html#case-study">Case Study</a>
+        <a href="index.html#work">Works</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </footer>
+
+  <button id="go-top" type="button" aria-label="回到頂部"><img src="assets/images/icon-gototop.svg" alt=""></button>
+
+  <script src="js/v2.js?v=1796452731"></script>
+  <script src="js/v3.js?v=1796452731"></script>
+</body>
+</html>

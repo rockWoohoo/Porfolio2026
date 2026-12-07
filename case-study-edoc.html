@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>金控內部公文系統 — Rock Wu</title>
+  <meta name="description" content="金控內部公文系統：盤點集團各子公司的公文流程與用詞，整併成一套通用架構，創文改為一頁完成。">
+  <!-- Canonical -->
+  <link rel="canonical" href="https://rockisworking.tw/case-study-edoc.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type"        content="article">
+  <meta property="og:url"         content="https://rockisworking.tw/case-study-edoc.html">
+  <meta property="og:title"       content="金控內部公文系統 — Rock Wu">
+  <meta property="og:description" content="金控內部公文系統：盤點集團各子公司的公文流程與用詞，整併成一套通用架構，創文改為一頁完成。">
+  <meta property="og:image"       content="https://rockisworking.tw/assets/images/cs-edoc-hero-photo.webp">
+  <meta property="og:image:width"  content="1600">
+  <meta property="og:image:height" content="1068">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="金控內部公文系統 — Rock Wu">
+  <meta name="twitter:description" content="金控內部公文系統：盤點集團各子公司的公文流程與用詞，整併成一套通用架構，創文改為一頁完成。">
+  <meta name="twitter:image"       content="https://rockisworking.tw/assets/images/cs-edoc-hero-photo.webp">
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/v3.css?v=1796452731">
+  <script>
+    /* Google Analytics（GA4）：本機預覽不送資料，只把事件印在 console 與 window.__gaDebug 方便檢查 */
+    (function () {
+      var id = 'G-4WFPJKY6EG';
+      var local = ['localhost', '127.0.0.1', '[::1]'].indexOf(location.hostname) > -1;
+      window.dataLayer = window.dataLayer || [];
+      if (local) {
+        window.gtag = function () { var a = [].slice.call(arguments); (window.__gaDebug = window.__gaDebug || []).push(a); console.info('[GA debug]', a); };
+        return;
+      }
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date()); gtag('config', id);
+      var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id; document.head.appendChild(s);
+    })();
+  </script>
+</head>
+<body data-root="">
+
+  <header class="bar">
+    <div class="bar-inner">
+      <a class="logo" href="index.html" aria-label="Rock Wu">
+        <img src="assets/images/favicon.svg" alt="">
+      </a>
+      <nav class="bar-nav" aria-label="主選單">
+        <a class="active" href="index.html#case-study">Case Study</a>
+        <a href="index.html#work">Works</a>
+        <a href="about.html">About</a>
+      </nav>
+      <div class="lang" role="group" aria-label="語言"><span class="on" data-lang="zh" role="button" tabindex="0">繁中</span><span data-lang="en" role="button" tabindex="0">EN</span></div>
+    </div>
+  </header>
+
+<style>
+:root { --case: oklch(.86 .09 250); }   /* 案例色：色相 250（從未分配候選挑選） */
+.case-ink { color: color-mix(in oklch, var(--case) 70%, var(--ink)); }
+
+/* 首屏：中文直排標題較長，字級略縮；底圖是書寫照片（共用樣式去色＋漸層），上層只放首頁一個畫面，不含電腦外框（已遮客戶字樣、改藍色） */
+.cs-title { font-size: clamp(2.8rem, 5.2vw, 4.6rem); }
+.cs-media > img.bg { object-position: 25% 60%; }
+.cs-media .ph-main { left: auto; right: 0; bottom: 8%; width: 57%; height: auto; border-radius: 6px; }   /* 原圖解析度有限，放太大會糊 */
+.hero-note { max-width: var(--max); margin: .8rem auto 0; padding: 0 var(--gutter); text-align: right; font-size: var(--fs-meta); color: var(--muted); }
+
+/* 區塊：內文欄較窄 */
+.narrow { max-width: calc(56rem + 2 * var(--gutter)); }
+main .narrow .sec-head, #decisions .sec-head { flex-direction: column; align-items: flex-start; gap: .7rem; margin-bottom: 1.6rem; }
+main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
+.body-p { font-size: var(--fs-body); line-height: 1.85; max-width: 52rem; }
+.body-p + .body-p { margin-top: 1rem; }
+.redraw-note { color: var(--muted); font-size: var(--fs-small); margin-top: .8rem; }
+.sub-h { font-weight: 900; font-size: 1.375rem; line-height: 1.45; margin: 3.4rem 0 1.2rem; }
+
+/* 我負責的範圍：一句主張＋三欄分工 */
+.scope-lead { font-weight: 900; font-size: clamp(1.4rem, 2.4vw, 1.875rem); line-height: 1.55; max-width: 48rem; margin-bottom: 2rem; }
+.scope3 { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
+.scope3 li { padding: 1rem 1.4rem 1.3rem 0; }
+.scope3 li + li { padding-left: 1.4rem; border-left: 1px solid var(--rule-soft); }
+.scope3 b { display: block; font-weight: 900; font-size: 1.125rem; margin-bottom: .4rem; }
+.scope3 p { line-height: 1.75; }
+
+/* 舊流程：一層層進出（橫向折行的步驟鏈） */
+.chain { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 0; margin-top: 2rem; padding: 1.6rem 0; border-block: 1px solid var(--rule); }
+.chain li { display: flex; align-items: center; font-weight: 700; }
+.chain li span { border: 1px solid var(--ink); padding: .35rem .75rem; background: var(--paper); }
+.chain li.out span { border-style: dashed; color: var(--muted); }
+.chain li + li::before { content: "→"; color: var(--muted); margin: 0 .45rem; }
+.chain li.more span { border: 0; padding-left: 0; color: var(--muted); }
+.chain-cap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .4rem 1rem; margin-top: .8rem; font-size: var(--fs-small); color: var(--muted); }
+.problem4 { margin-top: 3rem; }
+
+/* 抽絲剝繭：研究數字＋兩個發現 */
+.research-nums { margin-top: 2rem; }
+.research-nums dd small { font-size: .3em; }
+.found { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem; margin-top: 3rem; }
+.found > div { border-top: 2px solid var(--ink); padding-top: 1rem; }
+.found h3 { font-weight: 900; font-size: 1.25rem; line-height: 1.45; margin-bottom: .7rem; }
+.found p { line-height: 1.8; }
+.found p + p { margin-top: .8rem; }
+
+/* 去蕪存菁：用詞示例 */
+.words { display: grid; gap: .5rem; margin-top: 1rem; }
+.words div { display: grid; grid-template-columns: minmax(0, 9rem) auto minmax(0, 1fr); gap: .8rem; align-items: baseline; }
+.words s { color: var(--muted); text-decoration-color: color-mix(in oklch, var(--muted) 60%, transparent); }
+.words span { color: var(--muted); }
+.words b { font-weight: 900; }
+.dec .cap { margin-top: .6rem; }
+
+/* 設計重點：主項（一頁式創文）＋四個次項 */
+.steps { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .6rem; margin-top: 1.6rem; counter-reset: st; }
+.steps li { counter-increment: st; border-top: 2px solid var(--ink); padding-top: .6rem; font-weight: 700; line-height: 1.5; }
+.steps li::before { content: counter(st, decimal-leading-zero); display: block; font-family: var(--display); font-weight: 600; font-size: var(--fs-meta); letter-spacing: .14em; color: color-mix(in oklch, var(--case) 70%, var(--ink)); }
+.steps li.opt { border-top-style: dashed; color: var(--muted); }
+.steps li small { display: block; font-weight: 400; font-size: var(--fs-meta); color: var(--muted); margin-top: .2rem; }
+.vs { margin-top: 1.6rem; padding: 1.4rem 1.6rem; background: linear-gradient(180deg, color-mix(in oklch, var(--case) 55%, var(--paper)) 0%, var(--paper) 100%); display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; }
+.vs dt { font-size: var(--fs-small); font-weight: 700; color: var(--muted); }
+.vs dd { font-weight: 900; font-size: 1.25rem; line-height: 1.5; margin-top: .2rem; }
+.d4 { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem 2.4rem; margin-top: 3.6rem; }
+.d4 > div { border-top: 1px solid var(--rule); padding-top: 1.1rem; }
+.d4 h3 { font-weight: 900; font-size: 1.25rem; line-height: 1.45; margin-bottom: .6rem; }
+.d4 p { line-height: 1.8; }
+.d4 p + p { margin-top: .7rem; }
+
+/* 驗證：受測族群 */
+.tweak { list-style: none; display: flex; flex-wrap: wrap; gap: .8rem 1rem; margin-top: 1.2rem; }
+.tweak li { border-left: 3px solid var(--case); background: color-mix(in oklch, var(--case) 30%, var(--paper)); padding: .45rem 1rem; font-weight: 700; }
+
+/* 合作方式：深軍綠底主張＋兩個例子 */
+.collab-lead { background: var(--brand); color: var(--paper); padding: 2.2rem 2.4rem 2.4rem; }
+.collab-lead p { font-weight: 900; font-size: clamp(1.3rem, 2.2vw, 1.625rem); line-height: 1.6; }
+.collab-lead p + p { margin-top: 1rem; font-weight: 400; font-size: var(--fs-body); line-height: 1.85; }
+.loop { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 0; margin-top: 1.6rem; }
+.loop li { display: flex; align-items: center; font-weight: 700; }
+.loop li span { border: 1px solid color-mix(in oklch, var(--paper) 60%, transparent); padding: .3rem .8rem; }
+.loop li + li::before { content: "→"; margin: 0 .45rem; opacity: .7; }
+
+/* 案例圖 */
+.edoc-fig { margin-top: 2.4rem; }
+.edoc-fig img { height: auto; background: #fff; }
+.edoc-fig.tall { max-width: 30rem; margin-left: auto; margin-right: auto; }
+.dec .edoc-fig { max-width: 52rem; }
+
+/* 成果 */
+.result .nums dd small { font-size: .3em; }
+.res-main { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 2.4rem; align-items: center; }
+.nums.one { grid-template-columns: 1fr; }
+.res-why { font-weight: 900; font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.6; }
+
+@media (max-width: 900px) {
+  .cs-title { font-size: min(9.6vw, 4.2rem); }
+  .cs-media { aspect-ratio: 5 / 4; }
+  .hero-note { text-align: left; }
+  .scope3, .found, .d4, .vs, .res-main { grid-template-columns: 1fr; }
+  .res-main { gap: 1.4rem; }
+  .scope3 li, .scope3 li + li { padding: 1rem 0 1.2rem; border-left: 0; }
+  .scope3 li + li { border-top: 1px solid var(--rule-soft); }
+  .found, .d4 { gap: 2rem; }
+  .steps { grid-template-columns: 1fr 1fr; gap: 1rem .8rem; }
+  .collab-lead { padding: 1.8rem 1.4rem 2rem; }
+}
+@media (max-width: 420px) {
+  .words div { grid-template-columns: 1fr; gap: 0; }
+  .words span { display: none; }
+}
+</style>
+<main>
+
+    <!-- Hero -->
+    <section class="cs-hero">
+      <div class="cs-hero-inner">
+        <div>
+          <div class="cs-tags">
+            <span data-zh="#企業應用" data-en="#EnterpriseApp">#企業應用</span><span data-zh="#多權限設計" data-en="#MultiRoleAccess">#多權限設計</span><span data-zh="#金融業" data-en="#Finance">#金融業</span><span data-zh="#Web" data-en="#Web">#Web</span><span data-zh="#流程整併" data-en="#ProcessConsolidation">#流程整併</span>
+          </div>
+          <p class="cs-sub" data-zh="先抽絲剝繭，再去蕪存菁" data-en="Untangle First, Then Strip It Down">先抽絲剝繭，再去蕪存菁</p>
+          <h1 class="cs-title" data-zh="金控內部公文系統" data-en="Financial Group&lt;br&gt;e-Document System">金控內部公文系統</h1>
+        </div>
+        <div class="cs-media">
+          <img class="bg" src="assets/images/cs-edoc-hero-photo.webp" alt="" width="1600" height="1068">
+          <img class="ph ph-main" src="assets/images/cs-edoc-hero-screen.webp" alt="金控內部公文系統的首頁：待處理公文列表" width="820" height="510">
+        </div>
+      </div>
+      <p class="hero-note" data-zh="畫面配色與內容已調整，以保護客戶資訊" data-en="Colors and content altered to protect client information">畫面配色與內容已調整，以保護客戶資訊</p>
+    </section>
+
+    <!-- 角色與範圍 -->
+    <div class="info">
+      <div class="info-sm">
+        <h2 data-zh="Role" data-en="Role">Role</h2>
+        <p class="role-main" data-zh="UX Designer" data-en="UX Designer">UX Designer</p>
+        <ul>
+          <li data-zh="協助需求訪談與 Workshop" data-en="Supported requirement interviews &amp;amp; workshops">協助需求訪談與 Workshop</li>
+          <li data-zh="資訊架構與流程設計" data-en="Information architecture &amp;amp; flow design">資訊架構與流程設計</li>
+          <li data-zh="Wireframe 設計" data-en="Wireframes">Wireframe 設計</li>
+          <li data-zh="易用性測試計劃與執行" data-en="Usability test planning &amp;amp; execution">易用性測試計劃與執行</li>
+          <li data-zh="向客戶與子公司代表報告、定案" data-en="Presented to and aligned with client &amp;amp; subsidiary reps">向客戶與子公司代表報告、定案</li>
+        </ul>
+      </div>
+      <div class="info-sm">
+        <h2 data-zh="Team" data-en="Team">Team</h2>
+        <p class="role-main" data-zh="果思設計" data-en="果思設計">果思設計</p>
+        <ul><li data-zh="UX Lead × 1" data-en="UX Lead × 1">UX Lead × 1</li><li data-zh="UX × 1（我）" data-en="UX × 1 (me)">UX × 1（我）</li><li data-zh="UX 實習生 × 1" data-en="UX Intern × 1">UX 實習生 × 1</li><li data-zh="UI × 1" data-en="UI × 1">UI × 1</li><li data-zh="PM" data-en="PM">PM</li></ul>
+      </div>
+      <div class="info-sm">
+        <h2 data-zh="Period" data-en="Period">Period</h2>
+        <p class="role-main" data-zh="2019–2020" data-en="2019–2020">2019–2020</p>
+        <ul><li data-zh="Web，僅限電腦使用" data-en="Web, desktop only">Web，僅限電腦使用</li><li data-zh="委託公司保密" data-en="Client confidential">委託公司保密</li></ul>
+      </div>
+    </div>
+    <div class="info-gap"></div>
+
+    <!-- 1. 我負責的範圍 -->
+    <section class="wrap sec narrow">
+      <div class="sec-head"><span class="tagline" data-zh="我負責的範圍" data-en="My Scope">我負責的範圍</span><h2 class="sec-title" data-zh="主管前期打底，我接手負責到底" data-en="My lead laid the groundwork; I took it over and saw it through">主管前期打底，我接手負責到底</h2></div>
+      <p class="scope-lead" data-zh="給整個集團使用的公文系統：&lt;br class=&quot;nl&quot;&gt;總公司與多間子公司、從基層到主管，都要能在同一套系統裡完成起案、簽核、收發文。" data-en="A document system for an entire financial group:&lt;br class=&quot;nl&quot;&gt;the head office and many subsidiaries, from frontline staff to managers, all drafting, approving, and routing documents in one system.">給整個集團使用的公文系統：<br class="nl">總公司與多間子公司、從基層到主管，都要能在同一套系統裡完成起案、簽核、收發文。</p>
+      <ul class="scope3">
+        <li><b data-zh="比稿與前期" data-en="Pitch &amp;amp; early phase">比稿與前期</b><p data-zh="規模較大，提案內容、早期訪談、Workshop 與流程改動，由主管主責，我協助梳理細節。" data-en="A large project. The proposal, early interviews, workshops, and process changes were led by my manager; I helped work out the details.">規模較大，提案內容、早期訪談、Workshop 與流程改動，由主管主責，我協助梳理細節。</p></li>
+        <li><b data-zh="實際執行" data-en="Execution">實際執行</b><p data-zh="執行期後的訪談、資訊架構、流程設計、易用性測試，以及與客戶的所有會議，都由我負責到結案，並帶一位 UX 實習生。" data-en="From execution onward, I owned the interviews, information architecture, flow design, usability testing, and every client meeting through to close, while mentoring a UX intern.">執行期後的訪談、資訊架構、流程設計、易用性測試，以及與客戶的所有會議，都由我負責到結案，並帶一位 UX 實習生。</p></li>
+        <li><b data-zh="交付範圍" data-en="Deliverables">交付範圍</b><p data-zh="交付 UI 設計稿。&lt;br class=&quot;nl&quot;&gt;前端由客戶自己的開發團隊實作。&lt;br class=&quot;nl&quot;&gt;基於內控原則，系統只在電腦上使用，不做手機與平板版本。" data-en="UI design files.&lt;br class=&quot;nl&quot;&gt;The front end was built by the client’s own development team.&lt;br class=&quot;nl&quot;&gt;Under internal-control rules, the system runs on desktop only, with no mobile or tablet version.">交付 UI 設計稿。<br class="nl">前端由客戶自己的開發團隊實作。<br class="nl">基於內控原則，系統只在電腦上使用，不做手機與平板版本。</p></li>
+      </ul>
+      <nav class="jump">
+        <span data-zh="跳到" data-en="Jump to">跳到</span>
+        <a class="btn" href="#decisions" data-zh="三個取捨 ↓" data-en="Three trade-offs ↓">三個取捨 ↓</a>
+        <a class="btn" href="#collab" data-zh="溝通與定案 ↓" data-en="Communication ↓">溝通與定案 ↓</a>
+        <a class="btn" href="#results" data-zh="成果 ↓" data-en="Result ↓">成果 ↓</a>
+      </nav>
+    </section>
+
+    <!-- 2. 問題 -->
+    <section class="wrap sec narrow">
+      <div class="sec-head"><span class="tagline" data-zh="問題" data-en="Problem">問題</span><h2 class="sec-title" data-zh="建一份公文，至少要點 39 次" data-en="At least 39 clicks to create one document">建一份公文，至少要點 39 次</h2></div>
+      <p class="body-p" data-zh="在前期研究時，我們有試圖透過舊系統創建一份公文。但原系統卻把起案拆在好幾個功能裡：基本資料、內文、附件、相關公文、流程設定各在不同頁面。填寫時每切換一次，都要一層層點進去，再一層層退出來。&lt;br class=&quot;nl&quot;&gt;由此可知除了耗時費工，&lt;span class=&quot;hl&quot;&gt;學習成本也非常高&lt;/span&gt;，有時就連老同事要教新同事都不知道要從哪裡開始教起。" data-en="During early research, we tried creating a document in the old system. It split drafting across several functions: basic info, body, attachments, related documents, and routing settings each lived on a different page. Every switch meant clicking down layer by layer, then backing out layer by layer.&lt;br class=&quot;nl&quot;&gt;Beyond the time and effort, &lt;span class=&quot;hl&quot;&gt;the learning curve was steep&lt;/span&gt;. Even veteran staff sometimes didn’t know where to start when teaching new hires.">在前期研究時，我們有試圖透過舊系統創建一份公文。但原系統卻把起案拆在好幾個功能裡：基本資料、內文、附件、相關公文、流程設定各在不同頁面。填寫時每切換一次，都要一層層點進去，再一層層退出來。<br class="nl">由此可知除了耗時費工，<span class="hl">學習成本也非常高</span>，有時就連老同事要教新同事都不知道要從哪裡開始教起。</p>
+      <ol class="chain">
+        <li><span data-zh="首頁" data-en="Home">首頁</span></li>
+        <li><span data-zh="採購" data-en="Purchasing">採購</span></li>
+        <li><span data-zh="選動作" data-en="Pick action">選動作</span></li>
+        <li><span data-zh="選類型" data-en="Pick type">選類型</span></li>
+        <li><span data-zh="選細項" data-en="Pick item">選細項</span></li>
+        <li><span data-zh="填寫" data-en="Fill in">填寫</span></li>
+        <li><span data-zh="預覽" data-en="Preview">預覽</span></li>
+        <li><span data-zh="確認" data-en="Confirm">確認</span></li>
+        <li class="out"><span data-zh="回採購" data-en="Back to Purchasing">回採購</span></li>
+        <li class="out"><span data-zh="回首頁" data-en="Back to Home">回首頁</span></li>
+        <li><span data-zh="選下一個項目" data-en="Next item">選下一個項目</span></li>
+        <li class="more"><span data-zh="依此類推" data-en="And so on">依此類推</span></li>
+      </ol>
+      <p class="chain-cap"><span data-zh="以一份含採購事項的公文為例，虛線是「退出來」的步驟，僅為示意流程。" data-en="Example: a document with a purchasing item. Dashed lines are the steps spent backing out. Illustrative flow only.">以一份含採購事項的公文為例，虛線是「退出來」的步驟，僅為示意流程。</span></p>
+      <div class="problem4">
+        <div class="p4"><p data-zh="頁面層級多，&lt;br&gt;操作情境不連貫" data-en="Deep page layers,&lt;br&gt;disjointed tasks">頁面層級多，<br>操作情境不連貫</p></div>
+        <div class="p4"><p data-zh="功能沒有權重，&lt;br&gt;也沒有分類" data-en="No priority,&lt;br&gt;no grouping">功能沒有權重，<br>也沒有分類</p></div>
+        <div class="p4"><p data-zh="欄位邏輯&lt;br&gt;不易理解" data-en="Field logic&lt;br&gt;hard to follow">欄位邏輯<br>不易理解</p></div>
+        <div class="p4"><p data-zh="用詞艱澀，&lt;br&gt;沒有任何輔助說明" data-en="Jargon,&lt;br&gt;no help text at all">用詞艱澀，<br>沒有任何輔助說明</p></div>
+      </div>
+    </section>
+
+    <!-- 3. 抽絲剝繭 -->
+    <section class="wrap sec narrow">
+      <div class="sec-head"><span class="tagline" data-zh="抽絲剝繭" data-en="Untangle">抽絲剝繭</span><h2 class="sec-title" data-zh="看同一種公文，在每間子公司怎麼走" data-en="Follow one document type through every subsidiary">看同一種公文，在每間子公司怎麼走</h2></div>
+      <p class="body-p" data-zh="在動手設計前，需要先了解現狀的全貌，於是團隊先重新盤點各公司的角色權限、功能欄位與處理流程，找出差異跟交集後，再和客戶同仁一起排定討論修改與整併的方向。" data-en="Before designing, we needed the full picture. The team re-mapped each company’s role permissions, fields, and workflows, found where they differed and overlapped, then worked with client staff to set the direction for changes and consolidation.">在動手設計前，需要先了解現狀的全貌，於是團隊先重新盤點各公司的角色權限、功能欄位與處理流程，找出差異跟交集後，再和客戶同仁一起排定討論修改與整併的方向。</p>
+      <dl class="nums research-nums">
+        <div><dt data-zh="需求訪談會議" data-en="Requirement interviews">需求訪談會議</dt><dd data-zh="3&lt;small&gt;場&lt;/small&gt;" data-en="3&lt;small&gt; sessions&lt;/small&gt;">3<small>場</small></dd></div>
+        <div><dt data-zh="Workshop，與客戶同仁一起排定權重與流程" data-en="Workshops with client staff to prioritize and shape flows">Workshop，與客戶同仁一起排定權重與流程</dt><dd data-zh="4&lt;small&gt;場&lt;/small&gt;" data-en="4&lt;small&gt; sessions&lt;/small&gt;">4<small>場</small></dd></div>
+        <div><dt data-zh="參與回饋的客戶同仁" data-en="Client staff who gave feedback">參與回饋的客戶同仁</dt><dd data-zh="30&lt;small&gt;位&lt;/small&gt;" data-en="30&lt;small&gt; people&lt;/small&gt;">30<small>位</small></dd></div>
+      </dl>
+      <div class="found">
+        <div>
+          <h3 data-zh="以往還能接受，對改版卻至關重要：&lt;br class=&quot;nl&quot;&gt;各子公司的流程與用詞都不同" data-en="Tolerable before, critical for the redesign:&lt;br class=&quot;nl&quot;&gt;every subsidiary had its own process and wording">以往還能接受，對改版卻至關重要：<br class="nl">各子公司的流程與用詞都不同</h3>
+          <p data-zh="主集團原先理解各子公司有差異。但當我們把同一份公文在每間子公司的流程，以及過程中的用字，逐一盤點出來後，主集團才意識到差異比想像中大，也認為這不是好的發展。" data-en="The group knew its subsidiaries differed. But once we laid out, one by one, how the same document moved through each subsidiary and what words were used along the way, the group realized the gap was far bigger than expected, and agreed it was not a healthy direction.">主集團原先理解各子公司有差異。但當我們把同一份公文在每間子公司的流程，以及過程中的用字，逐一盤點出來後，主集團才意識到差異比想像中大，也認為這不是好的發展。</p>
+          <p data-zh="這份盤點，成為後來&lt;span class=&quot;hl&quot;&gt;統一流程與用詞的共識基礎&lt;/span&gt;。" data-en="This audit became the &lt;span class=&quot;hl&quot;&gt;shared basis for unifying processes and wording&lt;/span&gt;.">這份盤點，成為後來<span class="hl">統一流程與用詞的共識基礎</span>。</p>
+        </div>
+        <div>
+          <h3 data-zh="「轉送」留下了模糊空間" data-en="“Forwarding” left grey areas">「轉送」留下了模糊空間</h3>
+          <p data-zh="舊流程中，公文&lt;span class=&quot;hl&quot;&gt;被退回後要逐層重審&lt;/span&gt;，耗時又容易延宕。部分同仁會為了節省重審時間，改用「轉送」跳過已審核過的人。" data-en="In the old flow, a returned document &lt;span class=&quot;hl&quot;&gt;had to be re-reviewed level by level&lt;/span&gt;, which was slow and easily stalled. Some staff used “forward” to skip people who had already approved it.">舊流程中，公文<span class="hl">被退回後要逐層重審</span>，耗時又容易延宕。部分同仁會為了節省重審時間，改用「轉送」跳過已審核過的人。</p>
+          <p data-zh="這讓流程是否合規、誰看過或同意了什麼，都產生模糊空間。" data-en="That blurred whether the process was compliant, and who had seen or approved what.">這讓流程是否合規、誰看過或同意了什麼，都產生模糊空間。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 去蕪存菁：三個取捨 -->
+    <section id="decisions" class="wrap sec decisions">
+      <div class="sec-head"><span class="tagline" data-zh="去蕪存菁" data-en="Strip It Down">去蕪存菁</span><h2 class="sec-title" data-zh="三個取捨" data-en="Three Trade-offs">三個取捨</h2></div>
+
+      <article class="dec">
+        <span class="tagline hot" data-zh="取捨 1" data-en="Trade-off 1">取捨 1</span>
+        <h3 data-zh="統一流程與用詞，但不強求全部一樣" data-en="Unify processes and wording, without forcing everything to match">統一流程與用詞，但不強求全部一樣</h3>
+        <dl>
+          <div><dt data-zh="情境" data-en="Context">情境</dt><dd data-zh="子公司很多，若每間都客製化，前端團隊的負荷會過大。公文也會在子公司之間往來，同一件事用不同的詞，會增加員工的認知負荷。" data-en="With so many subsidiaries, customizing for each would overload the front-end team. Documents also travel between subsidiaries, and different words for the same thing add cognitive load.">子公司很多，若每間都客製化，前端團隊的負荷會過大。公文也會在子公司之間往來，同一件事用不同的詞，會增加員工的認知負荷。</dd></div>
+          <div><dt data-zh="決定" data-en="Decision">決定</dt><dd data-zh="
+            將通用的公文，流程與用詞全部統一；各子公司獨有的公文沿用同一套架構，只是欄位不同，交由集團的前端團隊調整即可。&lt;br class=&quot;nl&quot;&gt;統一後的用詞以清楚易懂為原則，例如：
+            &lt;div class=&quot;words&quot;&gt;
+              &lt;div&gt;&lt;s&gt;可／閱／發&lt;/s&gt;&lt;span&gt;→&lt;/span&gt;&lt;b&gt;同意&lt;/b&gt;&lt;/div&gt;
+              &lt;div&gt;&lt;s&gt;退文&lt;/s&gt;&lt;span&gt;→&lt;/span&gt;&lt;b&gt;駁回申請&lt;/b&gt;&lt;/div&gt;
+              &lt;div&gt;&lt;s&gt;審評&lt;/s&gt;&lt;span&gt;→&lt;/span&gt;&lt;b&gt;搜集部門內部意見&lt;/b&gt;&lt;/div&gt;
+            &lt;/div&gt;
+          " data-en="
+            Shared document types got one unified process and wording. Subsidiary-specific documents reuse the same structure with different fields, which the group’s front-end team can adjust.&lt;br class=&quot;nl&quot;&gt;The unified wording favors plain, clear language, for example:
+            &lt;div class=&quot;words&quot;&gt;
+              &lt;div&gt;&lt;s&gt;Read / Noted / Issue&lt;/s&gt;&lt;span&gt;→&lt;/span&gt;&lt;b&gt;Approve&lt;/b&gt;&lt;/div&gt;
+              &lt;div&gt;&lt;s&gt;Return&lt;/s&gt;&lt;span&gt;→&lt;/span&gt;&lt;b&gt;Reject request&lt;/b&gt;&lt;/div&gt;
+              &lt;div&gt;&lt;s&gt;Assess&lt;/s&gt;&lt;span&gt;→&lt;/span&gt;&lt;b&gt;Gather input within the department&lt;/b&gt;&lt;/div&gt;
+            &lt;/div&gt;
+          ">
+            將通用的公文，流程與用詞全部統一；各子公司獨有的公文沿用同一套架構，只是欄位不同，交由集團的前端團隊調整即可。<br class="nl">統一後的用詞以清楚易懂為原則，例如：
+            <div class="words">
+              <div><s>可／閱／發</s><span>→</span><b>同意</b></div>
+              <div><s>退文</s><span>→</span><b>駁回申請</b></div>
+              <div><s>審評</s><span>→</span><b>搜集部門內部意見</b></div>
+            </div>
+          </dd></div>
+          <div><dt data-zh="共識" data-en="Alignment">共識</dt><dd data-zh="先向主集團窗口提出問題與解法，雙方有共識後，在一場共同會議上向全部子公司報告新流程（由主管主責，我協助準備內容），最後由主集團與各子公司一起同意統一文案。" data-en="I first raised the problem and solution with the group’s contact. Once we agreed, the new process was presented to all subsidiaries at a joint meeting (led by my manager, with me preparing the content), and the group and subsidiaries agreed together to unify the wording.">先向主集團窗口提出問題與解法，雙方有共識後，在一場共同會議上向全部子公司報告新流程（由主管主責，我協助準備內容），最後由主集團與各子公司一起同意統一文案。</dd></div>
+          <div class="cost"><dt data-zh="取捨" data-en="Trade-off">取捨</dt><dd data-zh="各子公司要放下自己習慣的流程與說法；換來的是一套能跨公司溝通、也好維護的系統。" data-en="Each subsidiary gave up its familiar process and terms; in return, they got a system that works across companies and is easier to maintain.">各子公司要放下自己習慣的流程與說法；換來的是一套能跨公司溝通、也好維護的系統。</dd></div>
+        </dl>
+      </article>
+
+      <article class="dec">
+        <span class="tagline hot" data-zh="取捨 2" data-en="Trade-off 2">取捨 2</span>
+        <h3 data-zh="取消「轉送」，改成可以指定退回" data-en="Remove “forward,” allow returning to a chosen step">取消「轉送」，改成可以指定退回</h3>
+        <dl>
+          <div><dt data-zh="情境" data-en="Context">情境</dt><dd data-zh="轉送功能的誤用會造成審批裡的模糊性，因此我們建議移除轉送，因為這才合規、公平。&lt;br class=&quot;nl&quot;&gt;但客戶內部意見分成兩派：一派認為移除才合規，另一派擔心會失去靈活度。" data-en="Misusing forwarding created ambiguity in approvals, so we recommended removing it as the compliant, fair option.&lt;br class=&quot;nl&quot;&gt;But the client was split: one side saw removal as necessary for compliance; the other worried about losing flexibility.">轉送功能的誤用會造成審批裡的模糊性，因此我們建議移除轉送，因為這才合規、公平。<br class="nl">但客戶內部意見分成兩派：一派認為移除才合規，另一派擔心會失去靈活度。</dd></div>
+          <div><dt data-zh="決定" data-en="Decision">決定</dt><dd data-zh="不只拿掉轉送，也補上原本逼大家使用轉送的缺口：&lt;span class=&quot;hl&quot;&gt;新增「退回指定流程」&lt;/span&gt;，以及&lt;span class=&quot;hl&quot;&gt;「請承辦修改內文」&lt;/span&gt;。修改會留下版本紀錄，並以 email 通知所有已簽核的人。派文只保留給收發人員與文書主管。" data-en="We didn’t just remove forwarding; we also closed the gaps that pushed people to use it, &lt;span class=&quot;hl&quot;&gt;adding “return to a chosen step”&lt;/span&gt; and &lt;span class=&quot;hl&quot;&gt;“ask the drafter to revise.”&lt;/span&gt; Revisions keep a version history and notify everyone who has already signed by email. Dispatching is limited to mail-room staff and records supervisors.">不只拿掉轉送，也補上原本逼大家使用轉送的缺口：<span class="hl">新增「退回指定流程」</span>，以及<span class="hl">「請承辦修改內文」</span>。修改會留下版本紀錄，並以 email 通知所有已簽核的人。派文只保留給收發人員與文書主管。</dd></div>
+          <div><dt data-zh="共識" data-en="Alignment">共識</dt><dd data-zh="在我們的強烈建議下，以及主集團窗口也希望系統盡量合規，最後一起說服全集團取消轉送功能。" data-en="With our strong recommendation, and the group’s contact also wanting the system as compliant as possible, we jointly persuaded the whole group to drop forwarding.">在我們的強烈建議下，以及主集團窗口也希望系統盡量合規，最後一起說服全集團取消轉送功能。</dd></div>
+          <div class="cost"><dt data-zh="取捨" data-en="Trade-off">取捨</dt><dd data-zh="少了一點彈性，但換來流程不再有模糊空間，修改公文也不必再逐層重審。" data-en="A little less flexibility, in exchange for no grey areas in the process and no level-by-level re-review after edits.">少了一點彈性，但換來流程不再有模糊空間，修改公文也不必再逐層重審。</dd></div>
+        </dl>
+      <figure class="shot-f edoc-fig">
+        <img src="assets/images/cs-edoc-return.webp" alt="審批時選擇「退回任一流程重審」，並指定要退回到哪一關" width="1800" height="819" loading="lazy">
+        <figcaption class="cap" data-zh="退回任一流程：審批者可以直接指定要退回到哪一關。&lt;span class=&quot;fine&quot;&gt;流程示範稿，非最終 Wireframe&lt;/span&gt;" data-en="Return to any step: approvers can choose exactly which step to send a document back to.&lt;span class=&quot;fine&quot;&gt;Flow demo, not final wireframe&lt;/span&gt;">退回任一流程：審批者可以直接指定要退回到哪一關。<span class="fine">流程示範稿，非最終 Wireframe</span></figcaption>
+      </figure>
+      </article>
+
+      <article class="dec">
+        <span class="tagline hot" data-zh="取捨 3" data-en="Trade-off 3">取捨 3</span>
+        <h3 data-zh="拿掉自己提案時的亮點：即時預覽" data-en="Cutting our own pitch highlight: live preview">拿掉自己提案時的亮點：即時預覽</h3>
+        <dl>
+          <div><dt data-zh="情境" data-en="Context">情境</dt><dd data-zh="提案時，我們把「即時預覽」當成亮點：邊填寫，畫面右側可以即時顯示對方收到的樣子，預期能降低新進員工寫公文的門檻，也在開發過程中做出了幾款預覽畫面。" data-en="In the pitch, “live preview” was a highlight: as you fill in the form, the right side shows what the recipient will see, meant to lower the barrier for new staff. We designed several preview screens during the project.">提案時，我們把「即時預覽」當成亮點：邊填寫，畫面右側可以即時顯示對方收到的樣子，預期能降低新進員工寫公文的門檻，也在開發過程中做出了幾款預覽畫面。</dd></div>
+          <div><dt data-zh="發現" data-en="Finding">發現</dt><dd data-zh="幾次測試後發現，受試者不太在意這個功能。原因是在新版的欄位與填寫方式設計中，預覽幾乎只是把輸入框拿掉而已。在這個前提下，員工並不擔心欄位會怎麼呈現，&lt;span class=&quot;hl&quot;&gt;設計本身就讓原本假設的痛點消失了&lt;/span&gt;。&lt;br class=&quot;nl&quot;&gt;而反觀若每種公文（尤其是模組化的設計）都要在用戶輸入當下，於前端即時產生預覽，工程成本過高。" data-en="After a few rounds of testing, participants didn’t care much about it. With the new fields and form design, the preview was basically the form without input boxes. Staff weren’t worried about how fields would look, so &lt;span class=&quot;hl&quot;&gt;the design itself had removed the pain point we assumed&lt;/span&gt;.&lt;br class=&quot;nl&quot;&gt;Meanwhile, generating a live front-end preview for every document type (especially with modular forms) as users type would cost too much engineering effort.">幾次測試後發現，受試者不太在意這個功能。原因是在新版的欄位與填寫方式設計中，預覽幾乎只是把輸入框拿掉而已。在這個前提下，員工並不擔心欄位會怎麼呈現，<span class="hl">設計本身就讓原本假設的痛點消失了</span>。<br class="nl">而反觀若每種公文（尤其是模組化的設計）都要在用戶輸入當下，於前端即時產生預覽，工程成本過高。</dd></div>
+          <div><dt data-zh="決定" data-en="Decision">決定</dt><dd data-zh="某次和窗口討論其他功能時，我察覺「即時預覽」其實沒有必要，於是提出取消，窗口也接受了。&lt;br class=&quot;nl&quot;&gt;專案中途拿掉即時預覽，把時間留給更重要的議題。只保留送出前的確認畫面：看一眼對方收到的樣子，沒問題就送出，有問題就返回修改。" data-en="While discussing another feature with the client contact, I realized live preview wasn’t needed and proposed cutting it; the contact agreed.&lt;br class=&quot;nl&quot;&gt;We dropped it mid-project to save time for more important issues, keeping only a confirmation screen before sending: check what the recipient will see, send if it’s fine, go back to edit if not.">某次和窗口討論其他功能時，我察覺「即時預覽」其實沒有必要，於是提出取消，窗口也接受了。<br class="nl">專案中途拿掉即時預覽，把時間留給更重要的議題。只保留送出前的確認畫面：看一眼對方收到的樣子，沒問題就送出，有問題就返回修改。</dd></div>
+          <div class="cost"><dt data-zh="取捨" data-en="Trade-off">取捨</dt><dd data-zh="放掉已經投入的設計，承認提案時的假設不成立；換來將設計與開發資源用在更有價值的地方。" data-en="Letting go of work already invested and admitting a pitch assumption didn’t hold; in return, design and development effort went where it mattered more.">放掉已經投入的設計，承認提案時的假設不成立；換來將設計與開發資源用在更有價值的地方。</dd></div>
+        </dl>
+      <figure class="shot-f edoc-fig">
+        <img src="assets/images/cs-edoc-preview.webp" alt="比稿提案的即時預覽：左邊填寫簽擬單，右邊同步顯示對方收到的樣子" width="1800" height="1619" loading="lazy">
+        <figcaption class="cap" data-zh="被取消的即時預覽（提案畫面）：左邊填寫，右邊同步顯示對方收到的樣子。" data-en="The cancelled live preview (pitch screen): fill in on the left, see what the recipient gets on the right.">被取消的即時預覽（提案畫面）：左邊填寫，右邊同步顯示對方收到的樣子。</figcaption>
+      </figure>
+      </article>
+    </section>
+
+    <!-- 5. 設計重點 -->
+    <section class="wrap sec narrow">
+      <div class="sec-head"><span class="tagline" data-zh="設計重點" data-en="Design Highlights">設計重點</span><h2 class="sec-title" data-zh="步驟極簡化，各職位客製化介面" data-en="Minimal steps, interfaces tailored to each role">步驟極簡化，各職位客製化介面</h2></div>
+
+      <h3 class="sub-h" style="margin-top:0" data-zh="一頁式、模組化創文" data-en="One-page, modular drafting">一頁式、模組化創文</h3>
+      <p class="body-p" data-zh="我盤點全部創文欄位，依出現的條件分成不同的欄位模組，例如一定會出現的基本模組、預算件模組、對外發文模組等。&lt;br class=&quot;nl&quot;&gt;選好樣本後，系統會自動帶入對應的模組，以及預設的簽核流程與對象；有特殊需求時，創文者隨時可以自行增減模組，已輸入的內容會保留。" data-en="I audited every drafting field and grouped them into modules by when they appear, such as an always-present base module, a budget module, and an external-dispatch module.&lt;br class=&quot;nl&quot;&gt;After picking a template, the system loads the matching modules plus the default approval route and approvers. For special cases, drafters can add or remove modules anytime without losing what they’ve entered.">我盤點全部創文欄位，依出現的條件分成不同的欄位模組，例如一定會出現的基本模組、預算件模組、對外發文模組等。<br class="nl">選好樣本後，系統會自動帶入對應的模組，以及預設的簽核流程與對象；有特殊需求時，創文者隨時可以自行增減模組，已輸入的內容會保留。</p>
+      <ol class="steps">
+        <li data-zh="選擇樣本" data-en="Pick a template">選擇樣本</li>
+        <li class="opt" data-zh="加入欄位模組&lt;small&gt;有特殊需求時&lt;/small&gt;" data-en="Add field modules&lt;small&gt;for special cases&lt;/small&gt;">加入欄位模組<small>有特殊需求時</small></li>
+        <li data-zh="一頁填完&lt;small&gt;含會簽對象，依樣本預帶、可修改&lt;/small&gt;" data-en="Fill in one page&lt;small&gt;approvers pre-filled from the template, editable&lt;/small&gt;">一頁填完<small>含會簽對象，依樣本預帶、可修改</small></li>
+        <li data-zh="確認畫面" data-en="Confirmation screen">確認畫面</li>
+        <li data-zh="送出" data-en="Send">送出</li>
+      </ol>
+      <dl class="vs">
+        <div><dt data-zh="舊版" data-en="Before">舊版</dt><dd data-zh="在各功能間一層層進出，點擊至少 39 次" data-en="Moving in and out of functions, at least 39 clicks">在各功能間一層層進出，點擊至少 39 次</dd></div>
+        <div><dt data-zh="新版" data-en="After">新版</dt><dd data-zh="一頁填完，從選樣本到送出約 5～7 步" data-en="One page, about 5–7 steps from template to send">一頁填完，從選樣本到送出約 5～7 步</dd></div>
+      </dl>
+      <figure class="shot-f edoc-fig tall">
+        <img src="assets/images/cs-edoc-onepage.webp" alt="一頁式創文：主旨、公文基本資料模組、說明編輯器都在同一頁" width="1497" height="2116" loading="lazy">
+        <figcaption class="cap" data-zh="一頁式創文的上半部，框起來的是「公文基本資料」模組。僅為範例，非最終 Wireframe。" data-en="Top half of the one-page drafting screen; the framed area is the “document basics” module. Example only, not final wireframe.">一頁式創文的上半部，框起來的是「公文基本資料」模組。僅為範例，非最終 Wireframe。</figcaption>
+      </figure>
+
+      <div class="d4">
+        <div>
+          <h3 data-zh="依身份，看到不同的介面" data-en="Different roles, different interfaces">依身份，看到不同的介面</h3>
+          <p data-zh="一般人員登入就看到待處理公文；收發人員有自己的收發文介面，在外層就能批次派文。&lt;br class=&quot;nl&quot;&gt;處理公文時，也會依審批、會辦、知會等不同身份，顯示當下能做的操作。" data-en="Regular staff see pending documents as soon as they log in; mail-room staff have their own incoming/outgoing interface and can batch-dispatch from the list.&lt;br class=&quot;nl&quot;&gt;When handling a document, the available actions depend on the person’s role: approver, co-reviewer, or for-information.">一般人員登入就看到待處理公文；收發人員有自己的收發文介面，在外層就能批次派文。<br class="nl">處理公文時，也會依審批、會辦、知會等不同身份，顯示當下能做的操作。</p>
+        </div>
+        <div>
+          <h3 data-zh="專業術語旁，加上說明" data-en="Help text next to jargon">專業術語旁，加上說明</h3>
+          <p data-zh="公文有許多專業術語。我在這些詞旁邊增加了 Hover 的說明內容，補上舊系統完全沒有的輔助資訊。" data-en="Official documents use a lot of jargon. I added hover explanations next to these terms, help the old system never had.">公文有許多專業術語。我在這些詞旁邊增加了 Hover 的說明內容，補上舊系統完全沒有的輔助資訊。</p>
+        </div>
+        <div>
+          <h3 data-zh="偶爾還是會需要紙本" data-en="Paper still matters sometimes">偶爾還是會需要紙本</h3>
+          <p data-zh="部分高層習慣紙本作業，以往需由其他同仁另外調整內容才能印出。因此我加入了「下載紙本」功能，透過自動調整 HTML 結構，點擊即產生適合列印的版面，減少各位同仁紙本化的負擔。" data-en="Some senior executives prefer paper, and staff used to reformat documents by hand before printing. I added a “Download for print” function that restructures the HTML automatically, producing a print-ready layout in one click and easing the paperwork for everyone.">部分高層習慣紙本作業，以往需由其他同仁另外調整內容才能印出。因此我加入了「下載紙本」功能，透過自動調整 HTML 結構，點擊即產生適合列印的版面，減少各位同仁紙本化的負擔。</p>
+        </div>
+        <div>
+          <h3 data-zh="簽核分層表" data-en="Approval Matrix">簽核分層表</h3>
+          <p data-zh="後期追加的功能，給主集團使用。&lt;br class=&quot;nl&quot;&gt;讓有權限人員可以&lt;span class=&quot;hl&quot;&gt;以視覺化的方式&lt;/span&gt;設定各公司、各類公文預設的簽核流程，或是定義同仁絕對不能調整的節點。" data-en="Added late in the project, for the parent group.&lt;br class=&quot;nl&quot;&gt;Authorized staff can &lt;span class=&quot;hl&quot;&gt;visually&lt;/span&gt; set the default approval route for each company and document type, or define steps that staff can never change.">後期追加的功能，給主集團使用。<br class="nl">讓有權限人員可以<span class="hl">以視覺化的方式</span>設定各公司、各類公文預設的簽核流程，或是定義同仁絕對不能調整的節點。</p>
+          <p data-zh="依權限顯示不同狀態：有權限才能編輯，一般同仁只能看到自己子公司的表。&lt;br class=&quot;nl&quot;&gt;當客戶決定調整規範時即可自行修改，給予系統足夠的彈性。" data-en="States vary by permission: only authorized users can edit, and regular staff only see their own subsidiary’s matrix.&lt;br class=&quot;nl&quot;&gt;When the client changes its rules, it can update the matrix itself, giving the system room to adapt.">依權限顯示不同狀態：有權限才能編輯，一般同仁只能看到自己子公司的表。<br class="nl">當客戶決定調整規範時即可自行修改，給予系統足夠的彈性。</p>
+        </div>
+      </div>
+      <figure class="shot-f edoc-fig">
+        <img src="assets/images/cs-edoc-mail.webp" alt="收發人員的收文與發文介面，可在列表外層直接批次派文" width="1800" height="744" loading="lazy">
+        <figcaption class="cap" data-zh="收發人員專屬的收文、發文介面：在列表外層就能批次派文。&lt;span class=&quot;fine&quot;&gt;流程示範稿，非最終 Wireframe&lt;/span&gt;" data-en="Dedicated incoming/outgoing interface for mail-room staff: batch-dispatch right from the list.&lt;span class=&quot;fine&quot;&gt;Flow demo, not final wireframe&lt;/span&gt;">收發人員專屬的收文、發文介面：在列表外層就能批次派文。<span class="fine">流程示範稿，非最終 Wireframe</span></figcaption>
+      </figure>
+    </section>
+
+    <!-- 6. 驗證 -->
+    <section class="wrap sec narrow">
+      <div class="sec-head"><span class="tagline" data-zh="驗證" data-en="Validation">驗證</span><h2 class="sec-title" data-zh="依功能，找對應的使用族群來測" data-en="Test each feature with the people who use it">依功能，找對應的使用族群來測</h2></div>
+      <p class="body-p" data-zh="設計期間依功能區塊分段推進，並穿插易用性測試，測試過程也透過直播方式，讓客戶窗口在另一間會議室同步觀看。&lt;br class=&quot;nl&quot;&gt;每個角色看到的畫面都不同，我會依當次要測的功能，請窗口邀請對應的使用族群參加，至少包含：" data-en="Design moved forward in feature blocks, with usability tests in between. Sessions were streamed so the client contact could watch live from another meeting room.&lt;br class=&quot;nl&quot;&gt;Since each role sees a different interface, I asked the contact to invite the matching user groups for each round, including at least:">設計期間依功能區塊分段推進，並穿插易用性測試，測試過程也透過直播方式，讓客戶窗口在另一間會議室同步觀看。<br class="nl">每個角色看到的畫面都不同，我會依當次要測的功能，請窗口邀請對應的使用族群參加，至少包含：</p>
+      <ul class="tweak roles">
+        <li data-zh="一般員工" data-en="Regular staff">一般員工</li>
+        <li data-zh="主管" data-en="Managers">主管</li>
+        <li data-zh="收發人員" data-en="Mail-room staff">收發人員</li>
+        <li data-zh="代理人" data-en="Proxies">代理人</li>
+      </ul>
+      <h3 class="sub-h" data-zh="測試後多是微調，而不是大改" data-en="Tests led to tweaks, not overhauls">測試後多是微調，而不是大改</h3>
+      <p class="body-p" data-zh="因為前期訪談做得足，每次&lt;span class=&quot;hl&quot;&gt;測試的結果也都帶進下一階段的設計考量&lt;/span&gt;，所以沒有出現大改的狀況。&lt;br class=&quot;nl&quot;&gt;回饋多是比較細節的事，例如新進同仁看不懂「會簽」是什麼？這類沒預期會不懂的詞，我再補上 Hover 說明。" data-en="Because the early interviews were thorough and &lt;span class=&quot;hl&quot;&gt;each round’s results fed into the next design phase&lt;/span&gt;, nothing needed a major rework.&lt;br class=&quot;nl&quot;&gt;Feedback was mostly about details. For example, new staff didn’t know what “co-sign” meant. For terms like this that we hadn’t expected to confuse anyone, I added hover explanations.">因為前期訪談做得足，每次<span class="hl">測試的結果也都帶進下一階段的設計考量</span>，所以沒有出現大改的狀況。<br class="nl">回饋多是比較細節的事，例如新進同仁看不懂「會簽」是什麼？這類沒預期會不懂的詞，我再補上 Hover 說明。</p>
+    </section>
+
+    <!-- 7. 溝通與定案 -->
+    <section id="collab" class="wrap sec narrow">
+      <div class="sec-head"><span class="tagline" data-zh="溝通與定案" data-en="Communication">溝通與定案</span><h2 class="sec-title" data-zh="隨時能開會，也能把事情定下來" data-en="Ready to meet anytime, and able to land decisions">隨時能開會，也能把事情定下來</h2></div>
+      <div class="collab-lead">
+        <p data-zh="這個專案的改動很多，無論是由哪方提出，我都會先整理資料並準備好解法後，直接在會議中討論。" data-en="This project had many changes. Whoever raised them, I gathered the background and prepared solutions first, then discussed them directly in the meeting.">這個專案的改動很多，無論是由哪方提出，我都會先整理資料並準備好解法後，直接在會議中討論。</p>
+        <p data-zh="我跟窗口之間的討論很頻繁，也建立了互信。在雙方討論出共識後，窗口會把方案帶回集團內部討論；需要更多人參與時，我會再整理更完整的內容，在會議上向跨公司、跨部門的代表說明問題與解法，一起取得共識後立即定案。" data-en="The client contact and I talked often and built mutual trust. Once we agreed, the contact took the proposal back for internal discussion; when more people needed to weigh in, I prepared fuller material and presented the problem and solution to representatives across companies and departments, reaching agreement and deciding on the spot.">我跟窗口之間的討論很頻繁，也建立了互信。在雙方討論出共識後，窗口會把方案帶回集團內部討論；需要更多人參與時，我會再整理更完整的內容，在會議上向跨公司、跨部門的代表說明問題與解法，一起取得共識後立即定案。</p>
+        <ol class="loop" aria-label="從發現問題到定案">
+          <li><span data-zh="發現問題" data-en="Spot a problem">發現問題</span></li>
+          <li><span data-zh="提出方案與理由" data-en="Propose a solution &amp;amp; rationale">提出方案與理由</span></li>
+          <li><span data-zh="窗口帶回內部" data-en="Contact takes it internal">窗口帶回內部</span></li>
+          <li><span data-zh="共同會議上說明" data-en="Present at joint meeting">共同會議上說明</span></li>
+          <li><span data-zh="得到共識、定案" data-en="Agree &amp;amp; decide">得到共識、定案</span></li>
+        </ol>
+      </div>
+      <div class="found">
+        <div>
+          <h3 data-zh="突發：簽核分層表該做多深？" data-en="Curveball: how deep should the approval matrix go?">突發：簽核分層表該做多深？</h3>
+          <p data-zh="這是窗口提出的額外追加功能，由我和窗口與其他子公司代表一起討論。&lt;br class=&quot;nl&quot;&gt;原本想交給客戶內部的開發部門處理，但客戶認為需要讓員工有一個能查閱「每種公文該怎麼跑」的地方，而且之後還會持續更新，我們也認同。" data-en="This was an extra feature the client contact requested, and I worked it out with the contact and other subsidiary reps.&lt;br class=&quot;nl&quot;&gt;It was first meant for the client’s internal dev team, but the client felt staff needed one place to look up “how each document type is routed,” and that it would keep being updated. We agreed.">這是窗口提出的額外追加功能，由我和窗口與其他子公司代表一起討論。<br class="nl">原本想交給客戶內部的開發部門處理，但客戶認為需要讓員工有一個能查閱「每種公文該怎麼跑」的地方，而且之後還會持續更新，我們也認同。</p>
+          <p data-zh="分歧在於該做多深：考量這是追加功能、設計與開發量能已經很緊，希望精簡；而客戶則希望越靈活越好，方便日後自行調整。&lt;br class=&quot;nl&quot;&gt;思考後我決定為了讓系統更完整、影響更廣、解決更多問題，最終做了一個比客戶預期更完整、靈活的版本。" data-en="The disagreement was about depth. Since it was an add-on and design and development capacity were already tight, we wanted to keep it lean; the client wanted it as flexible as possible so they could adjust it later.&lt;br class=&quot;nl&quot;&gt;After weighing it, I decided to make the system more complete, broader in impact, and able to solve more problems, and delivered a version more complete and flexible than the client expected.">分歧在於該做多深：考量這是追加功能、設計與開發量能已經很緊，希望精簡；而客戶則希望越靈活越好，方便日後自行調整。<br class="nl">思考後我決定為了讓系統更完整、影響更廣、解決更多問題，最終做了一個比客戶預期更完整、靈活的版本。</p>
+        </div>
+        <div>
+          <h3 data-zh="突發：開發期的隨機電話會議" data-en="Curveball: unplanned calls during development">突發：開發期的隨機電話會議</h3>
+          <p data-zh="開發期間，我常接到客戶開發團隊的電話，他們會提出一些極端或特殊的情境，想跟我一起討論解法與執行方式。" data-en="During development, the client’s dev team often called me with edge cases or unusual scenarios, wanting to work out solutions and implementation together.">開發期間，我常接到客戶開發團隊的電話，他們會提出一些極端或特殊的情境，想跟我一起討論解法與執行方式。</p>
+          <p data-zh="這些問題通常能在一通電話內定案，我會補上設計稿註記後同步給窗口。因為是很少見的情境，窗口也都能接受我們討論出來的做法。" data-en="These were usually settled within a single call. I then added notes to the design files and synced them with the client contact. Since these were rare cases, the contact readily accepted what we worked out.">這些問題通常能在一通電話內定案，我會補上設計稿註記後同步給窗口。因為是很少見的情境，窗口也都能接受我們討論出來的做法。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. 成果 -->
+    <section class="result" id="results">
+      <div class="wrap narrow">
+        <div class="sec-head"><span class="tagline" data-zh="Result" data-en="Result">Result</span><h2 class="sec-title" data-zh="拿不到使用數據，但拿到客戶的喜愛" data-en="No usage data, but the client’s trust">拿不到使用數據，但拿到客戶的喜愛</h2></div>
+        <div class="res-main">
+          <dl class="nums one">
+            <div><dt data-zh="後續委託合作的子事業體" data-en="Subsidiaries that came back with new projects">後續委託合作的子事業體</dt><dd data-zh="3&lt;small&gt;個以上&lt;/small&gt;" data-en="3&lt;small&gt;+&lt;/small&gt;">3<small>個以上</small></dd></div>
+          </dl>
+          <p class="res-why" data-zh="產品上線後，集團內至少 3 個子事業體陸續委託我們執行其他合作專案。&lt;br class=&quot;nl&quot;&gt;雖然無法取得上線後的使用數據，但可依此作為客戶滿意與信任的依據。" data-en="After launch, at least 3 subsidiaries in the group commissioned us for other projects.&lt;br class=&quot;nl&quot;&gt;Usage data after launch wasn’t available to us, but this serves as a sign of client satisfaction and trust.">產品上線後，集團內至少 3 個子事業體陸續委託我們執行其他合作專案。<br class="nl">雖然無法取得上線後的使用數據，但可依此作為客戶滿意與信任的依據。</p>
+        </div>
+        <ul class="res-notes">
+          <li data-zh="約 2020 年 7 月完成設計交付；因追加功能，約延後一至兩個月。" data-en="Design was delivered around July 2020, about one to two months later than planned due to added features.">約 2020 年 7 月完成設計交付；因追加功能，約延後一至兩個月。</li>
+          <li data-zh="前端由客戶內部團隊開發，實際啟用時間依客戶安排。" data-en="The front end was built by the client’s in-house team; the go-live date was set by the client.">前端由客戶內部團隊開發，實際啟用時間依客戶安排。</li>
+        </ul>
+      </div>
+    </section>
+
+</main>
+
+  <footer id="contact" class="foot">
+    <div class="foot-inner">
+      <p class="foot-label">Contact</p>
+      <a class="foot-mail" href="mailto:rockisworking@gmail.com">rockisworking@gmail.com</a>
+      <nav class="foot-nav" aria-label="頁尾選單">
+        <a href="index.html#case-study">Case Study</a>
+        <a href="index.html#work">Works</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </footer>
+
+  <button id="go-top" type="button" aria-label="回到頂部"><img src="assets/images/icon-gototop.svg" alt=""></button>
+
+  <script src="js/v2.js?v=1796452731"></script>
+  <script src="js/v3.js?v=1796452731"></script>
+</body>
+</html>

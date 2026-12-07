@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>企業 ESG 形象網站 — Rock Wu</title>
+  <meta name="description" content="企業 ESG 形象網站：把整本永續報告盤點成幾款可復用的版型與圖表模組，讓網站能每年只換內容、不動版型，長期維護。">
+  <!-- Canonical -->
+  <link rel="canonical" href="https://rockisworking.tw/case-study-esg.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type"        content="article">
+  <meta property="og:url"         content="https://rockisworking.tw/case-study-esg.html">
+  <meta property="og:title"       content="企業 ESG 形象網站 — Rock Wu">
+  <meta property="og:description" content="企業 ESG 形象網站：把整本永續報告盤點成幾款可復用的版型與圖表模組，讓網站能每年只換內容、不動版型，長期維護。">
+  <meta property="og:image"       content="https://rockisworking.tw/assets/images/cs-esg-hero-bg.webp">
+  <meta property="og:image:width"  content="1400">
+  <meta property="og:image:height" content="786">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="企業 ESG 形象網站 — Rock Wu">
+  <meta name="twitter:description" content="企業 ESG 形象網站：把整本永續報告盤點成幾款可復用的版型與圖表模組，讓網站能每年只換內容、不動版型，長期維護。">
+  <meta name="twitter:image"       content="https://rockisworking.tw/assets/images/cs-esg-hero-bg.webp">
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/v3.css?v=1796452731">
+  <script>
+    /* Google Analytics（GA4）：本機預覽不送資料，只把事件印在 console 與 window.__gaDebug 方便檢查 */
+    (function () {
+      var id = 'G-4WFPJKY6EG';
+      var local = ['localhost', '127.0.0.1', '[::1]'].indexOf(location.hostname) > -1;
+      window.dataLayer = window.dataLayer || [];
+      if (local) {
+        window.gtag = function () { var a = [].slice.call(arguments); (window.__gaDebug = window.__gaDebug || []).push(a); console.info('[GA debug]', a); };
+        return;
+      }
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date()); gtag('config', id);
+      var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id; document.head.appendChild(s);
+    })();
+  </script>
+</head>
+<body data-root="">
+
+  <header class="bar">
+    <div class="bar-inner">
+      <a class="logo" href="index.html" aria-label="Rock Wu">
+        <img src="assets/images/favicon.svg" alt="">
+      </a>
+      <nav class="bar-nav" aria-label="主選單">
+        <a class="active" href="index.html#case-study">Case Study</a>
+        <a href="index.html#work">Works</a>
+        <a href="about.html">About</a>
+      </nav>
+      <div class="lang" role="group" aria-label="語言"><span class="on" data-lang="zh" role="button" tabindex="0">繁中</span><span data-lang="en" role="button" tabindex="0">EN</span></div>
+    </div>
+  </header>
+
+<style>
+:root { --case: oklch(.86 .09 130); }   /* 案例色：色相 130（從未分配候選挑選） */
+.case-ink { color: color-mix(in oklch, var(--case) 70%, var(--ink)); }
+
+/* 首屏：標題 7 字，沿用預設字級；背景圖是設計稿內頁截圖（已去除客戶標誌） */
+.cs-title { font-size: clamp(2.8rem, 5.2vw, 4.6rem); }
+.cs-media::before { left: 0; bottom: 0; width: 62%; height: 40%; mix-blend-mode: normal; opacity: .7; }   /* 首屏圖是深色照片，multiply 會讓色塊看不見，改一般疊色 */
+.cs-media > img.bg { object-fit: cover; object-position: 0% 50%; }   /* 首屏圖的標題靠左，保留左側、裁掉右側的海 */
+/* 英文版：案名改橫排（副標在上、標題在中、hashtag 在下），同視覺規範英文案名的排法 */
+html[lang="en"] .cs-hero-inner > div:first-child { grid-template-columns: 1fr; grid-template-rows: auto; grid-template-areas: "sub" "title" "tags"; align-self: center; row-gap: .35rem; }
+html[lang="en"] .cs-title { writing-mode: horizontal-tb; font-size: clamp(2.6rem, 4.6vw, 4.4rem); line-height: 1.05; letter-spacing: 0; }
+html[lang="en"] .cs-sub { writing-mode: horizontal-tb; padding-top: 0; letter-spacing: .02em; }
+html[lang="en"] .cs-tags { flex-direction: row; flex-wrap: wrap; gap: .2rem 1.2rem; margin-top: .3rem; padding-bottom: 0; }
+@media (min-width: 901px) {
+  html[lang="en"] .cs-hero-inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  html[lang="en"] .cs-media::before { left: 8%; width: 82%; }
+}
+.hero-note { max-width: var(--max); margin: .8rem auto 0; padding: 0 var(--gutter); text-align: right; font-size: var(--fs-meta); color: var(--muted); }
+
+/* 區塊：內文欄較窄 */
+.narrow { max-width: calc(56rem + 2 * var(--gutter)); }
+main .narrow .sec-head { flex-direction: column; align-items: flex-start; gap: .7rem; margin-bottom: 1.6rem; }
+main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
+.body-p { font-size: var(--fs-body); line-height: 1.85; max-width: 52rem; }
+.body-p + .body-p { margin-top: 1rem; }
+.sub-h { font-weight: 900; font-size: 1.375rem; line-height: 1.45; margin: 3.4rem 0 1.2rem; }
+
+/* 我負責的範圍：一句主張＋三欄分工 */
+.scope-lead { font-weight: 900; font-size: clamp(1.4rem, 2.4vw, 1.875rem); line-height: 1.55; max-width: 48rem; margin-bottom: 2rem; }
+.scope3 { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
+.scope3 li { padding: 1rem 1.4rem 1.3rem 0; }
+.scope3 li + li { padding-left: 1.4rem; border-left: 1px solid var(--rule-soft); }
+.scope3 b { display: block; font-weight: 900; font-size: 1.125rem; margin-bottom: .4rem; }
+.scope3 p { line-height: 1.75; }
+
+/* 問題：現況三點 */
+.problem4 { margin-top: 2.6rem; }
+
+/* 盤點：依內容性質分模組（三種判準＋對應版型） */
+.sort { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 2.2rem; border-top: 2px solid var(--ink); }
+.sort > div { padding: 1rem 1.4rem 1.3rem 0; }
+.sort > div + div { padding-left: 1.4rem; border-left: 1px solid var(--rule-soft); }
+.sort h3 { font-weight: 900; font-size: 1.125rem; line-height: 1.5; margin-bottom: .4rem; }
+.sort p { line-height: 1.75; }
+.layers { list-style: none; margin-top: 2.2rem; border-top: 1px solid var(--rule); }
+.layers li { display: grid; grid-template-columns: 11rem 1fr; gap: 1.2rem; padding: 1rem 0; border-bottom: 1px solid var(--rule-soft); align-items: baseline; }
+.layers b { font-weight: 900; }
+.layers span { line-height: 1.75; }
+
+/* 案例圖 */
+.esg-fig { margin-top: 2.4rem; }
+.esg-fig img { height: auto; background: #fff; width: 100%; }
+.esg-fig.mid { max-width: 44rem; margin-left: auto; margin-right: auto; }
+.esg-fig.phone { max-width: 20rem; }
+.esg-fig.scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 17rem); gap: 2rem; align-items: start; margin-top: 2.4rem; }
+.pair .esg-fig { margin-top: 0; }
+
+/* 新增：Covid 專頁 */
+.covid-lead { background: var(--brand); color: var(--paper); padding: 2.2rem 2.4rem 2.4rem; margin-top: 1.6rem; }
+.covid-lead p { font-weight: 900; font-size: clamp(1.3rem, 2.2vw, 1.625rem); line-height: 1.6; }
+.covid-lead p + p { margin-top: 1rem; font-weight: 400; font-size: var(--fs-body); line-height: 1.85; }
+
+/* 成果 */
+.result .nums dd small { font-size: .3em; }
+.res-main { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 2.4rem; align-items: center; }
+.nums.one { grid-template-columns: 1fr; }
+.res-why { font-weight: 900; font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.6; }
+
+@media (max-width: 900px) {
+  .cs-title { font-size: min(9.6vw, 4.2rem); }
+  .cs-media { aspect-ratio: 5 / 4; }
+  .hero-note { text-align: left; }
+  .scope3, .sort, .res-main, .pair { grid-template-columns: 1fr; }
+  .res-main { gap: 1.4rem; }
+  .scope3 li, .scope3 li + li, .sort > div, .sort > div + div { padding: 1rem 0 1.2rem; border-left: 0; }
+  .scope3 li + li, .sort > div + div { border-top: 1px solid var(--rule-soft); }
+  .layers li { grid-template-columns: 1fr; gap: .2rem; }
+  .covid-lead { padding: 1.8rem 1.4rem 2rem; }
+  .esg-fig.phone { margin-left: auto; margin-right: auto; }
+  .esg-fig.scroll-x img { width: 56rem; max-width: none; }
+  .esg-fig.scroll-x figcaption { position: sticky; left: 0; width: min(100%, 100vw); }
+}
+</style>
+<main>
+
+    <!-- Hero -->
+    <section class="cs-hero">
+      <div class="cs-hero-inner">
+        <div>
+          <div class="cs-tags">
+            <span data-zh="#web" data-en="#Web">#web</span><span data-zh="#模組化設計" data-en="#ModularDesign">#模組化設計</span><span data-zh="#圖表設計" data-en="#ChartDesign">#圖表設計</span><span data-zh="#長期維護" data-en="#LongTermMaintenance">#長期維護</span>
+          </div>
+          <p class="cs-sub" data-zh="企業永續發展，企業網站也要" data-en="A sustainable company deserves a sustainable website">企業永續發展，企業網站也要</p>
+          <h1 class="cs-title" data-zh="企業 ESG 形象網站" data-en="Corporate ESG&lt;br&gt;Image Website">企業 ESG 形象網站</h1>
+        </div>
+        <div class="cs-media">
+          <img class="bg" src="assets/images/cs-esg-hero-bg.webp" alt="企業 ESG 形象網站的首頁設計稿：空拍森林與海岸的首屏，疊上標題與三個主題連結" width="1400" height="786">
+        </div>
+      </div>
+      <p class="hero-note" data-zh="客戶標誌與部分文字已遮蓋，以保護客戶資訊" data-en="Client logos and some text are masked to protect client information">客戶標誌與部分文字已遮蓋，以保護客戶資訊</p>
+    </section>
+
+    <!-- 角色與範圍 -->
+    <div class="info">
+      <div class="info-sm">
+        <h2 data-zh="Role" data-en="Role">Role</h2>
+        <p class="role-main" data-zh="UX Designer" data-en="UX Designer">UX Designer</p>
+        <ul>
+          <li data-zh="共同提案（主管共同製作提案，由我上台報告）" data-en="Co-pitched (the deck was built with my manager; I presented it)">共同提案（主管共同製作提案，由我上台報告）</li>
+          <li data-zh="報告書內容盤點與資訊分類" data-en="Content audit and information grouping of the report">報告書內容盤點與資訊分類</li>
+          <li data-zh="模組化版型與圖表設計" data-en="Modular layout and chart design">模組化版型與圖表設計</li>
+          <li data-zh="與客戶窗口對接、定案" data-en="Client liaison and sign-off">與客戶窗口對接、定案</li>
+        </ul>
+      </div>
+      <div class="info-sm">
+        <h2 data-zh="Team" data-en="Team">Team</h2>
+        <p class="role-main" data-zh="果思設計" data-en="果思設計">果思設計</p>
+        <ul><li>UX × 2、UI × 2</li><li data-zh="PM × 1、前端 × 1、後端 × 1" data-en="PM × 1, Front-end × 1, Back-end × 1">PM × 1、前端 × 1、後端 × 1</li></ul>
+      </div>
+      <div class="info-sm">
+        <h2 data-zh="Period" data-en="Period">Period</h2>
+        <p class="role-main" data-zh="2021 起" data-en="From 2021">2021 起</p>
+        <ul><li data-zh="Web，含手機與平板版面（RWD）" data-en="Web, with mobile and tablet layouts (RWD)">Web，含手機與平板版面（RWD）</li><li data-zh="第一版之後每年更新維護" data-en="Updated and maintained every year after the first release">第一版之後每年更新維護</li><li data-zh="委託公司保密" data-en="Client confidential">委託公司保密</li></ul>
+      </div>
+    </div>
+    <div class="info-gap"></div>
+
+    <!-- 1. 我負責的範圍 -->
+    <section class="wrap sec narrow">
+      <div class="sec-head"><span class="tagline" data-zh="我負責的範圍" data-en="My Scope">我負責的範圍</span><h2 class="sec-title" data-zh="上台提案，也負責之後的盤點、設計與對接" data-en="I pitched it, then owned the audit, the design, and the client communication">上台提案，也負責之後的盤點、設計與對接</h2></div>
+      <p class="scope-lead" data-zh="一份永續的報告書，也要是能永續更新的網站。" data-en="A sustainability report should become a website that can be updated sustainably, too.">一份永續的報告書，也要是能永續更新的網站。</p>
+      <ul class="scope3">
+        <li><b data-zh="提案" data-en="Pitch">提案</b><p data-zh="與主管共同協作提案簡報，由我上台報告；客戶接受後，我成為窗口對接的人。" data-en="I built the pitch deck together with my manager and presented it myself. Once the client accepted it, I became their day-to-day contact.">與主管共同協作提案簡報，由我上台報告；客戶接受後，我成為窗口對接的人。</p></li>
+        <li><b data-zh="盤點與設計" data-en="Audit and Design">盤點與設計</b><p data-zh="案子啟動後，由我把整本報告看完、盤點分類，再設計各類內容用的版型與圖表，並在每個設計週期向客戶窗口回報、確認。" data-en="After kickoff, I read the entire report, sorted its content, and designed the layouts and charts for each type of content. In every design cycle, I reported to and confirmed with the client contact.">案子啟動後，由我把整本報告看完、盤點分類，再設計各類內容用的版型與圖表，並在每個設計週期向客戶窗口回報、確認。</p></li>
+        <li><b data-zh="分工" data-en="Division of Work">分工</b><p data-zh="我專注在 UX 與版型架構，視覺 UI 由 UI 設計師負責，客戶對 UI 的意見也比較多。" data-en="I focused on UX and the layout architecture. A UI designer handled the visual UI, and the client had more opinions about UI.">我專注在 UX 與版型架構，視覺 UI 由 UI 設計師負責，客戶對 UI 的意見也比較多。</p></li>
+      </ul>
+      <nav class="jump">
+        <span data-zh="跳到" data-en="Jump to">跳到</span>
+        <a class="btn" href="#modules" data-zh="模組化設計 ↓" data-en="Modular Design ↓">模組化設計 ↓</a>
+        <a class="btn" href="#covid" data-zh="特殊案例 ↓" data-en="Special Cases ↓">特殊案例 ↓</a>
+        <a class="btn" href="#results" data-zh="成果 ↓" data-en="Result ↓">成果 ↓</a>
+      </nav>
+    </section>
+
+    <!-- 2. 問題 -->
+    <section class="wrap sec narrow">
+      <div class="sec-head"><span class="tagline" data-zh="問題" data-en="Problem">問題</span><h2 class="sec-title" data-zh="這是形象網站，不是報告書的電子化" data-en="An image website, not a digital copy of the report">這是形象網站，不是報告書的電子化</h2></div>
+      <p class="body-p" data-zh="客戶原本已有一個企業永續網站，但看起來更像把報告書搬上網：重點資訊沒被強調、視覺風格不一致、缺少代表品牌的貫穿元素。提案時，我們先替網站重新定位：&lt;span class=&quot;hl&quot;&gt;它是企業針對領域與特性，傳遞形象給利害關係人的網站&lt;/span&gt;，不是報告書的電子版。" data-en="The client already had a sustainability website, but it felt more like the report moved online: key information wasn't emphasized, the visual style was inconsistent, and there was no element that stood for the brand. In the pitch, we first repositioned the site: &lt;span class=&quot;hl&quot;&gt;it is a website through which the company conveys its image to stakeholders, by field and by character&lt;/span&gt;, not an electronic version of the report.">客戶原本已有一個企業永續網站，但看起來更像把報告書搬上網：重點資訊沒被強調、視覺風格不一致、缺少代表品牌的貫穿元素。提案時，我們先替網站重新定位：<span class="hl">它是企業針對領域與特性，傳遞形象給利害關係人的網站</span>，不是報告書的電子版。</p>
+      <p class="body-p" data-zh="這個網站要面對的讀者包含不同利害關係人，各自關心的資訊也不同，例如投資人關心「治理」、上下游廠商關心「環保」，也可能在不同議題間切換。因此資訊的分類、分層與動線，比單純「完整放上去」更重要。" data-en="The site serves different stakeholders, each caring about different information. Investors may care about governance, suppliers about the environment, and readers may switch between topics. So how information is grouped, layered, and routed matters more than simply &quot;putting everything on the page&quot;.">這個網站要面對的讀者包含不同利害關係人，各自關心的資訊也不同，例如投資人關心「治理」、上下游廠商關心「環保」，也可能在不同議題間切換。因此資訊的分類、分層與動線，比單純「完整放上去」更重要。</p>
+      <div class="problem4 three">
+        <div class="p4"><p data-zh="視覺沒有統一規範，&lt;br&gt;各處風格落差大" data-en="No unified visual rules,&lt;br&gt;and big gaps in style">視覺沒有統一規範，<br>各處風格落差大</p></div>
+        <div class="p4"><p data-zh="首頁應該以資料「領域」分，&lt;br class=&quot;nl&quot;&gt;不是依「類型」分" data-en="The homepage should be organized by &quot;field&quot;,&lt;br&gt;not by &quot;type&quot;">首頁應該以資料「領域」分，<br class="nl">不是依「類型」分</p></div>
+        <div class="p4"><p data-zh="層級元件分散，&lt;br&gt;看不出結構與動線" data-en="Scattered components across levels,&lt;br&gt;so structure and flow are unclear">層級元件分散，<br>看不出結構與動線</p></div>
+      </div>
+    </section>
+
+    <!-- 3. 盤點 -->
+    <section class="wrap sec narrow">
+      <div class="sec-head"><span class="tagline" data-zh="盤點" data-en="Audit">盤點</span><h2 class="sec-title" data-zh="一頁都不能少，所以先把整本報告看完" data-en="Not a single page could be cut, so I read the whole report first">一頁都不能少，所以先把整本報告看完</h2></div>
+      <p class="body-p" data-zh="客戶的要求很明確：報告書的內容要完整呈現，&lt;span class=&quot;hl&quot;&gt;一頁都不能少&lt;/span&gt;。這代表我不能只挑重點設計，而是得在盤點期，先把整本報告從頭看完。" data-en="The client's requirement was clear: the report's content had to be shown in full, &lt;span class=&quot;hl&quot;&gt;not a single page cut&lt;/span&gt;. That meant I couldn't design only the highlights. During the audit, I had to read the entire report from start to finish.">客戶的要求很明確：報告書的內容要完整呈現，<span class="hl">一頁都不能少</span>。這代表我不能只挑重點設計，而是得在盤點期，先把整本報告從頭看完。</p>
+      <p class="body-p" data-zh="看完之後沒有直接執行設計，而是先問：這段內容的性質是什麼？" data-en="After reading it, I didn't jump straight into design. I first asked: what kind of content is this?">看完之後沒有直接執行設計，而是先問：這段內容的性質是什麼？</p>
+      <div class="sort">
+        <div><h3 data-zh="重數據？" data-en="Data-heavy?">重數據？</h3><p data-zh="以數字、比較與趨勢為主的內容，需要清楚的圖表與數字呈現。" data-en="Content built on numbers, comparisons, and trends needs clear charts and figures.">以數字、比較與趨勢為主的內容，需要清楚的圖表與數字呈現。</p></div>
+        <div><h3 data-zh="重敘事？" data-en="Narrative-heavy?">重敘事？</h3><p data-zh="以說明、做法與案例為主的內容，需要好讀的文字與圖文排版。" data-en="Content built on explanation, methods, and cases needs readable text and image-and-text layouts.">以說明、做法與案例為主的內容，需要好讀的文字與圖文排版。</p></div>
+        <div><h3 data-zh="什麼圖表類型？" data-en="Which chart types?">什麼圖表類型？</h3><p data-zh="報告書裡有哪幾種圖表，就決定要做幾種圖表模組。" data-en="The chart types in the report decide how many chart modules to build.">報告書裡有哪幾種圖表，就決定要做幾種圖表模組。</p></div>
+      </div>
+      <ul class="layers">
+        <li><b data-zh="六大領域與子層" data-en="Six fields and their sub-levels">六大領域與子層</b><span data-zh="依上面的判準，分成幾款模組，領域之間共用同一組骨架。" data-en="Grouped into several modules by the criteria above, with all fields sharing one skeleton.">依上面的判準，分成幾款模組，領域之間共用同一組骨架。</span></li>
+        <li><b data-zh="詳述內頁" data-en="Detail pages">詳述內頁</b><span data-zh="再往下的詳述頁，用 1 到 3 款類似部落格的內文結構承接。" data-en="Pages further down use one to three blog-like content structures.">再往下的詳述頁，用 1 到 3 款類似部落格的內文結構承接。</span></li>
+        <li><b data-zh="獨立頁面" data-en="Standalone pages">獨立頁面</b><span data-zh="例如「董事長的話」「利害關係人問卷」，性質特殊，各自單獨設計。" data-en="Pages such as the Chairman's Message and the stakeholder survey are special, so each is designed on its own.">例如「董事長的話」「利害關係人問卷」，性質特殊，各自單獨設計。</span></li>
+      </ul>
+    </section>
+
+    <!-- 4. 模組化設計 -->
+    <section id="modules" class="wrap sec narrow">
+      <div class="sec-head"><span class="tagline" data-zh="模組化設計" data-en="Modular Design">模組化設計</span><h2 class="sec-title" data-zh="只抽換內容，不動版型" data-en="Swap the content, keep the layout">只抽換內容，不動版型</h2></div>
+      <p class="body-p" data-zh="這個網站每年都要跟著新版報告更新。每次都重新設計頁面是很不合理的；所以我把設計做成&lt;span class=&quot;hl&quot;&gt;一組可復用的版型架構&lt;/span&gt;，客戶內部的人只要抽換文字、更新數字，就能完成一次改版。" data-en="The site has to follow the new report every year. Redesigning pages every time would make no sense, so I built &lt;span class=&quot;hl&quot;&gt;a reusable layout architecture&lt;/span&gt;. The client's own people only need to swap text and update numbers to complete a refresh.">這個網站每年都要跟著新版報告更新。每次都重新設計頁面是很不合理的；所以我把設計做成<span class="hl">一組可復用的版型架構</span>，客戶內部的人只要抽換文字、更新數字，就能完成一次改版。</p>
+      <p class="body-p" data-zh="以「領域頁」為例：每個領域都使用同一組骨架，由上到下是領域 Hero 與亮點牌卡、導言、永續推動策略（逐項策略搭配年度目標與執行成果的對照表）、領域焦點。換年度時，只更新牌卡的數字與表格內容。" data-en="Take a field page as an example: every field uses the same skeleton. From top to bottom: a field hero with highlight cards, an introduction, the sustainability strategy (each strategy paired with a table of yearly targets and results), and field focus. When the year changes, only the card numbers and table content need updating.">以「領域頁」為例：每個領域都使用同一組骨架，由上到下是領域 Hero 與亮點牌卡、導言、永續推動策略（逐項策略搭配年度目標與執行成果的對照表）、領域焦點。換年度時，只更新牌卡的數字與表格內容。</p>
+      <h3 class="sub-h" data-zh="取捨：九成內容固定，少數特殊內容另外做" data-en="Trade-off: 90% of content is fixed; the rest is designed case by case">取捨：九成內容固定，少數特殊內容另外做</h3>
+      <p class="body-p" data-zh="這是我們提案的主軸之一。我拿前兩個年度的報告書對照，發現除了數字，差異其實不大，約有九成的內容年年重複出現，結構也類似。對這樣的內容，用模組降低維護成本很合理；客戶也樂見，因為內部自己就能改，不必為了幾個字、換個格式，再去找廠商處理。" data-en="This was one of the main ideas of our pitch. I compared the reports from the previous two years and found that, apart from the numbers, they differ very little: about 90% of the content repeats every year in a similar structure. For content like that, modules are a sound way to cut maintenance cost. The client liked it too, because they can edit it themselves instead of calling a vendor over a few words or a format change.">這是我們提案的主軸之一。我拿前兩個年度的報告書對照，發現除了數字，差異其實不大，約有九成的內容年年重複出現，結構也類似。對這樣的內容，用模組降低維護成本很合理；客戶也樂見，因為內部自己就能改，不必為了幾個字、換個格式，再去找廠商處理。</p>
+      <p class="body-p" data-zh="剩下的是特殊內容，例如突發的 Covid-19，或是當年度的淨灘活動。我的判斷標準是：先看這段內容想呈現的重點，現有的元件或版面能不能有效傳達它的意思；如果不行，我就&lt;span class=&quot;hl&quot;&gt;另外設計一種版型或元件&lt;/span&gt;。所以版型的數量並不只兩三款。例如「創新加值 智慧製造」那一頁的進度條，就是為了這個項目另外設計出來的區塊。" data-en="The rest is special content, such as the sudden Covid-19 chapter or that year's beach clean-up. My criterion: look at what the content wants to say, and whether an existing component or layout can convey it effectively. If not, I &lt;span class=&quot;hl&quot;&gt;design a new layout or component&lt;/span&gt;. So the number of layouts is more than two or three. For example, the progress bars on the &quot;Innovation and Smart Manufacturing&quot; page were designed specifically for that topic.">剩下的是特殊內容，例如突發的 Covid-19，或是當年度的淨灘活動。我的判斷標準是：先看這段內容想呈現的重點，現有的元件或版面能不能有效傳達它的意思；如果不行，我就<span class="hl">另外設計一種版型或元件</span>。所以版型的數量並不只兩三款。例如「創新加值 智慧製造」那一頁的進度條，就是為了這個項目另外設計出來的區塊。</p>
+      <figure class="esg-fig">
+        <img src="assets/images/cs-esg-module-strategy.webp" alt="領域頁的永續推動策略模組：六項策略切換，下方是年目標、年執行成果與次年目標的對照表" width="1400" height="649" loading="lazy">
+        <figcaption class="cap" data-zh="領域頁的「永續推動策略」模組：六項策略可切換，下方固定是三欄對照表。" data-en="The &quot;Sustainability Strategy&quot; module on a field page: six strategies can be switched, with a fixed three-column table below.">領域頁的「永續推動策略」模組：六項策略可切換，下方固定是三欄對照表。</figcaption>
+      </figure>
+      <p class="body-p" style="margin-top:2.4rem" data-zh="詳述內頁的內文結構，以條理清楚為原則。以「利害關係人溝通」為例，開頭先用一張步驟圖，交代「蒐集、分析、確認」三個階段各自的數字，往下才是文字說明與對照表。" data-en="Detail pages are built for clarity. Take &quot;Stakeholder Communication&quot; as an example: it opens with a step diagram giving the numbers for the three stages (collect, analyze, confirm), followed by explanatory text and tables.">詳述內頁的內文結構，以條理清楚為原則。以「利害關係人溝通」為例，開頭先用一張步驟圖，交代「蒐集、分析、確認」三個階段各自的數字，往下才是文字說明與對照表。</p>
+      <figure class="esg-fig mid">
+        <img src="assets/images/cs-esg-detail-flow.webp" alt="利害關係人溝通頁開頭：蒐集、分析、確認三個階段的流程圖" width="840" height="800" loading="lazy">
+        <figcaption class="cap" data-zh="詳述內頁的開頭：先用結構化的流程圖交代全貌，再接內文。&lt;span class=&quot;fine&quot;&gt;內文已模糊處理，以保護客戶資訊&lt;/span&gt;" data-en="Opening of a detail page: a structured diagram shows the whole picture first, then the content follows.&lt;span class=&quot;fine&quot;&gt;Body text is blurred to protect client information&lt;/span&gt;">詳述內頁的開頭：先用結構化的流程圖交代全貌，再接內文。<span class="fine">內文已模糊處理，以保護客戶資訊</span></figcaption>
+      </figure>
+      <p class="body-p" style="margin-top:2.4rem" data-zh="同一組版面，電腦、平板、手機三種尺寸各有對應設計。以「永續發展委員會」為例，電腦版橫向展開的組織圖，到了手機版會改成直向的樹狀排列。" data-en="The same layout has matching designs for desktop, tablet, and mobile. Take the &quot;Sustainability Committee&quot; as an example: the horizontal org chart on desktop becomes a vertical tree on mobile.">同一組版面，電腦、平板、手機三種尺寸各有對應設計。以「永續發展委員會」為例，電腦版橫向展開的組織圖，到了手機版會改成直向的樹狀排列。</p>
+      <figure class="esg-fig scroll-x">
+        <img src="assets/images/cs-esg-three-sizes.webp" alt="永續發展委員會組織圖的電腦版、平板版與手機版對照" width="1440" height="689" loading="lazy">
+        <figcaption class="cap" data-zh="永續發展委員會組織圖：電腦、平板、手機三種尺寸。" data-en="Sustainability Committee org chart: desktop, tablet, and mobile.">永續發展委員會組織圖：電腦、平板、手機三種尺寸。</figcaption>
+      </figure>
+    </section>
+
+    <!-- 5. 圖表設計 -->
+    <section class="wrap sec narrow">
+      <div class="sec-head"><span class="tagline" data-zh="圖表設計" data-en="Chart Design">圖表設計</span><h2 class="sec-title" data-zh="用大器的數據，讓成就被看見" data-en="Let the numbers show the achievements">用大器的數據，讓成就被看見</h2></div>
+      <p class="body-p" data-zh="這位優秀的客戶其實有許多得獎紀錄、營運績效與環保數據，但缺乏被好好呈現，好好看見。&lt;br class=&quot;nl&quot;&gt;我們希望用比較大器、吸睛的方式揭露，並用較新穎的圖表呈現，而不是一般報告書常見的表格與長條圖。" data-en="This excellent client has many awards, performance results, and environmental figures, but they weren't being presented and seen properly.&lt;br class=&quot;nl&quot;&gt;We wanted to present them in a grander, more eye-catching way, using fresher chart styles instead of the tables and bar charts common in reports.">這位優秀的客戶其實有許多得獎紀錄、營運績效與環保數據，但缺乏被好好呈現，好好看見。<br class="nl">我們希望用比較大器、吸睛的方式揭露，並用較新穎的圖表呈現，而不是一般報告書常見的表格與長條圖。</p>
+      <p class="body-p" data-zh="提案時，客戶發現其中一些圖表的設計與排列方式，和他們習慣的形式不同，但在動態效果上的反應很好。實際設計時，我們&lt;span class=&quot;hl&quot;&gt;多做了幾種變體，看客戶的反應&lt;/span&gt;，再從中挑出他們最喜歡的一款，修改後定案。差異包含圓餅圖要做成 3D 立體或空心、數字顯示在哪個區塊、圖表進場的動畫怎麼跑，以及滑過區塊時有什麼互動。" data-en="In the pitch, the client noticed that some chart designs and layouts differed from what they were used to, yet they responded well to the motion. In the actual design, we &lt;span class=&quot;hl&quot;&gt;made several variants and watched the client's reactions&lt;/span&gt;, then picked the one they liked best and refined it. The variants differed in things like whether the pie chart was 3D or a donut, where the numbers were placed, how the charts animated in, and what happened on hover.">提案時，客戶發現其中一些圖表的設計與排列方式，和他們習慣的形式不同，但在動態效果上的反應很好。實際設計時，我們<span class="hl">多做了幾種變體，看客戶的反應</span>，再從中挑出他們最喜歡的一款，修改後定案。差異包含圓餅圖要做成 3D 立體或空心、數字顯示在哪個區塊、圖表進場的動畫怎麼跑，以及滑過區塊時有什麼互動。</p>
+      <p class="body-p" data-zh="不過有點太過頭了。我們原本期待更立體的動態圖表，與更多網頁上的互動，讓這家企業看起來更年輕、更有活力；但第一次交付版本時，客戶就反應交付的動態比他們原先預期的還多、還花俏，還是希望以&lt;span class=&quot;hl&quot;&gt;把事情表達清楚&lt;/span&gt;為主。團隊內部討論後也同意這個說法，前端工程師更是贊成。於是動態被收斂回來，有些原本用互動呈現的內容，例如滑過 hover 才顯示的圖表細節，都改成直接攤開在畫面上。" data-en="But it went a little too far. We had hoped for more dimensional animated charts and more on-page interaction to make the company look younger and more energetic. At the very first delivery, though, the client said the motion was more, and flashier, than they had expected, and they wanted to &lt;span class=&quot;hl&quot;&gt;keep things clear&lt;/span&gt;. After discussing it within the team, we agreed, and the front-end engineer agreed even more. So the motion was dialed back, and some content that used interaction, such as chart details that appeared on hover, was laid out directly on the screen.">不過有點太過頭了。我們原本期待更立體的動態圖表，與更多網頁上的互動，讓這家企業看起來更年輕、更有活力；但第一次交付版本時，客戶就反應交付的動態比他們原先預期的還多、還花俏，還是希望以<span class="hl">把事情表達清楚</span>為主。團隊內部討論後也同意這個說法，前端工程師更是贊成。於是動態被收斂回來，有些原本用互動呈現的內容，例如滑過 hover 才顯示的圖表細節，都改成直接攤開在畫面上。</p>
+      <figure class="esg-fig mid">
+        <img src="assets/images/cs-esg-data-flat.webp" alt="員工概況頁：圓環圖與數據表直接攤開在畫面上，不需要 hover 才顯示" width="840" height="840" loading="lazy">
+        <figcaption class="cap" data-zh="員工概況頁：圓環圖與數據直接攤開在畫面上，不需要滑過才看得到。&lt;span class=&quot;fine&quot;&gt;內文已模糊處理，以保護客戶資訊&lt;/span&gt;" data-en="Employee overview page: donut charts and figures are laid out directly on screen, with no hovering needed.&lt;span class=&quot;fine&quot;&gt;Body text is blurred to protect client information&lt;/span&gt;">員工概況頁：圓環圖與數據直接攤開在畫面上，不需要滑過才看得到。<span class="fine">內文已模糊處理，以保護客戶資訊</span></figcaption>
+      </figure>
+    </section>
+
+    <!-- 6. Covid-19 -->
+    <section id="covid" class="wrap sec narrow">
+      <div class="sec-head"><span class="tagline" data-zh="突發狀況" data-en="Special Case">突發狀況</span><h2 class="sec-title" data-zh="報告書的黑天鵝 Covid-19，獨立處理" data-en="Covid-19, the black swan of the report, got a page of its own">報告書的黑天鵝 Covid-19，獨立處理</h2></div>
+      <p class="body-p" data-zh="執行到後期，客戶提供了當年度最新版報告，我們依此重新確認版面是否都適用，才發現新版報告裡多了一段「Covid-19 因應」，是前一版沒有的，也是完全突發的事件。" data-en="Late in the project, the client provided that year's latest report. We rechecked whether our layouts still fit, and found a new section on &quot;Covid-19 Response&quot; that the previous edition didn't have: a completely unexpected event.">執行到後期，客戶提供了當年度最新版報告，我們依此重新確認版面是否都適用，才發現新版報告裡多了一段「Covid-19 因應」，是前一版沒有的，也是完全突發的事件。</p>
+      <div class="covid-lead">
+        <p data-zh="突發事件不是每年都會重複的內容，既有模組不一定適合。要先看它想呈現的重點，再看是否有合適的模組，或是需要另外設計成獨立的一頁。" data-en="A sudden event doesn't repeat every year, so existing modules may not fit. First look at what it wants to show, then see whether a suitable module exists, or whether it needs its own page.">突發事件不是每年都會重複的內容，既有模組不一定適合。要先看它想呈現的重點，再看是否有合適的模組，或是需要另外設計成獨立的一頁。</p>
+        <p data-zh="這也是模組化設計的另一面：九成內容固定，同時保留為特殊內容另外設計的空間。" data-en="This is the other side of modular design: 90% of the content is fixed, while room is kept to design special content separately.">這也是模組化設計的另一面：九成內容固定，同時保留為特殊內容另外設計的空間。</p>
+      </div>
+      <figure class="esg-fig mid">
+        <img src="assets/images/cs-esg-covid-org-blur.webp" alt="Covid-19 因應專頁的疫情應變組織架構圖（文字已模糊處理）" width="1400" height="1526" loading="lazy">
+        <figcaption class="cap" data-zh="Covid-19 因應專頁：以疫情應變組織架構圖為主體。&lt;span class=&quot;fine&quot;&gt;文字已模糊處理，以保護客戶資訊&lt;/span&gt;" data-en="Covid-19 Response page: built around the pandemic response org chart.&lt;span class=&quot;fine&quot;&gt;Text is blurred to protect client information&lt;/span&gt;">Covid-19 因應專頁：以疫情應變組織架構圖為主體。<span class="fine">文字已模糊處理，以保護客戶資訊</span></figcaption>
+      </figure>
+    </section>
+
+    <!-- 7. 成果 -->
+    <section class="result" id="results">
+      <div class="wrap narrow">
+        <div class="sec-head"><span class="tagline" data-zh="Result" data-en="Result">Result</span><h2 class="sec-title" data-zh="第一版之後，客戶每年都回來更新" data-en="After the first version, the client came back every year to update">第一版之後，客戶每年都回來更新</h2></div>
+        <div class="res-main">
+          <dl class="nums one">
+            <div><dt data-zh="沿用同一套架構" data-en="Same architecture still in use">沿用同一套架構</dt><dd data-zh="2021–2025" data-en="2021–2025">2021–2025</dd></div>
+          </dl>
+          <p class="res-why" data-zh="上線後，客戶每年都請我們配合更新，合作到 2025 年。&lt;br class=&quot;nl&quot;&gt;至今網站仍然沿用我當初設計的架構：每年換內容與樣式，只是多了幾款新版型。" data-en="After launch, the client asked us to update it every year, and we worked together through 2025.&lt;br class=&quot;nl&quot;&gt;The site still uses the architecture I designed: content and styling change each year, with only a few new layouts added.">上線後，客戶每年都請我們配合更新，合作到 2025 年。<br class="nl">至今網站仍然沿用我當初設計的架構：每年換內容與樣式，只是多了幾款新版型。</p>
+        </div>
+        <ul class="res-notes">
+          <li data-zh="年份是專案合作的延續，後續更新由其他同事接手，我沒有參與。" data-en="The years reflect the project's continued collaboration; later updates were handled by colleagues, and I wasn't involved.">年份是專案合作的延續，後續更新由其他同事接手，我沒有參與。</li>
+        </ul>
+      </div>
+    </section>
+
+</main>
+
+  <footer id="contact" class="foot">
+    <div class="foot-inner">
+      <p class="foot-label">Contact</p>
+      <a class="foot-mail" href="mailto:rockisworking@gmail.com">rockisworking@gmail.com</a>
+      <nav class="foot-nav" aria-label="頁尾選單">
+        <a href="index.html#case-study">Case Study</a>
+        <a href="index.html#work">Works</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </footer>
+
+  <button id="go-top" type="button" aria-label="回到頂部"><img src="assets/images/icon-gototop.svg" alt=""></button>
+
+  <script src="js/v2.js?v=1796452731"></script>
+  <script src="js/v3.js?v=1796452731"></script>
+</body>
+</html>
