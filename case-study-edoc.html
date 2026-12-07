@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/v3.css?v=1796452731">
+  <link rel="stylesheet" href="css/v3.css?v=1796630750">
   <script>
     /* Google Analytics（GA4）：本機預覽不送資料，只把事件印在 console 與 window.__gaDebug 方便檢查 */
     (function () {
@@ -154,6 +154,23 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
 .nums.one { grid-template-columns: 1fr; }
 .res-why { font-weight: 900; font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.6; }
 
+/* 放寬區塊的本頁元件 */
+@media (min-width: 901px) {
+  .wide .chain { margin-top: 3rem; padding: 2.4rem 0; }
+  .wide .chain li span { padding: .35rem .6rem; }
+  .wide .chain li + li::before { margin: 0 .3rem; }
+  .wide .problem4 { margin-top: 3.6rem; }
+  .wide .found { margin-top: 4rem; }
+  .wide .d4 { row-gap: 3.6rem; margin-top: 5rem; }
+  .wide .steps { gap: 1.4rem; margin-top: 2.4rem; }
+  .wide .vs { padding: 2rem 2.4rem; gap: var(--col-gap); margin-top: 2.4rem; }
+  .wide .edoc-fig { max-width: 62rem; margin: 4rem auto 0; }
+  .wide .edoc-fig.tall { max-width: 34rem; }
+  .wide .collab-lead { padding: 3.2rem 3.6rem 3.4rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem var(--col-gap); }
+  .wide .collab-lead p + p { margin-top: 0; }
+  .wide .collab-lead .loop { grid-column: 1 / -1; margin-top: 1rem; }
+}
+
 @media (max-width: 900px) {
   .cs-title { font-size: min(9.6vw, 4.2rem); }
   .cs-media { aspect-ratio: 5 / 4; }
@@ -170,11 +187,13 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
   .words div { grid-template-columns: 1fr; gap: 0; }
   .words span { display: none; }
 }
+/* 主畫面距底圖右緣 64px、色塊規則同 app 案例（components.css 的 .hero-r）；圖區高度維持原本 */
+.cs-media.hero-r { height: auto; align-self: stretch; }
 </style>
 <main>
 
     <!-- Hero -->
-    <section class="cs-hero">
+    <section class="cs-hero vt">
       <div class="cs-hero-inner">
         <div>
           <div class="cs-tags">
@@ -183,7 +202,7 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
           <p class="cs-sub" data-zh="先抽絲剝繭，再去蕪存菁" data-en="Untangle First, Then Strip It Down">先抽絲剝繭，再去蕪存菁</p>
           <h1 class="cs-title" data-zh="金控內部公文系統" data-en="Financial Group&lt;br&gt;e-Document System">金控內部公文系統</h1>
         </div>
-        <div class="cs-media">
+        <div class="cs-media hero-r">
           <img class="bg" src="assets/images/cs-edoc-hero-photo.webp" alt="" width="1600" height="1068">
           <img class="ph ph-main" src="assets/images/cs-edoc-hero-screen.webp" alt="金控內部公文系統的首頁：待處理公文列表" width="820" height="510">
         </div>
@@ -218,7 +237,7 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
     <div class="info-gap"></div>
 
     <!-- 1. 我負責的範圍 -->
-    <section class="wrap sec narrow">
+    <section class="wrap sec wide">
       <div class="sec-head"><span class="tagline" data-zh="我負責的範圍" data-en="My Scope">我負責的範圍</span><h2 class="sec-title" data-zh="主管前期打底，我接手負責到底" data-en="My lead laid the groundwork; I took it over and saw it through">主管前期打底，我接手負責到底</h2></div>
       <p class="scope-lead" data-zh="給整個集團使用的公文系統：&lt;br class=&quot;nl&quot;&gt;總公司與多間子公司、從基層到主管，都要能在同一套系統裡完成起案、簽核、收發文。" data-en="A document system for an entire financial group:&lt;br class=&quot;nl&quot;&gt;the head office and many subsidiaries, from frontline staff to managers, all drafting, approving, and routing documents in one system.">給整個集團使用的公文系統：<br class="nl">總公司與多間子公司、從基層到主管，都要能在同一套系統裡完成起案、簽核、收發文。</p>
       <ul class="scope3">
@@ -235,7 +254,7 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
     </section>
 
     <!-- 2. 問題 -->
-    <section class="wrap sec narrow">
+    <section class="wrap sec wide">
       <div class="sec-head"><span class="tagline" data-zh="問題" data-en="Problem">問題</span><h2 class="sec-title" data-zh="建一份公文，至少要點 39 次" data-en="At least 39 clicks to create one document">建一份公文，至少要點 39 次</h2></div>
       <p class="body-p" data-zh="在前期研究時，我們有試圖透過舊系統創建一份公文。但原系統卻把起案拆在好幾個功能裡：基本資料、內文、附件、相關公文、流程設定各在不同頁面。填寫時每切換一次，都要一層層點進去，再一層層退出來。&lt;br class=&quot;nl&quot;&gt;由此可知除了耗時費工，&lt;span class=&quot;hl&quot;&gt;學習成本也非常高&lt;/span&gt;，有時就連老同事要教新同事都不知道要從哪裡開始教起。" data-en="During early research, we tried creating a document in the old system. It split drafting across several functions: basic info, body, attachments, related documents, and routing settings each lived on a different page. Every switch meant clicking down layer by layer, then backing out layer by layer.&lt;br class=&quot;nl&quot;&gt;Beyond the time and effort, &lt;span class=&quot;hl&quot;&gt;the learning curve was steep&lt;/span&gt;. Even veteran staff sometimes didn’t know where to start when teaching new hires.">在前期研究時，我們有試圖透過舊系統創建一份公文。但原系統卻把起案拆在好幾個功能裡：基本資料、內文、附件、相關公文、流程設定各在不同頁面。填寫時每切換一次，都要一層層點進去，再一層層退出來。<br class="nl">由此可知除了耗時費工，<span class="hl">學習成本也非常高</span>，有時就連老同事要教新同事都不知道要從哪裡開始教起。</p>
       <ol class="chain">
@@ -262,7 +281,7 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
     </section>
 
     <!-- 3. 抽絲剝繭 -->
-    <section class="wrap sec narrow">
+    <section class="wrap sec wide">
       <div class="sec-head"><span class="tagline" data-zh="抽絲剝繭" data-en="Untangle">抽絲剝繭</span><h2 class="sec-title" data-zh="看同一種公文，在每間子公司怎麼走" data-en="Follow one document type through every subsidiary">看同一種公文，在每間子公司怎麼走</h2></div>
       <p class="body-p" data-zh="在動手設計前，需要先了解現狀的全貌，於是團隊先重新盤點各公司的角色權限、功能欄位與處理流程，找出差異跟交集後，再和客戶同仁一起排定討論修改與整併的方向。" data-en="Before designing, we needed the full picture. The team re-mapped each company’s role permissions, fields, and workflows, found where they differed and overlapped, then worked with client staff to set the direction for changes and consolidation.">在動手設計前，需要先了解現狀的全貌，於是團隊先重新盤點各公司的角色權限、功能欄位與處理流程，找出差異跟交集後，再和客戶同仁一起排定討論修改與整併的方向。</p>
       <dl class="nums research-nums">
@@ -270,7 +289,7 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
         <div><dt data-zh="Workshop，與客戶同仁一起排定權重與流程" data-en="Workshops with client staff to prioritize and shape flows">Workshop，與客戶同仁一起排定權重與流程</dt><dd data-zh="4&lt;small&gt;場&lt;/small&gt;" data-en="4&lt;small&gt; sessions&lt;/small&gt;">4<small>場</small></dd></div>
         <div><dt data-zh="參與回饋的客戶同仁" data-en="Client staff who gave feedback">參與回饋的客戶同仁</dt><dd data-zh="30&lt;small&gt;位&lt;/small&gt;" data-en="30&lt;small&gt; people&lt;/small&gt;">30<small>位</small></dd></div>
       </dl>
-      <div class="found">
+      <div class="found dia-list">
         <div>
           <h3 data-zh="以往還能接受，對改版卻至關重要：&lt;br class=&quot;nl&quot;&gt;各子公司的流程與用詞都不同" data-en="Tolerable before, critical for the redesign:&lt;br class=&quot;nl&quot;&gt;every subsidiary had its own process and wording">以往還能接受，對改版卻至關重要：<br class="nl">各子公司的流程與用詞都不同</h3>
           <p data-zh="主集團原先理解各子公司有差異。但當我們把同一份公文在每間子公司的流程，以及過程中的用字，逐一盤點出來後，主集團才意識到差異比想像中大，也認為這不是好的發展。" data-en="The group knew its subsidiaries differed. But once we laid out, one by one, how the same document moved through each subsidiary and what words were used along the way, the group realized the gap was far bigger than expected, and agreed it was not a healthy direction.">主集團原先理解各子公司有差異。但當我們把同一份公文在每間子公司的流程，以及過程中的用字，逐一盤點出來後，主集團才意識到差異比想像中大，也認為這不是好的發展。</p>
@@ -352,7 +371,7 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
     </section>
 
     <!-- 5. 設計重點 -->
-    <section class="wrap sec narrow">
+    <section class="wrap sec wide">
       <div class="sec-head"><span class="tagline" data-zh="設計重點" data-en="Design Highlights">設計重點</span><h2 class="sec-title" data-zh="步驟極簡化，各職位客製化介面" data-en="Minimal steps, interfaces tailored to each role">步驟極簡化，各職位客製化介面</h2></div>
 
       <h3 class="sub-h" style="margin-top:0" data-zh="一頁式、模組化創文" data-en="One-page, modular drafting">一頁式、模組化創文</h3>
@@ -373,7 +392,7 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
         <figcaption class="cap" data-zh="一頁式創文的上半部，框起來的是「公文基本資料」模組。僅為範例，非最終 Wireframe。" data-en="Top half of the one-page drafting screen; the framed area is the “document basics” module. Example only, not final wireframe.">一頁式創文的上半部，框起來的是「公文基本資料」模組。僅為範例，非最終 Wireframe。</figcaption>
       </figure>
 
-      <div class="d4">
+      <div class="d4 dia-list thin">
         <div>
           <h3 data-zh="依身份，看到不同的介面" data-en="Different roles, different interfaces">依身份，看到不同的介面</h3>
           <p data-zh="一般人員登入就看到待處理公文；收發人員有自己的收發文介面，在外層就能批次派文。&lt;br class=&quot;nl&quot;&gt;處理公文時，也會依審批、會辦、知會等不同身份，顯示當下能做的操作。" data-en="Regular staff see pending documents as soon as they log in; mail-room staff have their own incoming/outgoing interface and can batch-dispatch from the list.&lt;br class=&quot;nl&quot;&gt;When handling a document, the available actions depend on the person’s role: approver, co-reviewer, or for-information.">一般人員登入就看到待處理公文；收發人員有自己的收發文介面，在外層就能批次派文。<br class="nl">處理公文時，也會依審批、會辦、知會等不同身份，顯示當下能做的操作。</p>
@@ -413,7 +432,7 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
     </section>
 
     <!-- 7. 溝通與定案 -->
-    <section id="collab" class="wrap sec narrow">
+    <section id="collab" class="wrap sec wide">
       <div class="sec-head"><span class="tagline" data-zh="溝通與定案" data-en="Communication">溝通與定案</span><h2 class="sec-title" data-zh="隨時能開會，也能把事情定下來" data-en="Ready to meet anytime, and able to land decisions">隨時能開會，也能把事情定下來</h2></div>
       <div class="collab-lead">
         <p data-zh="這個專案的改動很多，無論是由哪方提出，我都會先整理資料並準備好解法後，直接在會議中討論。" data-en="This project had many changes. Whoever raised them, I gathered the background and prepared solutions first, then discussed them directly in the meeting.">這個專案的改動很多，無論是由哪方提出，我都會先整理資料並準備好解法後，直接在會議中討論。</p>
@@ -426,7 +445,7 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
           <li><span data-zh="得到共識、定案" data-en="Agree &amp;amp; decide">得到共識、定案</span></li>
         </ol>
       </div>
-      <div class="found">
+      <div class="found dia-list">
         <div>
           <h3 data-zh="突發：簽核分層表該做多深？" data-en="Curveball: how deep should the approval matrix go?">突發：簽核分層表該做多深？</h3>
           <p data-zh="這是窗口提出的額外追加功能，由我和窗口與其他子公司代表一起討論。&lt;br class=&quot;nl&quot;&gt;原本想交給客戶內部的開發部門處理，但客戶認為需要讓員工有一個能查閱「每種公文該怎麼跑」的地方，而且之後還會持續更新，我們也認同。" data-en="This was an extra feature the client contact requested, and I worked it out with the contact and other subsidiary reps.&lt;br class=&quot;nl&quot;&gt;It was first meant for the client’s internal dev team, but the client felt staff needed one place to look up “how each document type is routed,” and that it would keep being updated. We agreed.">這是窗口提出的額外追加功能，由我和窗口與其他子公司代表一起討論。<br class="nl">原本想交給客戶內部的開發部門處理，但客戶認為需要讓員工有一個能查閱「每種公文該怎麼跑」的地方，而且之後還會持續更新，我們也認同。</p>
@@ -442,13 +461,13 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
 
     <!-- 8. 成果 -->
     <section class="result" id="results">
-      <div class="wrap narrow">
+      <div class="wrap wide">
         <div class="sec-head"><span class="tagline" data-zh="Result" data-en="Result">Result</span><h2 class="sec-title" data-zh="拿不到使用數據，但拿到客戶的喜愛" data-en="No usage data, but the client’s trust">拿不到使用數據，但拿到客戶的喜愛</h2></div>
         <div class="res-main">
           <dl class="nums one">
             <div><dt data-zh="後續委託合作的子事業體" data-en="Subsidiaries that came back with new projects">後續委託合作的子事業體</dt><dd data-zh="3&lt;small&gt;個以上&lt;/small&gt;" data-en="3&lt;small&gt;+&lt;/small&gt;">3<small>個以上</small></dd></div>
           </dl>
-          <p class="res-why" data-zh="產品上線後，集團內至少 3 個子事業體陸續委託我們執行其他合作專案。&lt;br class=&quot;nl&quot;&gt;雖然無法取得上線後的使用數據，但可依此作為客戶滿意與信任的依據。" data-en="After launch, at least 3 subsidiaries in the group commissioned us for other projects.&lt;br class=&quot;nl&quot;&gt;Usage data after launch wasn’t available to us, but this serves as a sign of client satisfaction and trust.">產品上線後，集團內至少 3 個子事業體陸續委託我們執行其他合作專案。<br class="nl">雖然無法取得上線後的使用數據，但可依此作為客戶滿意與信任的依據。</p>
+          <p class="res-why" data-zh="產品上線後，集團內至少 3 個子事業體陸續委託我們執行其他合作專案。&lt;span class=&quot;p-gap&quot;&gt;&lt;/span&gt;雖然無法取得上線後的使用數據，但可依此作為客戶滿意與信任的依據。" data-en="After launch, at least 3 subsidiaries in the group commissioned us for other projects.&lt;span class=&quot;p-gap&quot;&gt;&lt;/span&gt;Usage data after launch wasn’t available to us, but this serves as a sign of client satisfaction and trust.">產品上線後，集團內至少 3 個子事業體陸續委託我們執行其他合作專案。<span class="p-gap"></span>雖然無法取得上線後的使用數據，但可依此作為客戶滿意與信任的依據。</p>
         </div>
         <ul class="res-notes">
           <li data-zh="約 2020 年 7 月完成設計交付；因追加功能，約延後一至兩個月。" data-en="Design was delivered around July 2020, about one to two months later than planned due to added features.">約 2020 年 7 月完成設計交付；因追加功能，約延後一至兩個月。</li>
@@ -473,7 +492,7 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
 
   <button id="go-top" type="button" aria-label="回到頂部"><img src="assets/images/icon-gototop.svg" alt=""></button>
 
-  <script src="js/v2.js?v=1796452731"></script>
-  <script src="js/v3.js?v=1796452731"></script>
+  <script src="js/v2.js?v=1796630750"></script>
+  <script src="js/v3.js?v=1796630750"></script>
 </body>
 </html>

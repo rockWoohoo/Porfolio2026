@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/v3.css?v=1796452731">
+  <link rel="stylesheet" href="css/v3.css?v=1796630750">
   <script>
     /* Google Analytics（GA4）：本機預覽不送資料，只把事件印在 console 與 window.__gaDebug 方便檢查 */
     (function () {
@@ -72,10 +72,6 @@
 .cs-tags { flex-direction: row; flex-wrap: wrap; gap: .2rem 1.2rem; margin-top: .3rem; padding-bottom: 0; }
 @media (min-width: 901px) {
   .cs-hero-inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-  .cs-media .ph-main { left: auto; right: 3%; }
-  .cs-media .ph-side { left: auto; right: 30%; }
-  .cs-media::before { left: -12%; width: 70%; }   /* 色塊往左突出到底圖外 */
-  html[lang="en"] .cs-media::before { left: -3%; width: 62%; }   /* 英文標籤較長，色塊少突出一點 */
 }
 .hero-note { max-width: var(--max); margin: .8rem auto 0; padding: 0 var(--gutter); text-align: right; font-size: var(--fs-meta); color: var(--muted); }
 
@@ -84,6 +80,10 @@
 .cs-media .ph { transform-origin: 50% 100%; }
 .cs-media .ph-side { height: 80%; bottom: 7%; transform: rotate(-9deg); }
 .cs-media .ph-main { height: 84%; bottom: 4%; transform: rotate(3deg); }
+@media (min-width: 901px) {   /* 桌機手機高度同台電；手機版維持原尺寸 */
+  .cs-media .ph-side { height: 72%; bottom: 3%; }
+  .cs-media .ph-main { height: 86%; bottom: 3%; }
+}
 
 /* 區塊：內文欄較窄 */
 .narrow { max-width: calc(56rem + 2 * var(--gutter)); }
@@ -120,6 +120,8 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
 
 /* 研究：三個洞察、設計方向 */
 @media (min-width: 901px) { .research-nums { grid-template-columns: repeat(4, 1fr); } }
+.research-nums { margin-top: 2.8rem; }
+#trade .sub-h, #trade .sub-h ~ .body-p { max-width: 52rem; margin-left: auto; margin-right: auto; }   /* 末兩段整欄置中，文字仍靠左 */
 .d3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin-top: 2.4rem; }
 .d3 > div { border-top: 1px solid var(--rule); padding-top: 1rem; }
 .d3 h3 { font-weight: 900; font-size: 1.125rem; line-height: 1.45; margin-bottom: .5rem; }
@@ -186,6 +188,14 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
   .phones.three > :last-child { grid-column: 1 / -1; max-width: calc(50% - .5rem); }
   .position { padding: 1.8rem 1.4rem 2rem; }
 }
+/* 首屏手機位置（共用規則在 components.css 的 .hero-r） */
+.cs-media.hero-r { --blk-l: -18%; --main-r: 5.5rem; --side-r: 17.2rem; }   /* 主手機有傾斜，right 多留 24px，視覺間距才是 64px */
+/* 窄桌機：hashtag 提早換行，避免被色塊壓到 */
+@media (min-width: 901px) and (max-width: 1199px) { html:not([lang="en"]) .cs-tags { max-width: 19rem; } }
+/* 底圖往左加寬到和台電一樣大（標題文字右側有空間）；色塊跟著左移 */
+@media (min-width: 901px) { .cs-media > img.bg { left: -11%; width: 111%; max-width: none; } }
+@media (min-width: 1200px) { .cs-media > img.bg { left: -15%; width: 115%; } .cs-media.hero-r { --blk-l: -23%; } }
+.cs-hero-inner .cs-media { --en-media-w: calc((100% - clamp(2rem, 5vw, 4.5rem)) * 7 / 12); }   /* 英文版圖區寬度同中文版 */
 </style>
 <main>
 
@@ -201,7 +211,7 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
           <p class="cs-sub" data-zh="讓用戶快速體驗品牌優勢" data-en="Help Users Experience the Brand&#x27;s Strengths, Fast">讓用戶快速體驗品牌優勢</p>
           <h1 class="cs-title" data-zh="EVALUE&lt;small&gt;充電車 App&lt;/small&gt;" data-en="EVALUE&lt;small&gt;Charging App&lt;/small&gt;">EVALUE<small>充電車 App</small></h1>
         </div>
-        <div class="cs-media">
+        <div class="cs-media hero-r">
           <img class="bg" src="assets/images/ev-hero-bg.webp" alt="" width="1408" height="768">
           <img class="ph ph-side" src="assets/images/ev-hero-side.webp" alt="站點資訊頁：站點名稱、空位數、場域照片、地址與停車格" width="802" height="1664">
           <img class="ph ph-main" src="assets/images/ev-hero-main.webp" alt="地圖首頁：自有站點顯示 DC 與 AC 剩餘樁數，其他品牌站點是較小的閃電圖標" width="802" height="1664">
@@ -237,7 +247,7 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
     <div class="info-gap"></div>
 
     <!-- 1. 我負責的範圍 -->
-    <section class="wrap sec narrow">
+    <section class="wrap sec wide">
       <div class="sec-head"><span class="tagline" data-zh="我負責的範圍" data-en="My Scope">我負責的範圍</span><h2 class="sec-title" data-zh="我先研究與定義產品，新人接手後續" data-en="I Defined the Product Through Research; a New Designer Took It From There">我先研究與定義產品，新人接手後續</h2></div>
       <p class="scope-lead" data-zh="面對一個正在導入期的產品市場，與剛起步的品牌。我需要先把研究變成設計方向。" data-en="A product market still in its early stage, and a brand just getting started. I had to turn research into design direction first.">面對一個正在導入期的產品市場，與剛起步的品牌。我需要先把研究變成設計方向。</p>
       <div class="own">
@@ -268,7 +278,7 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
     </section>
 
     <!-- 2. 研究 -->
-    <section class="wrap sec narrow">
+    <section class="wrap sec wide">
       <div class="sec-head"><span class="tagline" data-zh="研究" data-en="Research">研究</span><h2 class="sec-title" data-zh="研究與訪談很重要，但到現場更重要" data-en="Research and Interviews Matter, but Being There Matters More">研究與訪談很重要，但到現場更重要</h2></div>
       <p class="body-p" data-zh="專案中，我先和客戶四個部門個別進行需求訪談，再訪談三位專家與四位車主，並做了 200 多份問卷；Prototype 完成後，也做了六場易用性測試。&lt;br&gt;但最有印象與影響力的，是我&lt;span class=&quot;hl&quot;&gt;親身走到充電站&lt;/span&gt;那一刻。" data-en="In this project I first held separate requirement interviews with four departments on the client side, then interviewed three experts and four car owners, and ran a survey with 200+ responses. After the prototype, I also ran six usability tests.&lt;br&gt;But what left the deepest mark was the moment I &lt;span class=&quot;hl&quot;&gt;walked into a charging station myself&lt;/span&gt;.">專案中，我先和客戶四個部門個別進行需求訪談，再訪談三位專家與四位車主，並做了 200 多份問卷；Prototype 完成後，也做了六場易用性測試。<br>但最有印象與影響力的，是我<span class="hl">親身走到充電站</span>那一刻。</p>
       <dl class="nums research-nums">
@@ -284,7 +294,7 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
         <figure><img class="photo-mono" src="assets/images/ev-field-pay.webp" alt="繳費機旁貼著臨時的說明紙條" loading="lazy"><figcaption data-zh="&lt;b&gt;繳費機&lt;/b&gt;機器旁臨時貼上的說明紙條，現場的指引常靠紙條補洞。" data-en="&lt;b&gt;Payment machine&lt;/b&gt;A makeshift note taped next to the machine; on site, paper notes often patch the gaps in guidance."><b>繳費機</b>機器旁臨時貼上的說明紙條，現場的指引常靠紙條補洞。</figcaption></figure>
         <figure><img class="photo-mono" src="assets/images/ev-field-dc.webp" alt="DC 快充樁同時有 CHAdeMO 與 CCS1 兩種槍頭，螢幕旁貼著操作流程" loading="lazy"><figcaption data-zh="&lt;b&gt;DC 快充樁&lt;/b&gt;同一支樁有兩種槍頭，操作流程貼在螢幕旁。" data-en="&lt;b&gt;DC fast charger&lt;/b&gt;One charger has two kinds of plugs, with the instructions posted beside the screen."><b>DC 快充樁</b>同一支樁有兩種槍頭，操作流程貼在螢幕旁。</figcaption></figure>
       </div>
-      <div class="d3">
+      <div class="d3 dia-list thin">
         <div>
           <h3 data-zh="人、機器與環境一起要考慮" data-en="People, Machines, and Environment Together">人、機器與環境一起要考慮</h3>
           <p data-zh="有些露天的充電樁，遇到下雨時車主需要一手撐傘一手拿槍，還要拿手機操作；當用戶忽略了任何一個環節，充電體驗就會非常艱困。" data-en="Some outdoor chargers get rained on, and the owner has to hold an umbrella in one hand, the plug in the other, and operate a phone as well. If the user misses any one step, the charging experience gets very hard.">有些露天的充電樁，遇到下雨時車主需要一手撐傘一手拿槍，還要拿手機操作；當用戶忽略了任何一個環節，充電體驗就會非常艱困。</p>
@@ -341,7 +351,7 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
     </section>
 
     <!-- 5. 站點取捨 -->
-    <section id="trade" class="wrap sec narrow">
+    <section id="trade" class="wrap sec wide">
       <div class="sec-head"><span class="tagline" data-zh="取捨" data-en="Trade-off">取捨</span><h2 class="sec-title" data-zh="與研究相反的策略，我主張放進其他品牌的站點" data-en="A Strategy Against the Research: I Argued for Including Other Brands&#x27; Stations">與研究相反的策略，我主張放進其他品牌的站點</h2></div>
       <p class="body-p" data-zh="其他品牌的站點有兩種，一種是由客戶協助建置，但隸屬於其他品牌的充電樁，客戶明確要求一定要放，沒有討論空間；另一個真正需要取捨的，是&lt;span class=&quot;hl&quot;&gt;其他品牌與公用的充電樁&lt;/span&gt;要不要放，以及放了之後怎麼呈現。" data-en="Other brands&#x27; stations come in two kinds. One is chargers the client helped build but that belong to other brands; the client explicitly required them, so there was nothing to discuss. The other, which truly needed a trade-off, was &lt;span class=&quot;hl&quot;&gt;other brands&#x27; and public chargers&lt;/span&gt;: whether to include them, and how to present them if so.">其他品牌的站點有兩種，一種是由客戶協助建置，但隸屬於其他品牌的充電樁，客戶明確要求一定要放，沒有討論空間；另一個真正需要取捨的，是<span class="hl">其他品牌與公用的充電樁</span>要不要放，以及放了之後怎麼呈現。</p>
       <div class="versus">
@@ -394,14 +404,14 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
 
     <!-- 7. 成果 -->
     <section class="result" id="results">
-      <div class="wrap narrow">
-        <div class="sec-head"><span class="tagline" data-zh="Result" data-en="Result">Result</span><h2 class="sec-title" data-zh="上線至今，EVALUE 仍上架在 App Store，絕大部分仍是當初設計的版本" data-en="Still on the App Store Today, Mostly the Version I Designed">上線至今，EVALUE 仍上架在 App Store，絕大部分仍是當初設計的版本</h2></div>
+      <div class="wrap wide">
+        <div class="sec-head"><span class="tagline" data-zh="Result" data-en="Result">Result</span><h2 class="sec-title" data-zh="上線至今，EVALUE 仍上架在 App Store，絕大部分仍是當初設計的版本" data-en="Still on the App Store Today, Mostly the Version I Designed">上線至今，EVALUE 仍上架在 App Store，絕大部分仍是當初設計的版本</h2></div>
         <ol class="timeline">
           <li><span class="t">2021.07</span><p data-zh="專案啟動，開始前期研究" data-en="Project kickoff; early research begins">專案啟動，開始前期研究</p></li>
           <li><span class="t">2021.08</span><p data-zh="研究結論與設計提案" data-en="Research conclusions and design proposal">研究結論與設計提案</p></li>
           <li><span class="t">2022.03</span><p data-zh="第一階段，iOS 與 Android 雙平台上線" data-en="Phase 1: launched on both iOS and Android">第一階段，iOS 與 Android 雙平台上線</p></li>
         </ol>
-        <p class="res-why" data-zh="從 2022 年上線到現在，我們當初設計的架構與畫面，仍是現在使用的樣子。" data-en="From the 2022 launch until now, the structure and screens we designed are still what&#x27;s in use.">從 2022 年上線到現在，我們當初設計的架構與畫面，仍是現在使用的樣子。</p>
+        <p class="res-why" data-zh="即便後期有改版，但產品仍維持著我當初設計的架構與畫面。" data-en="Even after later updates, the product still keeps the structure and screens I designed.">即便後期有改版，但產品仍維持著我當初設計的架構與畫面。</p>
         <figure class="store"><img src="assets/images/ev-appstore.webp" alt="App Store 上的 EVALUE 電動車充電站 App" width="1130" height="400" loading="lazy"></figure>
         <ul class="res-notes">
           <li data-zh="近幾年有新增了功能，並無算進這份案例。" data-en="A few features have been added in recent years; they aren&#x27;t counted in this case study.">近幾年有新增了功能，並無算進這份案例。</li>
@@ -435,7 +445,7 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
 
   <button id="go-top" type="button" aria-label="回到頂部"><img src="assets/images/icon-gototop.svg" alt=""></button>
 
-  <script src="js/v2.js?v=1796452731"></script>
-  <script src="js/v3.js?v=1796452731"></script>
+  <script src="js/v2.js?v=1796630750"></script>
+  <script src="js/v3.js?v=1796630750"></script>
 </body>
 </html>

@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/v3.css?v=1796452731">
+  <link rel="stylesheet" href="css/v3.css?v=1796630750">
   <script>
     /* Google Analytics（GA4）：本機預覽不送資料，只把事件印在 console 與 window.__gaDebug 方便檢查 */
     (function () {
@@ -75,7 +75,6 @@
 /* 底圖改成橫幅：往右延伸到頁面留白、高度壓低，接近台電的比例（只在桌機） */
 @media (min-width: 901px) { .cs-media > img.bg { inset: 4% -2.5rem 30% 2%; width: auto; height: auto; } }
 /* 漸層色塊往左拉長，起點伸進文字欄與圖之間的空白（右端位置不變） */
-@media (min-width: 901px) { .cs-media::before { left: -14%; width: 72%; } }
 /* 兩支手機一起往右移（共用值：側 16%、主 40%） */
 @media (min-width: 901px) { .cs-media .ph-side { left: 23%; } .cs-media .ph-main { left: 47%; } }
 
@@ -216,6 +215,9 @@ main .sec-head, main .result .sec-head { margin-bottom: 1.6rem; flex-direction: 
   .fc { padding: 1.4rem 0 1.8rem; }
   .fc-split { grid-template-columns: 1fr; gap: 2rem; }
 }
+/* 首屏手機位置（共用規則在 components.css 的 .hero-r） */
+.cs-media.hero-r { --blk-l: -14%; --bg-over: 2%; --main-r: calc(4rem - 2%); --side-r: calc(16.1rem - 2%); }   /* 底圖比圖區往右多出 2%，位置要扣回來 */
+.cs-hero-inner .cs-media { --en-media-w: calc((100% - clamp(2rem, 5vw, 4.5rem)) * 7 / 12); }   /* 英文版圖區寬度同中文版 */
 </style>
 <main>
 
@@ -229,7 +231,7 @@ main .sec-head, main .result .sec-head { margin-bottom: 1.6rem; flex-direction: 
           <p class="cs-sub" data-zh="撥開雲霧，才能好好前行" data-en="Clear the Fog Before Moving Forward">撥開雲霧，才能好好前行</p>
           <h1 class="cs-title" data-zh="HOYA Bit&lt;small&gt;交易所 App&lt;/small&gt;" data-en="HOYA Bit&lt;small&gt;Exchange App&lt;/small&gt;">HOYA Bit<small>交易所 App</small></h1>
         </div>
-        <div class="cs-media">
+        <div class="cs-media hero-r">
           <img class="bg" src="assets/images/cs-hoya-hero-bg.webp" alt="" width="1152" height="768">
           <img class="ph ph-side" src="assets/images/work-hoya-phone2-1105f2.webp" alt="HOYA Bit App 買賣頁">
           <img class="ph ph-main" src="assets/images/work-hoya-phone1-356d4b.webp" alt="HOYA Bit App 首頁">
@@ -272,7 +274,7 @@ main .sec-head, main .result .sec-head { margin-bottom: 1.6rem; flex-direction: 
     <!-- 前提 -->
     <section class="wrap sec narrow">
       <div class="sec-head"><span class="tagline" data-zh="前提" data-en="Context">前提</span><h2 class="sec-title" data-zh="初次接手甲方產品" data-en="My First In-house Product">初次接手甲方產品</h2></div>
-      <p class="body-p" data-zh="當初受到禾亞邀請加入團隊時，交易所產品才剛上線兩週，包含雙平台的 App，以及網頁版的交易所。然而在進入團隊後才發現要面臨的挑戰跟想像中完全不一樣。需要面對未知的產品規格、調整應有的文件與大小功能需求，同時也要兼顧 Junior UI Designer 的產出品質及文件。" data-en="When HOYA invited me to join, the exchange had been live for just two weeks: iOS and Android apps plus a web exchange. Once I was inside the team, the challenge turned out to be nothing like I had imagined. I had to work with unknown product specs, rebuild the documents the product should have had, handle feature requests large and small, and at the same time look after the output and documentation of a junior UI designer.">當初受到禾亞邀請加入團隊時，交易所產品才剛上線兩週，包含雙平台的 App，以及網頁版的交易所。然而在進入團隊後才發現要面臨的挑戰跟想像中完全不一樣。需要面對未知的產品規格、調整應有的文件與大小功能需求，同時也要兼顧 Junior UI Designer 的產出品質及文件。</p>
+      <p class="body-p" data-zh="當初受到禾亞邀請加入團隊時，交易所&lt;span class=&quot;hl&quot;&gt;產品才剛上線兩週&lt;/span&gt;，包含雙平台的 App，以及網頁版的交易所。然而在進入團隊後才發現要面臨的挑戰跟想像中完全不一樣。需要面對未知的產品規格、調整應有的文件與大小功能需求，同時也要兼顧 Junior UI Designer 的產出品質及文件。" data-en="When HOYA invited me to join, &lt;span class=&quot;hl&quot;&gt;the exchange had been live for just two weeks&lt;/span&gt;: iOS and Android apps plus a web exchange. Once I was inside the team, the challenge turned out to be nothing like I had imagined. I had to work with unknown product specs, rebuild the documents the product should have had, handle feature requests large and small, and at the same time look after the output and documentation of a junior UI designer.">當初受到禾亞邀請加入團隊時，交易所<span class="hl">產品才剛上線兩週</span>，包含雙平台的 App，以及網頁版的交易所。然而在進入團隊後才發現要面臨的挑戰跟想像中完全不一樣。需要面對未知的產品規格、調整應有的文件與大小功能需求，同時也要兼顧 Junior UI Designer 的產出品質及文件。</p>
       <p class="body-p" data-zh="這份案例研究與以往不同，一起看看我遇到哪些挑戰吧。" data-en="This case study is different from my others. Let me walk you through the challenges I ran into.">這份案例研究與以往不同，一起看看我遇到哪些挑戰吧。</p>
       <nav class="jump">
         <span data-zh="或直接前往" data-en="Or jump to">或直接前往</span>
@@ -284,9 +286,9 @@ main .sec-head, main .result .sec-head { margin-bottom: 1.6rem; flex-direction: 
     </section>
 
     <!-- 背景 -->
-    <section id="inventory" class="wrap sec narrow">
+    <section id="inventory" class="wrap sec wide">
       <div class="sec-head"><span class="tagline" data-zh="盤點" data-en="Audit">盤點</span><h2 class="sec-title" data-zh="逆向工程，解開迷霧" data-en="Reverse Engineering Through the Fog">逆向工程，解開迷霧</h2></div>
-      <p class="body-p" data-zh="在剛接手時，設計文件只有尚未完成的 UI 檔，很多已上線的功能完全沒有 UI 稿，當然也沒有 Wireframe，只有 PM 討論少數特定功能時的部分流程圖。" data-en="When I took over, the only design file was an unfinished UI file. Many features already in production had no UI design at all, and of course no wireframes, only a few partial flowcharts PM had drawn while discussing specific features.">在剛接手時，設計文件只有尚未完成的 UI 檔，很多已上線的功能完全沒有 UI 稿，當然也沒有 Wireframe，只有 PM 討論少數特定功能時的部分流程圖。</p>
+      <p class="body-p" data-zh="在剛接手時，&lt;span class=&quot;hl&quot;&gt;設計文件只有尚未完成的 UI 檔&lt;/span&gt;，很多已上線的功能完全沒有 UI 稿，當然也沒有 Wireframe，只有 PM 討論少數特定功能時的部分流程圖。" data-en="When I took over, &lt;span class=&quot;hl&quot;&gt;the only design file was an unfinished UI file&lt;/span&gt;. Many features already in production had no UI design at all, and of course no wireframes, only a few partial flowcharts PM had drawn while discussing specific features.">在剛接手時，<span class="hl">設計文件只有尚未完成的 UI 檔</span>，很多已上線的功能完全沒有 UI 稿，當然也沒有 Wireframe，只有 PM 討論少數特定功能時的部分流程圖。</p>
       <p class="body-p" data-zh="為了解並建立產品全貌，我拿著 Stage App 逐步操作，一邊對照 UI 檔，一邊反推 Wireframe。把線上版的流程、運作邏輯與已知規則盤點成 Spec。" data-en="To understand and rebuild the full picture, I went through the staging app step by step, checked it against the UI file and worked backwards to wireframes. I documented the live flows, logic and known rules as specs.">為了解並建立產品全貌，我拿著 Stage App 逐步操作，一邊對照 UI 檔，一邊反推 Wireframe。把線上版的流程、運作邏輯與已知規則盤點成 Spec。</p>
       <ol class="scope">
         <li data-zh="&lt;b&gt;01&lt;/b&gt;登入註冊" data-en="&lt;b&gt;01&lt;/b&gt;Sign-up &amp;amp; Login"><b>01</b>登入註冊</li>
@@ -302,7 +304,7 @@ main .sec-head, main .result .sec-head { margin-bottom: 1.6rem; flex-direction: 
     </section>
 
     <!-- 發現 -->
-    <section class="wrap sec narrow">
+    <section class="wrap sec wide">
       <div class="sec-head"><span class="tagline" data-zh="發現" data-en="Finding">發現</span><h2 class="sec-title" data-zh="打不開的黑盒子" data-en="A Black Box No One Could Open">打不開的黑盒子</h2></div>
       <p class="body-p" data-zh="在實際盤點的過程中常有許多疑問，例如有沒有隱藏或特殊身份的流程，或是下面這些一般使用的問題，但沒人有信心能正確回答，連欄位驗證規則都尚未定義。" data-en="The audit raised many questions, such as whether there were hidden flows or flows for special account types, or the everyday questions below. No one could answer them with confidence. Even the field validation rules had never been defined.">在實際盤點的過程中常有許多疑問，例如有沒有隱藏或特殊身份的流程，或是下面這些一般使用的問題，但沒人有信心能正確回答，連欄位驗證規則都尚未定義。</p>
       <ul class="fog">
@@ -315,9 +317,9 @@ main .sec-head, main .result .sec-head { margin-bottom: 1.6rem; flex-direction: 
     </section>
 
     <!-- 排序 -->
-    <section class="wrap sec narrow">
+    <section class="wrap sec wide">
       <div class="sec-head"><span class="tagline" data-zh="優先序" data-en="Priorities">優先序</span><h2 class="sec-title" data-zh="先解決問題，再最佳化" data-en="Fix the Problem First, Then Optimize">先解決問題，再最佳化</h2></div>
-      <p class="body-p" data-zh="產品功能與欄位很多，要一次改到好是非常困難的。&lt;br class=&quot;nl&quot;&gt;因此第一階段，先不計較呈現形式，目標是讓使用者能在正確的時機看到錯誤，並知道如何除錯。因此我在每個欄位先確認這四件事：" data-en="With so many features and fields, getting everything right in one pass was nearly impossible.&lt;br class=&quot;nl&quot;&gt;So in phase one I set the presentation aside. The goal was for users to see errors at the right moment and know how to fix them. For every field, I first settled four things:">產品功能與欄位很多，要一次改到好是非常困難的。<br class="nl">因此第一階段，先不計較呈現形式，目標是讓使用者能在正確的時機看到錯誤，並知道如何除錯。因此我在每個欄位先確認這四件事：</p>
+      <p class="body-p" data-zh="產品功能與欄位很多，要一次改到好是非常困難的。&lt;br class=&quot;nl&quot;&gt;因此第一階段，先不計較呈現形式，目標是&lt;span class=&quot;hl&quot;&gt;讓使用者能在正確的時機看到錯誤，並知道如何除錯&lt;/span&gt;。因此我在每個欄位先確認這四件事：" data-en="With so many features and fields, getting everything right in one pass was nearly impossible.&lt;br class=&quot;nl&quot;&gt;So in phase one I set the presentation aside. The goal was &lt;span class=&quot;hl&quot;&gt;for users to see errors at the right moment and know how to fix them&lt;/span&gt;. For every field, I first settled four things:">產品功能與欄位很多，要一次改到好是非常困難的。<br class="nl">因此第一階段，先不計較呈現形式，目標是<span class="hl">讓使用者能在正確的時機看到錯誤，並知道如何除錯</span>。因此我在每個欄位先確認這四件事：</p>
       <ul class="four">
         <li data-zh="什麼時候驗" data-en="When to validate">什麼時候驗</li>
         <li data-zh="在哪一端驗" data-en="Where to validate">在哪一端驗</li>
@@ -342,7 +344,7 @@ main .sec-head, main .result .sec-head { margin-bottom: 1.6rem; flex-direction: 
     </section>
 
     <!-- 範例：變更綁定銀行帳戶 -->
-    <section id="example" class="wrap sec narrow">
+    <section id="example" class="wrap sec wide">
       <div class="sec-head"><span class="tagline" data-zh="範例" data-en="Example">範例</span><h2 class="sec-title" data-zh="以變更綁定銀行帳戶為例" data-en="Example: Changing the Linked Bank Account">以變更綁定銀行帳戶為例</h2></div>
       <p class="redraw-note" data-zh="事後重繪示意，非原稿" data-en="Redrawn afterwards for illustration, not the original files">事後重繪示意，非原稿</p>
       <div class="re">
@@ -392,7 +394,7 @@ main .sec-head, main .result .sec-head { margin-bottom: 1.6rem; flex-direction: 
 
         <h3 class="sub-tag"><span class="tagline" data-zh="欄位驗證規則" data-en="Field validation rules">欄位驗證規則</span></h3>
         <p class="src-sub" data-zh="以帳號、戶名兩欄為例：" data-en="Using the account number and account name fields as examples:">以帳號、戶名兩欄為例：</p>
-        <div class="fr">
+        <div class="fr dia-list">
           <article>
             <h4 data-zh="銀行帳號" data-en="Account number">銀行帳號</h4>
             <div class="fr-b">
@@ -450,7 +452,7 @@ main .sec-head, main .result .sec-head { margin-bottom: 1.6rem; flex-direction: 
     <section id="collab" class="wrap sec narrow">
       <div class="sec-head"><span class="tagline" data-zh="溝通與協作" data-en="Communication &amp;amp; Collaboration">溝通與協作</span><h2 class="sec-title" data-zh="不同部門的衝突與解法：戶名" data-en="Conflict Between Teams: The Account Name">不同部門的衝突與解法：戶名</h2></div>
       <p class="body-p" data-zh="使用者綁定銀行前須先通過 KYC 申請或驗證，而 App 只處理自然人帳戶綁定，此處戶名必須與 KYC 本名完全相符。此時針對該欄位是否能讓使用者編輯，出現了兩邊的不同看法。" data-en="Users must pass KYC before linking a bank, and the app only links accounts held by individuals, so the account name has to match the KYC legal name exactly. The two sides disagreed on whether users should be able to edit this field.">使用者綁定銀行前須先通過 KYC 申請或驗證，而 App 只處理自然人帳戶綁定，此處戶名必須與 KYC 本名完全相符。此時針對該欄位是否能讓使用者編輯，出現了兩邊的不同看法。</p>
-      <div class="sides">
+      <div class="sides dia-list thin">
         <div><h4 data-zh="前端" data-en="Front-end">前端</h4><p data-zh="直接鎖死，不要讓使用者改，最簡單。" data-en="Lock it. Don&#x27;t let users change it. Simplest.">直接鎖死，不要讓使用者改，最簡單。</p></div>
         <div><h4 data-zh="法遵" data-en="Compliance">法遵</h4><p data-zh="法規上申請資料需由使用者自己填寫，不能修改等同我們幫使用者填寫資料，有風險。" data-en="By regulation, users must fill in their own application data. If they can&#x27;t edit it, we are filling it in for them, which is a risk.">法規上申請資料需由使用者自己填寫，不能修改等同我們幫使用者填寫資料，有風險。</p></div>
       </div>
@@ -467,9 +469,9 @@ main .sec-head, main .result .sec-head { margin-bottom: 1.6rem; flex-direction: 
     </section>
 
     <!-- 其他工作 -->
-    <section class="wrap sec narrow">
+    <section class="wrap sec wide">
       <div class="sec-head"><span class="tagline" data-zh="不能只是錯" data-en="Beyond the Error">不能只是錯</span><h2 class="sec-title" data-zh="被動反查，主動追蹤" data-en="From Reverse Lookup to Active Tracking">被動反查，主動追蹤</h2></div>
-      <div class="pivot">
+      <div class="pivot dia-list">
         <div>
           <h3 data-zh="讓錯誤查得到、看得懂" data-en="Errors You Can Trace and Understand">讓錯誤查得到、看得懂</h3>
           <p data-zh="原本錯誤代碼編碼邏輯不一，難以辨識，即便取得代碼，還是得請後端反查。" data-en="Error codes followed inconsistent schemes and were hard to read. Even with a code in hand, we still had to ask the back-end to look it up.">原本錯誤代碼編碼邏輯不一，難以辨識，即便取得代碼，還是得請後端反查。</p>
@@ -500,7 +502,7 @@ main .sec-head, main .result .sec-head { margin-bottom: 1.6rem; flex-direction: 
 
       <h3 class="sub-h" data-zh="從零整理 Design Guideline" data-en="Building a Design Guideline from Scratch">從零整理 Design Guideline</h3>
       <p class="body-p" data-zh="加入時幾乎沒有 Guideline，UI 稿在 Symbol、Properties 等功能也還沒好好運用。所以我找了一些 UI Guideline 範本，協助對方從頭整理並定義自己的 Guideline，讓他能套用到之後的 UI 稿，減少「同一種按鈕出現不同樣式」這類錯誤，也加快產出速度。" data-en="There was almost no guideline when I joined, and the UI files didn&#x27;t make good use of symbols or properties. I found some UI guideline templates and helped the designer organize and define their own guideline from the ground up, to apply to later UI files. This cut errors like &quot;the same button in different styles&quot; and sped up output.">加入時幾乎沒有 Guideline，UI 稿在 Symbol、Properties 等功能也還沒好好運用。所以我找了一些 UI Guideline 範本，協助對方從頭整理並定義自己的 Guideline，讓他能套用到之後的 UI 稿，減少「同一種按鈕出現不同樣式」這類錯誤，也加快產出速度。</p>
-      <div class="pivot guides">
+      <div class="pivot guides dia-list">
         <div>
           <h3 data-zh="通用 UX Guideline" data-en="General UX Guideline">通用 UX Guideline</h3>
           <p data-zh="互動與操作的基本原則，例如畫面進退場方式、欄位錯誤判斷方式、通用類情境 Alert... 等。" data-en="Basic rules of interaction, such as screen transitions, how field errors are judged and alerts for common situations.">互動與操作的基本原則，例如畫面進退場方式、欄位錯誤判斷方式、通用類情境 Alert... 等。</p>
@@ -515,7 +517,7 @@ main .sec-head, main .result .sec-head { margin-bottom: 1.6rem; flex-direction: 
 
     <!-- 結果 -->
     <section class="result" id="results">
-      <div class="wrap narrow">
+      <div class="wrap wide">
         <div class="sec-head"><span class="tagline" data-zh="Result" data-en="Result">Result</span><h2 class="sec-title" data-zh="挑戰成果結算" data-en="What the Challenges Added Up To">挑戰成果結算</h2></div>
         <ul class="cause">
           <li>
@@ -575,7 +577,7 @@ main .sec-head, main .result .sec-head { margin-bottom: 1.6rem; flex-direction: 
 
   <button id="go-top" type="button" aria-label="回到頂部"><img src="assets/images/icon-gototop.svg" alt=""></button>
 
-  <script src="js/v2.js?v=1796452731"></script>
-  <script src="js/v3.js?v=1796452731"></script>
+  <script src="js/v2.js?v=1796630750"></script>
+  <script src="js/v3.js?v=1796630750"></script>
 </body>
 </html>

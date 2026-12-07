@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/v3.css?v=1796452731">
+  <link rel="stylesheet" href="css/v3.css?v=1796630750">
   <script>
     /* Google Analytics（GA4）：本機預覽不送資料，只把事件印在 console 與 window.__gaDebug 方便檢查 */
     (function () {
@@ -176,6 +176,12 @@
 @media (max-width: 600px) {
   .pp-guide { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; padding: 1.1rem .9rem; }
 }
+/* 首屏手機位置（共用規則在 components.css 的 .hero-r） */
+.cs-media.hero-r { --blk-l: calc(-16% + 36px); --side-r: 9.75rem; }
+/* 大標略縮後底圖往左加寬，再讓出 80px 避免版面緊繃（右緣不動，照片保留左側、裁右側）；色塊左緣再右移 36px */
+@media (min-width: 901px) { .cs-media > img.bg { left: calc(-10% + 80px); width: calc(110% - 80px); max-width: none; object-position: 0% 50%; } }
+@media (min-width: 1200px) { .cs-media > img.bg { left: calc(-14% + 80px); width: calc(114% - 80px); } .cs-media.hero-r { --blk-l: calc(-17% + 36px); } }
+.cs-hero-inner .cs-media { --en-media-w: calc((100% - clamp(2rem, 5vw, 4.5rem)) * 7 / 12); }   /* 英文版圖區寬度同中文版 */
 </style>
 <main class="pp">
 
@@ -187,9 +193,9 @@
           <span data-zh="#新創" data-en="#Startup">#新創</span><span data-zh="#金融支付" data-en="#FinTech">#金融支付</span><span>#O2O</span>
         </div>
         <p class="cs-sub" data-zh="品牌重新定位的產品改版" data-en="Product Redesign for Brand Repositioning">品牌重新定位的產品改版</p>
-        <h1 class="cs-title" style="font-size: clamp(3.4rem, 8vw, 7.6rem)">PaperPlane<small>App</small></h1>
+        <h1 class="cs-title" style="font-size: clamp(3.4rem, 7.4vw, 6.6rem)">PaperPlane<small>App</small></h1>
       </div>
-      <div class="cs-media">
+      <div class="cs-media hero-r">
         <img class="bg" src="assets/images/cs-paperplane-bg.webp" alt="">
         <img class="ph ph-side" src="assets/images/cs-pp-hero-phone-dark.webp" alt="">
         <img class="ph ph-main" src="assets/images/cs-pp-hero-phone-home.webp" alt="PaperPlane App">
@@ -354,7 +360,7 @@
 
   <section class="wrap sec pivot-sec">
     <div class="sec-head"><h2 class="sec-title" data-zh="一次轉向：&lt;br&gt;兌換券變入場券" data-en="The Pivot:&lt;br&gt;Vouchers to Event Tickets">一次轉向：<br>兌換券變入場券</h2></div>
-    <div class="pv-from">
+    <div class="pv-from dia-list thin">
       <div class="pv-step"><h3 data-zh="調酒兌換券上線" data-en="Cocktail vouchers launch">調酒兌換券上線</h3><p data-zh="用戶可以先用折扣價買調酒兌換券。依金融法規，店家必須能履行兌換，過期或退款，我們需有對應後台機制做處理。" data-en="Users could buy cocktail vouchers at a discount in advance. Under financial regulation venues must honor them, and we needed a backend process for expiry and refunds.">用戶可以先用折扣價買調酒兌換券。依金融法規，店家必須能履行兌換，過期或退款，我們需有對應後台機制做處理。</p></div>
       <span class="pv-arrow" aria-hidden="true">→</span>
       <div class="pv-step miss"><h3 data-zh="成效不如預期" data-en="Weaker than expected">成效不如預期</h3><p data-zh="無論是店家端或我們品牌方，在初期推廣過程都不見其效。" data-en="Neither the venues nor our own brand saw results from early promotion.">無論是店家端或我們品牌方，在初期推廣過程都不見其效。</p></div>
@@ -419,7 +425,7 @@
 
   <section class="result" id="results">
     <div class="wrap">
-      <div class="sec-head"><h2 class="sec-title" data-zh="改版後成效" data-en="Results After the Redesign">改版後成效</h2><p class="note">Result</p></div>
+      <div class="sec-head"><span class="tagline">Result</span><h2 class="sec-title" data-zh="改版後成效" data-en="Results After the Redesign">改版後成效</h2></div>
       <dl class="nums">
         <div><dd>+61%</dd><dt data-zh="總註冊用戶" data-en="Registered users">總註冊用戶</dt></div>
         <div><dd>+76<small data-zh="間" data-en=" ">間</small></dd><dt data-zh="合作店家" data-en="Partner venues">合作店家</dt></div>
@@ -474,7 +480,7 @@
 
   <button id="go-top" type="button" aria-label="回到頂部"><img src="assets/images/icon-gototop.svg" alt=""></button>
 
-  <script src="js/v2.js?v=1796452731"></script>
-  <script src="js/v3.js?v=1796452731"></script>
+  <script src="js/v2.js?v=1796630750"></script>
+  <script src="js/v3.js?v=1796630750"></script>
 </body>
 </html>

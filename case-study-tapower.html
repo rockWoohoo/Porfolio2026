@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/v3.css?v=1796452731">
+  <link rel="stylesheet" href="css/v3.css?v=1796630750">
   <script>
     /* Google Analytics（GA4）：本機預覽不送資料，只把事件印在 console 與 window.__gaDebug 方便檢查 */
     (function () {
@@ -108,8 +108,12 @@
 .tp-d2 p + p { margin-top: .8rem; }
 
 @media (min-width: 901px) {
-  .more .char-panel { grid-row: 2 / span 2; margin-top: .9rem; padding: 3.2rem 2rem 0; }
+  /* 右側色塊底部對齊左欄最後一條線；手機放大、下緣出框（同關鍵決策的做法） */
+  .more .char-panel { grid-row: 2; align-self: stretch; margin-top: .9rem; padding: 0; position: relative; overflow: hidden; container-type: size; }
+  .more .char-panel img { position: absolute; left: 50%; bottom: -8%; height: min(100%, 168cqw); width: auto; max-width: none; transform: translateX(-50%); filter: drop-shadow(0 18px 30px rgba(28, 33, 25, .28)); }
 }
+.more .char-panel img { height: auto; }
+@media (min-width: 901px) { .more .char-panel img { height: min(100%, 168cqw); } }
 .reflect .sec-title .ph { display: inline-block; }
 
 @media (max-width: 900px) {
@@ -123,11 +127,13 @@
   .levels span { flex-basis: 4.4rem; }
 }
 @media (max-width: 359px) { .reflect .sec-title { font-size: 1.45rem; } }
+/* 首屏手機位置（共用規則在 components.css 的 .hero-r） */
+.cs-media.hero-r { --side-r: 14.5rem; }
 </style>
 <main>
 
     <!-- Hero -->
-    <section class="cs-hero">
+    <section class="cs-hero vt">
       <div class="cs-hero-inner">
         <div>
           <div class="cs-tags">
@@ -136,7 +142,7 @@
           <p class="cs-sub" data-zh="擺脫公部門既有形象" data-en="Breaking Free from a Government App Stereotype">擺脫公部門既有形象</p>
           <h1 class="cs-title" data-zh="電力即點&lt;small&gt;App&lt;/small&gt;" data-en="Taipower Points&lt;small&gt;App&lt;/small&gt;">電力即點<small>App</small></h1>
         </div>
-        <div class="cs-media">
+        <div class="cs-media hero-r">
           <img class="bg" src="assets/images/cs-tapower-bg.webp" alt="">
           <img class="ph ph-side" src="assets/images/cs-tapower-hero-phone-left.webp" alt="">
           <img class="ph ph-main" src="assets/images/cs-tapower-v3-map.webp" alt="電力即點 App">
@@ -200,7 +206,7 @@
     <!-- V1.0 亮點 -->
     <section class="wrap sec">
       <div class="sec-head"><h2 class="sec-title" data-zh="V1.0 做了什麼" data-en="What V1.0 Did">V1.0 做了什麼</h2></div>
-      <div class="v1">
+      <div class="v1 dia-list thin">
         <article class="v1-card">
           <h3 data-zh="新版吉祥物大量曝光" data-en="New Mascots in the Spotlight">新版吉祥物大量曝光</h3>
           <div class="shot"><img src="assets/images/cs-tapower-mascot-v1.webp" alt="電力即點吉祥物" loading="lazy"></div>
@@ -335,7 +341,7 @@
         <div><h3 data-zh="個人主頁" data-en="Profile">個人主頁</h3><ul><li class="new" data-zh="成就圖鑑" data-en="Achievements">成就圖鑑</li><li class="new" data-zh="拼圖遊戲" data-en="Puzzles">拼圖遊戲</li><li class="new" data-zh="好友推薦碼" data-en="Referral code">好友推薦碼</li><li data-zh="電號綁定" data-en="Link account">電號綁定</li><li data-zh="用電量預測" data-en="Usage forecast">用電量預測</li><li data-zh="點數／抽獎歷程" data-en="Point history">點數／抽獎歷程</li><li data-zh="QR code 掃描器" data-en="QR scanner">QR code 掃描器</li></ul></div>
       </div>
 
-      <div class="d2 tp-d2">
+      <div class="d2 tp-d2 dia-list thin">
         <div><h3 data-zh="照顧年長玩家" data-en="Designing for Older Players">照顧年長玩家</h3><p data-zh="逐欄位檢查字體隨裝置設定放大時是否爆版；可點元件做得更擬物，加上閃光特效引導點擊。" data-en="Every field was checked for layout breaks under larger system font sizes. Tappable elements became more skeuomorphic, with glint effects to invite taps.">逐欄位檢查字體隨裝置設定放大時是否爆版；可點元件做得更擬物，加上閃光特效引導點擊。</p></div>
         <div><h3 data-zh="維持系統穩定" data-en="Keeping the System Stable">維持系統穩定</h3><p data-zh="針對較低階的裝置，請工程團隊特別做效能優化。" data-en="The engineering team optimized performance specifically for low-end devices.">針對較低階的裝置，請工程團隊特別做效能優化。</p><p data-zh="使用者成長超出預期，尖峰時段的伺服器容量也隨之成為新課題。伺服器擴充需要時間，期間同步從 App 端著手最佳化。" data-en="Growth exceeded expectations, and server capacity at peak hours became a new challenge. Expanding it took time, so we optimized on the app side in the meantime.">使用者成長超出預期，尖峰時段的伺服器容量也隨之成為新課題。伺服器擴充需要時間，期間同步從 App 端著手最佳化。</p></div>
       </div>
@@ -345,8 +351,8 @@
     <section class="result" id="results">
       <div class="wrap">
         <div class="sec-head">
+          <span class="tagline">Result</span>
           <h2 class="sec-title" data-zh="改版後成效" data-en="Results After the Redesign">改版後成效</h2>
-          <p class="note">Result</p>
         </div>
         <dl class="nums">
           <div>
@@ -400,7 +406,7 @@
           </ul>
         </div>
         <div class="char-panel">
-          <img src="assets/images/cs-tapower-v3-character.webp" alt="電力即點 V3 角色" loading="lazy">
+          <img src="assets/images/cs-tapower-v3-character-hd.webp" width="860" height="1719" alt="電力即點 V3 角色" loading="lazy">
         </div>
         <p class="muted more-muted" data-zh="唯於後續開發過程中已離職，無法取得後續用戶反饋及資料，故僅簡短說明。" data-en="I left during development and have no later user feedback or data, so this part stays brief.">唯於後續開發過程中已離職，無法取得後續用戶反饋及資料，故僅簡短說明。</p>
       </div>
@@ -444,7 +450,7 @@
 
   <button id="go-top" type="button" aria-label="回到頂部"><img src="assets/images/icon-gototop.svg" alt=""></button>
 
-  <script src="js/v2.js?v=1796452731"></script>
-  <script src="js/v3.js?v=1796452731"></script>
+  <script src="js/v2.js?v=1796630750"></script>
+  <script src="js/v3.js?v=1796630750"></script>
 </body>
 </html>

@@ -387,8 +387,9 @@ section.research, section.decisions, section.outcomes, section.pivot-sec { max-w
 @media (min-width: 901px) { html[lang="en"] .dec dl > div { grid-template-columns: 6.6rem 1fr; } }
 
 /* 小標（原「黑底貼紙」）：重點版本用實心菱形 */
-.tagline.hot { color: var(--ink); }
-.tagline.hot::before { background: var(--case); border-color: color-mix(in oklch, var(--case) 70%, var(--ink)); }
+/* 編號型的決策／取捨標籤：菱形填案例色（全站一致） */
+.tagline.hot, .dr-label { color: var(--ink); }
+.tagline.hot::before, .dr-label::before { background: var(--case); border-color: color-mix(in oklch, var(--case) 70%, var(--ink)); }
 
 /* 前後比較 */
 .compare { display: grid; grid-template-columns: 5fr 7fr; gap: 3rem; align-items: end; }
@@ -507,4 +508,57 @@ section.research, section.decisions, section.outcomes, section.pivot-sec { max-w
   .reveal.rv { opacity: 1; transform: none; transition: none; }
   .reveal .cs-media::before { transform: none; transition: none; }
   #go-top, .bar-nav a, .foot-mail { transition: none; }
+}
+
+/* 換行（2026-12-07）：標題類讓各行長度平均。長句與內文維持一般換行，最後幾個字由 editorial.js 綁住（平衡長句容易把詞拆開）。直排的首屏標題 h1 不套 */
+h2, h3, h4, .got p, .p4 p, .verdict, .vs dd { text-wrap: balance; }
+
+/* ── 版寬節奏（2026-12-07）：.wide 掃讀型區塊用全版寬，.narrow 閱讀型區塊維持窄欄，兩者交錯 ── */
+main .wide .sec-head { flex-direction: column; align-items: flex-start; gap: .7rem; margin-bottom: 2.4rem; }
+main .wide .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
+main #results .sec-head { flex-direction: column; align-items: flex-start; gap: .7rem; }   /* Result 標籤放在標題左上方 */
+main .wide .scope-lead { max-width: none; margin-bottom: 2.8rem; }
+.p-gap { display: block; height: .9em; }   /* 句與句（段落）之間的間距，行距不變 */
+@media (min-width: 901px) {
+  main .wide { --col-gap: clamp(4rem, 10vw, 9rem); }   /* 雙欄中間的間距 */
+  main .wide .scope3 li { padding: 1.4rem 2.4rem 1.6rem 0; }
+  main .wide .scope3 li + li { padding-left: 2.4rem; }
+  main .wide .found, main .wide .d4, main .wide .persona, main .wide .sides, main .wide .pivot, main .wide .fr, main .wide .own { column-gap: var(--col-gap); }
+  main .wide .d3 { column-gap: 4rem; margin-top: 3.6rem; }
+  main .wide .res-main { gap: var(--col-gap); }
+  main .wide .res-why { max-width: 28em; }
+  main .wide .res-main .res-why { max-width: 20em; }   /* 成果大字收窄：一行約 20 字 */
+  /* 圖片不跟著版寬放大 */
+  main .wide .phones.three, main .wide .photos, main .wide figure.fig { max-width: 56rem; margin-left: auto; margin-right: auto; }
+}
+
+/* ── 並列項目：菱形＋橫線（菱形與段落小標同一個空心樣式，橫線從菱形後面起） ── */
+main .dia-list.dia-list > :is(div, article, li) { position: relative; border-top: 0; padding-top: 1.6rem; --d: calc(var(--fs-small) * .5); --rule-w: 2px; --rule-c: var(--ink); }
+main .dia-list.dia-list.thin > :is(div, article, li) { --rule-w: 1px; --rule-c: var(--rule); }
+main .dia-list.dia-list > :is(div, article, li)::before { content: ""; position: absolute; box-sizing: content-box; left: calc((var(--d) + 3px) * .21); top: calc((var(--d) + 3px) / -2); width: var(--d); height: var(--d); border: 1.5px solid var(--muted); transform: rotate(45deg); }
+main .dia-list.dia-list > :is(div, article, li)::after { content: ""; position: absolute; left: calc((var(--d) + 3px) * 1.41 + .6rem); right: 0; top: calc(var(--rule-w) / -2); height: var(--rule-w); background: var(--rule-c); }
+/* 早期三頁的同類區塊：內距依原本版面微調；虛線項目維持虛線 */
+main .v1.dia-list.dia-list > div { padding-top: .5rem; }
+main .pv-from.dia-list.dia-list > div { padding-top: 1.2rem; }
+main .dia-list.dia-list > .miss::after { background: repeating-linear-gradient(90deg, var(--rule-c) 0 5px, transparent 5px 9px); }
+@media (min-width: 901px) { main .d2 { column-gap: clamp(4rem, 10vw, 9rem); } }   /* 雙欄文字的中間間距與新頁一致 */
+
+/* ── app 案例首屏（2026-12-07）：主手機距底圖右緣 64px；色塊右端延伸到底圖右緣並淡到透明（左緣可用 --blk-l 指定）。首頁卡片不套用 ── */
+@media (min-width: 901px) {
+  .cs-media.hero-r { height: 34rem; align-self: start; }
+  .cs-media.hero-r .ph-main { left: auto; right: var(--main-r, 4rem); }
+  .cs-media.hero-r .ph-side { left: auto; right: var(--side-r); }   /* 各頁自訂，保留原本兩支手機的疊法 */
+  .cs-media.hero-r::before { left: var(--blk-l, calc(18% - 7.5rem)); width: calc(100% - var(--blk-l, calc(18% - 7.5rem)) + var(--bg-over, 0px)); background: linear-gradient(90deg, var(--case) 0%, var(--case) 55%, color-mix(in oklch, var(--case) 0%, transparent) 100%); }
+}
+
+/* ── 英文版案例首屏（桌機，2026-12-07）：文字橫排靠頁面左緣，圖區在下方靠右、大小同中文版 ── */
+@media (min-width: 901px) {
+  html[lang="en"] main .cs-hero-inner { display: flex; flex-direction: column; align-items: flex-end; gap: 1.4rem; }
+  html[lang="en"] main .cs-hero-inner > div:first-child { grid-template-columns: 1fr; grid-template-rows: auto; grid-template-areas: "sub" "title" "tags"; align-self: stretch; row-gap: .35rem; }
+  html[lang="en"] main .cs-hero-inner .cs-media { width: var(--en-media-w, calc(100% - clamp(2rem, 5vw, 4.5rem) - clamp(11.3rem, 6rem + 9vw, 13rem))); align-self: flex-end; }   /* 預設值＝中文版直排標題頁的圖區寬 */
+  /* 中文版直排標題的頁面（.cs-hero.vt）：英文改橫排 */
+  html[lang="en"] main .cs-hero.vt .cs-title { writing-mode: horizontal-tb; font-size: clamp(2.6rem, 4.6vw, 4.4rem); line-height: 1.05; letter-spacing: 0; }
+  html[lang="en"] main .cs-hero.vt .cs-title small { display: inline-block; width: auto; margin-left: .25em; font-size: .45em; }
+  html[lang="en"] main .cs-hero.vt .cs-sub { writing-mode: horizontal-tb; padding-top: 0; letter-spacing: .02em; }
+  html[lang="en"] main .cs-hero.vt .cs-tags { flex-direction: row; flex-wrap: wrap; gap: .2rem 1.2rem; margin-top: .3rem; padding-bottom: 0; }
 }

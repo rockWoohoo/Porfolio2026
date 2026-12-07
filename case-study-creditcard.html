@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/v3.css?v=1796452731">
+  <link rel="stylesheet" href="css/v3.css?v=1796630750">
   <script>
     /* Google Analytics（GA4）：本機預覽不送資料，只把事件印在 console 與 window.__gaDebug 方便檢查 */
     (function () {
@@ -197,11 +197,13 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
   .research-nums { grid-template-columns: 1fr; }
   .code-eq .seg span { font-size: 1.25rem; }
 }
+/* 首屏手機位置（共用規則在 components.css 的 .hero-r） */
+.cs-media.hero-r { --side-r: min(18.25rem, 100% - 14.5rem); }
 </style>
 <main>
 
     <!-- Hero -->
-    <section class="cs-hero">
+    <section class="cs-hero vt">
       <div class="cs-hero-inner">
         <div>
           <div class="cs-tags" data-zh="
@@ -212,7 +214,7 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
           <p class="cs-sub" data-zh="不是每個產品都需要如影隨形" data-en="Not Every Product Needs to Follow You Everywhere">不是每個產品都需要如影隨形</p>
           <h1 class="cs-title" data-zh="銀行信用卡&lt;small&gt;App&lt;/small&gt;" data-en="Bank Credit Card&lt;small&gt;App&lt;/small&gt;">銀行信用卡<small>App</small></h1>
         </div>
-        <div class="cs-media">
+        <div class="cs-media hero-r">
           <img class="bg" src="assets/images/cs-cc-hero-bg.webp" alt="" width="1408" height="768">
           <img class="ph ph-side" src="assets/images/cs-cc-hero-side-tilt.webp" alt="" width="700" height="1190">
           <img class="ph ph-main" src="assets/images/cs-cc-hero-main.webp" alt="信用卡 App 首頁：未出帳金額、剩餘額度與各卡消費" width="600" height="1230">
@@ -248,7 +250,7 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
     <div class="info-gap"></div>
 
     <!-- 1. 我負責的範圍 -->
-    <section class="wrap sec narrow">
+    <section class="wrap sec wide">
       <div class="sec-head"><span class="tagline" data-zh="我負責的範圍" data-en="My Scope">我負責的範圍</span><h2 class="sec-title" data-zh="從研究到後台，由我對銀行直接溝通" data-en="From research to the admin panel, I worked directly with the bank">從研究到後台，由我對銀行直接溝通</h2></div>
       <p class="scope-lead" data-zh="這是該銀行第一支獨立信用卡 App：&lt;br class=&quot;nl&quot;&gt;查帳、繳費、辦卡、開卡、點數，全都要在這一站完成。" data-en="The bank&#x27;s first standalone credit card app:&lt;br class=&quot;nl&quot;&gt;checking bills, paying, applying for and activating cards, and points, all in one place.">這是該銀行第一支獨立信用卡 App：<br class="nl">查帳、繳費、辦卡、開卡、點數，全都要在這一站完成。</p>
       <ul class="scope3">
@@ -270,7 +272,7 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
     </section>
 
     <!-- 2. 定位 -->
-    <section class="wrap sec narrow">
+    <section class="wrap sec wide">
       <div class="sec-head"><span class="tagline" data-zh="定位" data-en="Positioning">定位</span><h2 class="sec-title" data-zh="銀行想要黏著度，用戶只想快點辦完事" data-en="The bank wanted engagement; users just wanted to get things done">銀行想要黏著度，用戶只想快點辦完事</h2></div>
       <p class="body-p" data-zh="提案時，銀行的目標是&lt;span class=&quot;hl&quot;&gt;「創造更多用戶開啟 App 的動機」&lt;/span&gt;，以此搜集資料做精準行銷。&lt;br class=&quot;nl&quot;&gt;在這個前提之下，我們先做研究，確認卡友到底為了什麼打開信用卡 App，並將研究對象鎖定 40 歲以下的卡友，幫銀行在既有的中高齡客群之外，拓展年輕用戶。" data-en="At the pitch, the bank&#x27;s goal was &lt;span class=&quot;hl&quot;&gt;&quot;give users more reasons to open the app&quot;&lt;/span&gt;, collecting data for targeted marketing.&lt;br class=&quot;nl&quot;&gt;With that in mind, we started with research to learn why cardholders actually open a credit card app, focusing on cardholders under 40 to help the bank reach younger users beyond its existing middle-aged and older base.">提案時，銀行的目標是<span class="hl">「創造更多用戶開啟 App 的動機」</span>，以此搜集資料做精準行銷。<br class="nl">在這個前提之下，我們先做研究，確認卡友到底為了什麼打開信用卡 App，並將研究對象鎖定 40 歲以下的卡友，幫銀行在既有的中高齡客群之外，拓展年輕用戶。</p>
       <dl class="nums research-nums">
@@ -279,7 +281,7 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
         <div><dt data-zh="深度訪談，並以卡片分類排出功能權重" data-en="In-depth interviews, plus card sorting to rank features">深度訪談，並以卡片分類排出功能權重</dt><dd data-zh="6&lt;small&gt;位&lt;/small&gt;" data-en="6&lt;small&gt; people&lt;/small&gt;">6<small>位</small></dd></div>
       </dl>
       <h3 class="sub-h" data-zh="研究後的使用者分群" data-en="User Segments from Research">研究後的使用者分群</h3>
-      <div class="persona" style="margin-top:0">
+      <div class="persona dia-list" style="margin-top:0">
         <div>
           <span class="who" data-zh="在意優惠 × 帳務嚴謹" data-en="Deal-driven × Meticulous with bills">在意優惠 × 帳務嚴謹</span>
           <h3 data-zh="追求回饋、帳務清楚的小資族" data-en="Reward-chasing, budget-tracking young professionals">追求回饋、帳務清楚的小資族</h3>
@@ -304,12 +306,12 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
     </section>
 
     <!-- 3. 對帳的人 -->
-    <section class="wrap sec narrow">
+    <section class="wrap sec wide">
       <div class="sec-head"><span class="tagline" data-zh="研究裡的震撼" data-en="A Research Eye-opener">研究裡的震撼</span><h2 class="sec-title" data-zh="一位帶著計算機逐行對帳的受訪者" data-en="The interviewee who reconciled every line with a calculator">一位帶著計算機逐行對帳的受訪者</h2></div>
       <p class="body-p" data-zh="我自己是不在意消費細節、也不記帳的人。在這次訪談中實際見到精打細算型的卡友，才知道他們有多認真：&lt;br class=&quot;nl&quot;&gt;有人帶了收集成冊的一百多張信用卡來展示，有人會為了領首刷禮就辦一張卡。" data-en="I don&#x27;t track spending details and don&#x27;t keep a budget. Meeting deal-savvy cardholders in these interviews showed me how serious they are:&lt;br class=&quot;nl&quot;&gt;one brought a binder of 100+ credit cards to show us, another would sign up for a card just for the welcome gift.">我自己是不在意消費細節、也不記帳的人。在這次訪談中實際見到精打細算型的卡友，才知道他們有多認真：<br class="nl">有人帶了收集成冊的一百多張信用卡來展示，有人會為了領首刷禮就辦一張卡。</p>
-      <p class="quote" data-zh="有位受訪者現場示範他每個月怎麼記帳：&lt;br class=&quot;nl&quot;&gt;拿出紙本帳單，逐行對齊項目，用計算機加總，再依每張卡的回饋比例，&lt;span class=&quot;hl&quot;&gt;回推自己有沒有拿到該拿的點數&lt;/span&gt;。少了就打給客服；如果是自己選錯消費分類或忘記登錄活動，會懊悔很久。&lt;br class=&quot;nl&quot;&gt;他對每間銀行都會這麼做，還會刻意請銀行將關帳日期設定在同一天，才能方便他記帳。" data-en="One interviewee showed us how he does his books each month:&lt;br class=&quot;nl&quot;&gt;he takes out the paper statements, matches every line, totals them on a calculator, then uses each card&#x27;s reward rate to &lt;span class=&quot;hl&quot;&gt;work out whether he got every point he was owed&lt;/span&gt;. If anything is missing, he calls customer service; if he picked the wrong spending category or forgot to register for a promotion, he regrets it for a long time.&lt;br class=&quot;nl&quot;&gt;He does this for every bank, and even asks each bank to set the same statement closing date so his bookkeeping is easier.">有位受訪者現場示範他每個月怎麼記帳：<br class="nl">拿出紙本帳單，逐行對齊項目，用計算機加總，再依每張卡的回饋比例，<span class="hl">回推自己有沒有拿到該拿的點數</span>。少了就打給客服；如果是自己選錯消費分類或忘記登錄活動，會懊悔很久。<br class="nl">他對每間銀行都會這麼做，還會刻意請銀行將關帳日期設定在同一天，才能方便他記帳。</p>
-      <p class="body-p" style="margin-top:2rem" data-zh="這讓我重新思考帳單該長什麼樣子。對這群人來說，帳單不只是「繳多少錢」，而是核對回饋的依據。問卷也印證了這點：主動查優惠的人約五成，但會使用點數的人超過八成。" data-en="It made me rethink what a bill should look like. For these users, a bill isn&#x27;t just &quot;how much to pay&quot;; it&#x27;s the basis for checking rewards. The survey backed this up: about half actively look up deals, but over 80% use their points.">這讓我重新思考帳單該長什麼樣子。對這群人來說，帳單不只是「繳多少錢」，而是核對回饋的依據。問卷也印證了這點：主動查優惠的人約五成，但會使用點數的人超過八成。</p>
-      <div class="d3">
+      <p class="body-p" data-zh="這讓我重新思考帳單該長什麼樣子。對這群人來說，帳單不只是「繳多少錢」，而是核對回饋的依據。問卷也印證了這點：主動查優惠的人約五成，但會使用點數的人超過八成。" data-en="It made me rethink what a bill should look like. For these users, a bill isn&#x27;t just &quot;how much to pay&quot;; it&#x27;s the basis for checking rewards. The survey backed this up: about half actively look up deals, but over 80% use their points.">這讓我重新思考帳單該長什麼樣子。對這群人來說，帳單不只是「繳多少錢」，而是核對回饋的依據。問卷也印證了這點：主動查優惠的人約五成，但會使用點數的人超過八成。</p>
+      <p class="quote" data-zh="有位受訪者現場示範他每個月怎麼記帳：&lt;br class=&quot;nl&quot;&gt;拿出紙本帳單，逐行對齊項目，用計算機加總，再依每張卡的回饋比例，&lt;span class=&quot;hl&quot;&gt;回推自己有沒有拿到該拿的點數&lt;/span&gt;。&lt;br class=&quot;nl&quot;&gt;少了就打給客服；如果是自己選錯消費分類或忘記登錄活動，會懊悔很久。&lt;br class=&quot;nl&quot;&gt;他對每間銀行都會這麼做，還會刻意請銀行將關帳日期設定在同一天，才能方便他記帳。" data-en="One interviewee showed us how he does his books each month:&lt;br class=&quot;nl&quot;&gt;he takes out the paper statements, matches every line, totals them on a calculator, then uses each card&#x27;s reward rate to &lt;span class=&quot;hl&quot;&gt;work out whether he got every point he was owed&lt;/span&gt;.&lt;br class=&quot;nl&quot;&gt;If anything is missing, he calls customer service; if he picked the wrong spending category or forgot to register for a promotion, he regrets it for a long time.&lt;br class=&quot;nl&quot;&gt;He does this for every bank, and even asks each bank to set the same statement closing date so his bookkeeping is easier.">有位受訪者現場示範他每個月怎麼記帳：<br class="nl">拿出紙本帳單，逐行對齊項目，用計算機加總，再依每張卡的回饋比例，<span class="hl">回推自己有沒有拿到該拿的點數</span>。<br class="nl">少了就打給客服；如果是自己選錯消費分類或忘記登錄活動，會懊悔很久。<br class="nl">他對每間銀行都會這麼做，還會刻意請銀行將關帳日期設定在同一天，才能方便他記帳。</p>
+      <div class="d3 dia-list thin">
         <div>
           <h3 data-zh="點數回饋獨立成一區" data-en="Rewards get their own section">點數回饋獨立成一區</h3>
           <p data-zh="帳單裡直接看到這期拿到的紅利與現金點數，不用另外去點數頁查。&lt;br class=&quot;nl&quot;&gt;原本還想按卡別拆分、標示是否達上限，但沒能實現（見後段）。" data-en="The bill shows this period&#x27;s bonus and cash points right away, with no need to visit the points page.&lt;br class=&quot;nl&quot;&gt;We also wanted to split rewards by card and flag caps, but that didn&#x27;t happen (see below).">帳單裡直接看到這期拿到的紅利與現金點數，不用另外去點數頁查。<br class="nl">原本還想按卡別拆分、標示是否達上限，但沒能實現（見後段）。</p>
@@ -331,7 +333,7 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
     </section>
 
     <!-- 4. 面對限制 -->
-    <section id="limits" class="wrap sec narrow">
+    <section id="limits" class="wrap sec wide">
       <div class="sec-head"><span class="tagline" data-zh="面對限制" data-en="Constraints">面對限制</span><h2 class="sec-title" data-zh="文件和現況對不上，新系統仍在開發中" data-en="The docs didn&#x27;t match reality, and the new system was still in development">文件和現況對不上，新系統仍在開發中</h2></div>
       <p class="body-p" data-zh="資訊架構完成後，我把每個功能的欄位、流程和資料來源逐項盤點，對照銀行提供的技術文件後，發現文件和實際情況不符。同時銀行又剛好要&lt;span class=&quot;hl&quot;&gt;更換核心系統&lt;/span&gt;，還沒有任何單位能保證改版完的資料結構會長什麼樣子，而我們還需要依賴這些正確資訊來建置中台與管理後台，這些不確定讓許多功能難以確認可行性，設計與開發的排程一度被打亂。" data-en="With the information architecture in place, I audited every feature&#x27;s fields, flows, and data sources against the bank&#x27;s technical documents, and found they didn&#x27;t match reality. At the same time, the bank was &lt;span class=&quot;hl&quot;&gt;replacing its core system&lt;/span&gt;, and no team could say what the new data structure would look like. We relied on that information to build the middleware and admin panel, so the uncertainty made many features hard to confirm and threw the design and development schedule off for a while.">資訊架構完成後，我把每個功能的欄位、流程和資料來源逐項盤點，對照銀行提供的技術文件後，發現文件和實際情況不符。同時銀行又剛好要<span class="hl">更換核心系統</span>，還沒有任何單位能保證改版完的資料結構會長什麼樣子，而我們還需要依賴這些正確資訊來建置中台與管理後台，這些不確定讓許多功能難以確認可行性，設計與開發的排程一度被打亂。</p>
       <p class="body-p" data-zh="我根據我方系統分析師事前和銀行資訊單位的討論，把需要確認的功能拉成清單，在一場四個半小時的會議上，與業務、主管一起逐項和銀行討論，盡可能&lt;span class=&quot;hl&quot;&gt;爭取最完整的功能設計&lt;/span&gt;。&lt;br class=&quot;nl&quot;&gt;最後每一項都會落到四種結果之一：" data-en="Based on our systems analyst&#x27;s earlier talks with the bank&#x27;s IT team, I listed every feature that needed confirming. In a four-and-a-half-hour meeting, together with our account manager and my lead, we went through them one by one with the bank, &lt;span class=&quot;hl&quot;&gt;pushing for the most complete feature set possible&lt;/span&gt;.&lt;br class=&quot;nl&quot;&gt;Each item ended up in one of four outcomes:">我根據我方系統分析師事前和銀行資訊單位的討論，把需要確認的功能拉成清單，在一場四個半小時的會議上，與業務、主管一起逐項和銀行討論，盡可能<span class="hl">爭取最完整的功能設計</span>。<br class="nl">最後每一項都會落到四種結果之一：</p>
@@ -409,7 +411,7 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
     </section>
 
     <!-- 7. 驗證 -->
-    <section class="wrap sec narrow">
+    <section class="wrap sec wide">
       <div class="sec-head"><span class="tagline" data-zh="驗證" data-en="Validation">驗證</span><h2 class="sec-title" data-zh="依據功能逐一推進，邊做邊測" data-en="Feature by feature, testing as we went">依據功能逐一推進，邊做邊測</h2></div>
       <p class="body-p" data-zh="App 設計在每階段功能完成時，中間會執行易用性測試。每場 6 位受測者，受測者是銀行內部同仁，但刻意避開信用卡相關部門，測試前的訪談先確認了他們對信用卡跟理財觀點，與一般上班族無異；測試完成之後，我也&lt;span class=&quot;hl&quot;&gt;另外找了不同理財習慣的親友&lt;/span&gt;再驗證，結果差異不大。" data-en="Each time a stage of the app design was finished, we ran a usability test with 6 participants. They were bank employees, but we deliberately avoided credit card departments, and pre-test interviews confirmed their views on credit cards and money were no different from typical office workers. After testing, I &lt;span class=&quot;hl&quot;&gt;also checked with friends and family with different money habits&lt;/span&gt;, and the results were much the same.">App 設計在每階段功能完成時，中間會執行易用性測試。每場 6 位受測者，受測者是銀行內部同仁，但刻意避開信用卡相關部門，測試前的訪談先確認了他們對信用卡跟理財觀點，與一般上班族無異；測試完成之後，我也<span class="hl">另外找了不同理財習慣的親友</span>再驗證，結果差異不大。</p>
       <div class="tests">
@@ -441,14 +443,14 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
 
     <!-- 8. 成果 -->
     <section class="result" id="results">
-      <div class="wrap narrow">
+      <div class="wrap wide">
         <div class="sec-head"><span class="tagline">Result</span><h2 class="sec-title" data-zh="併入改版的網路銀行 App 後，繳費與帳單等信用卡相關功能，仍沿用原本的設計" data-en="After moving into the redesigned banking app, credit card features like payment and bills kept our original design">併入改版的網路銀行 App 後，繳費與帳單等信用卡相關功能，仍沿用原本的設計</h2></div>
         <ol class="timeline">
           <li><span class="t">2021.11</span><p data-zh="第一階段上架" data-en="Phase 1 launched">第一階段上架</p></li>
           <li><span class="t">2022.06</span><p data-zh="第二階段上架" data-en="Phase 2 launched">第二階段上架</p></li>
           <li><span class="t">2024.08</span><p data-zh="功能併入銀行的行動銀行 App" data-en="Features merged into the bank&#x27;s mobile banking app">功能併入銀行的行動銀行 App</p></li>
         </ol>
-        <p class="res-why" data-zh="上線約三年後，銀行決定將原本老舊的網路銀行 App 大幅翻修，且決定將信用卡功能併入新版行動銀行 App。&lt;br class=&quot;nl&quot;&gt;但繳費、帳單、辦卡、開卡等信用卡功能，仍沿用我們當初的設計，只是換了新的視覺。" data-en="About three years after launch, the bank overhauled its outdated banking app and moved the credit card features into the new mobile banking app.&lt;br class=&quot;nl&quot;&gt;Payment, bills, card applications, and activation still follow our original design, with only a new visual style.">上線約三年後，銀行決定將原本老舊的網路銀行 App 大幅翻修，且決定將信用卡功能併入新版行動銀行 App。<br class="nl">但繳費、帳單、辦卡、開卡等信用卡功能，仍沿用我們當初的設計，只是換了新的視覺。</p>
+        <p class="res-why" data-zh="上線約三年後，銀行決定將原本老舊的網路銀行 App 大幅翻修，且決定將信用卡功能併入新版行動銀行 App。&lt;span class=&quot;p-gap&quot;&gt;&lt;/span&gt;但繳費、帳單、辦卡、開卡等信用卡功能，仍沿用我們當初的設計，只是換了新的視覺。" data-en="About three years after launch, the bank overhauled its outdated banking app and moved the credit card features into the new mobile banking app.&lt;span class=&quot;p-gap&quot;&gt;&lt;/span&gt;Payment, bills, card applications, and activation still follow our original design, with only a new visual style.">上線約三年後，銀行決定將原本老舊的網路銀行 App 大幅翻修，且決定將信用卡功能併入新版行動銀行 App。<span class="p-gap"></span>但繳費、帳單、辦卡、開卡等信用卡功能，仍沿用我們當初的設計，只是換了新的視覺。</p>
         <ul class="res-notes">
           <li data-zh="第二階段後期的辦卡欄位整合與之後的第三版，由實習生接手，我沒有參與。" data-en="Late Phase 2 card-application field integration and the later third version were handed to our intern; I wasn&#x27;t involved.">第二階段後期的辦卡欄位整合與之後的第三版，由實習生接手，我沒有參與。</li>
           <li data-zh="接案專案在交付後無法取得使用數據，因此不列成效數字。" data-en="As an agency project, usage data wasn&#x27;t available after delivery, so no performance numbers are listed.">接案專案在交付後無法取得使用數據，因此不列成效數字。</li>
@@ -480,7 +482,7 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
 
   <button id="go-top" type="button" aria-label="回到頂部"><img src="assets/images/icon-gototop.svg" alt=""></button>
 
-  <script src="js/v2.js?v=1796452731"></script>
-  <script src="js/v3.js?v=1796452731"></script>
+  <script src="js/v2.js?v=1796630750"></script>
+  <script src="js/v3.js?v=1796630750"></script>
 </body>
 </html>

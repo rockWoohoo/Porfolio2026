@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/v3.css?v=1796452731">
+  <link rel="stylesheet" href="css/v3.css?v=1796630750">
   <script>
     /* Google Analytics（GA4）：本機預覽不送資料，只把事件印在 console 與 window.__gaDebug 方便檢查 */
     (function () {
@@ -75,7 +75,6 @@ html[lang="en"] .cs-sub { writing-mode: horizontal-tb; padding-top: 0; letter-sp
 html[lang="en"] .cs-tags { flex-direction: row; flex-wrap: wrap; gap: .2rem 1.2rem; margin-top: .3rem; padding-bottom: 0; }
 @media (min-width: 901px) {
   html[lang="en"] .cs-hero-inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-  html[lang="en"] .cs-media::before { left: 8%; width: 82%; }
 }
 .hero-note { max-width: var(--max); margin: .8rem auto 0; padding: 0 var(--gutter); text-align: right; font-size: var(--fs-meta); color: var(--muted); }
 
@@ -143,11 +142,13 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
   .esg-fig.scroll-x img { width: 56rem; max-width: none; }
   .esg-fig.scroll-x figcaption { position: sticky; left: 0; width: min(100%, 100vw); }
 }
+/* 色塊左緣起點同其他案例，右端停在底圖右緣內 24px 並淡到透明；調淡（原 .7）避免蓋住設計稿 */
+@media (min-width: 901px) { .cs-media::before { left: calc(18% - 7.5rem); width: calc(82% + 7.5rem - 24px); opacity: .55; background: linear-gradient(90deg, var(--case) 0%, var(--case) 55%, color-mix(in oklch, var(--case) 0%, transparent) 100%); } }
 </style>
 <main>
 
     <!-- Hero -->
-    <section class="cs-hero">
+    <section class="cs-hero vt">
       <div class="cs-hero-inner">
         <div>
           <div class="cs-tags">
@@ -189,7 +190,7 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
     <div class="info-gap"></div>
 
     <!-- 1. 我負責的範圍 -->
-    <section class="wrap sec narrow">
+    <section class="wrap sec wide">
       <div class="sec-head"><span class="tagline" data-zh="我負責的範圍" data-en="My Scope">我負責的範圍</span><h2 class="sec-title" data-zh="上台提案，也負責之後的盤點、設計與對接" data-en="I pitched it, then owned the audit, the design, and the client communication">上台提案，也負責之後的盤點、設計與對接</h2></div>
       <p class="scope-lead" data-zh="一份永續的報告書，也要是能永續更新的網站。" data-en="A sustainability report should become a website that can be updated sustainably, too.">一份永續的報告書，也要是能永續更新的網站。</p>
       <ul class="scope3">
@@ -206,7 +207,7 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
     </section>
 
     <!-- 2. 問題 -->
-    <section class="wrap sec narrow">
+    <section class="wrap sec wide">
       <div class="sec-head"><span class="tagline" data-zh="問題" data-en="Problem">問題</span><h2 class="sec-title" data-zh="這是形象網站，不是報告書的電子化" data-en="An image website, not a digital copy of the report">這是形象網站，不是報告書的電子化</h2></div>
       <p class="body-p" data-zh="客戶原本已有一個企業永續網站，但看起來更像把報告書搬上網：重點資訊沒被強調、視覺風格不一致、缺少代表品牌的貫穿元素。提案時，我們先替網站重新定位：&lt;span class=&quot;hl&quot;&gt;它是企業針對領域與特性，傳遞形象給利害關係人的網站&lt;/span&gt;，不是報告書的電子版。" data-en="The client already had a sustainability website, but it felt more like the report moved online: key information wasn't emphasized, the visual style was inconsistent, and there was no element that stood for the brand. In the pitch, we first repositioned the site: &lt;span class=&quot;hl&quot;&gt;it is a website through which the company conveys its image to stakeholders, by field and by character&lt;/span&gt;, not an electronic version of the report.">客戶原本已有一個企業永續網站，但看起來更像把報告書搬上網：重點資訊沒被強調、視覺風格不一致、缺少代表品牌的貫穿元素。提案時，我們先替網站重新定位：<span class="hl">它是企業針對領域與特性，傳遞形象給利害關係人的網站</span>，不是報告書的電子版。</p>
       <p class="body-p" data-zh="這個網站要面對的讀者包含不同利害關係人，各自關心的資訊也不同，例如投資人關心「治理」、上下游廠商關心「環保」，也可能在不同議題間切換。因此資訊的分類、分層與動線，比單純「完整放上去」更重要。" data-en="The site serves different stakeholders, each caring about different information. Investors may care about governance, suppliers about the environment, and readers may switch between topics. So how information is grouped, layered, and routed matters more than simply &quot;putting everything on the page&quot;.">這個網站要面對的讀者包含不同利害關係人，各自關心的資訊也不同，例如投資人關心「治理」、上下游廠商關心「環保」，也可能在不同議題間切換。因此資訊的分類、分層與動線，比單純「完整放上去」更重要。</p>
@@ -218,7 +219,7 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
     </section>
 
     <!-- 3. 盤點 -->
-    <section class="wrap sec narrow">
+    <section class="wrap sec wide">
       <div class="sec-head"><span class="tagline" data-zh="盤點" data-en="Audit">盤點</span><h2 class="sec-title" data-zh="一頁都不能少，所以先把整本報告看完" data-en="Not a single page could be cut, so I read the whole report first">一頁都不能少，所以先把整本報告看完</h2></div>
       <p class="body-p" data-zh="客戶的要求很明確：報告書的內容要完整呈現，&lt;span class=&quot;hl&quot;&gt;一頁都不能少&lt;/span&gt;。這代表我不能只挑重點設計，而是得在盤點期，先把整本報告從頭看完。" data-en="The client's requirement was clear: the report's content had to be shown in full, &lt;span class=&quot;hl&quot;&gt;not a single page cut&lt;/span&gt;. That meant I couldn't design only the highlights. During the audit, I had to read the entire report from start to finish.">客戶的要求很明確：報告書的內容要完整呈現，<span class="hl">一頁都不能少</span>。這代表我不能只挑重點設計，而是得在盤點期，先把整本報告從頭看完。</p>
       <p class="body-p" data-zh="看完之後沒有直接執行設計，而是先問：這段內容的性質是什麼？" data-en="After reading it, I didn't jump straight into design. I first asked: what kind of content is this?">看完之後沒有直接執行設計，而是先問：這段內容的性質是什麼？</p>
@@ -237,10 +238,10 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
     <!-- 4. 模組化設計 -->
     <section id="modules" class="wrap sec narrow">
       <div class="sec-head"><span class="tagline" data-zh="模組化設計" data-en="Modular Design">模組化設計</span><h2 class="sec-title" data-zh="只抽換內容，不動版型" data-en="Swap the content, keep the layout">只抽換內容，不動版型</h2></div>
-      <p class="body-p" data-zh="這個網站每年都要跟著新版報告更新。每次都重新設計頁面是很不合理的；所以我把設計做成&lt;span class=&quot;hl&quot;&gt;一組可復用的版型架構&lt;/span&gt;，客戶內部的人只要抽換文字、更新數字，就能完成一次改版。" data-en="The site has to follow the new report every year. Redesigning pages every time would make no sense, so I built &lt;span class=&quot;hl&quot;&gt;a reusable layout architecture&lt;/span&gt;. The client's own people only need to swap text and update numbers to complete a refresh.">這個網站每年都要跟著新版報告更新。每次都重新設計頁面是很不合理的；所以我把設計做成<span class="hl">一組可復用的版型架構</span>，客戶內部的人只要抽換文字、更新數字，就能完成一次改版。</p>
+      <p class="body-p" data-zh="這個網站每年都要跟著新版報告更新，每次都重新設計頁面是很不合理的。所以我把設計做成&lt;span class=&quot;hl&quot;&gt;一組可復用的版型架構&lt;/span&gt;，客戶內部的人只要抽換文字、更新數字，就能完成一次改版。" data-en="The site has to follow the new report every year, and redesigning pages every time would make no sense. So I built &lt;span class=&quot;hl&quot;&gt;a reusable layout architecture&lt;/span&gt;. The client's own people only need to swap text and update numbers to complete a refresh.">這個網站每年都要跟著新版報告更新，每次都重新設計頁面是很不合理的。所以我把設計做成<span class="hl">一組可復用的版型架構</span>，客戶內部的人只要抽換文字、更新數字，就能完成一次改版。</p>
       <p class="body-p" data-zh="以「領域頁」為例：每個領域都使用同一組骨架，由上到下是領域 Hero 與亮點牌卡、導言、永續推動策略（逐項策略搭配年度目標與執行成果的對照表）、領域焦點。換年度時，只更新牌卡的數字與表格內容。" data-en="Take a field page as an example: every field uses the same skeleton. From top to bottom: a field hero with highlight cards, an introduction, the sustainability strategy (each strategy paired with a table of yearly targets and results), and field focus. When the year changes, only the card numbers and table content need updating.">以「領域頁」為例：每個領域都使用同一組骨架，由上到下是領域 Hero 與亮點牌卡、導言、永續推動策略（逐項策略搭配年度目標與執行成果的對照表）、領域焦點。換年度時，只更新牌卡的數字與表格內容。</p>
       <h3 class="sub-h" data-zh="取捨：九成內容固定，少數特殊內容另外做" data-en="Trade-off: 90% of content is fixed; the rest is designed case by case">取捨：九成內容固定，少數特殊內容另外做</h3>
-      <p class="body-p" data-zh="這是我們提案的主軸之一。我拿前兩個年度的報告書對照，發現除了數字，差異其實不大，約有九成的內容年年重複出現，結構也類似。對這樣的內容，用模組降低維護成本很合理；客戶也樂見，因為內部自己就能改，不必為了幾個字、換個格式，再去找廠商處理。" data-en="This was one of the main ideas of our pitch. I compared the reports from the previous two years and found that, apart from the numbers, they differ very little: about 90% of the content repeats every year in a similar structure. For content like that, modules are a sound way to cut maintenance cost. The client liked it too, because they can edit it themselves instead of calling a vendor over a few words or a format change.">這是我們提案的主軸之一。我拿前兩個年度的報告書對照，發現除了數字，差異其實不大，約有九成的內容年年重複出現，結構也類似。對這樣的內容，用模組降低維護成本很合理；客戶也樂見，因為內部自己就能改，不必為了幾個字、換個格式，再去找廠商處理。</p>
+      <p class="body-p" data-zh="我拿前兩個年度的報告書對照，發現除了數字，差異其實不大，約有九成的內容年年重複出現，結構也類似。對這樣的內容，用模組降低維護成本很合理；客戶也樂見，因為內部自己就能改，不必為了幾個字、換個格式，再去找廠商處理。" data-en="I compared the reports from the previous two years and found that, apart from the numbers, they differ very little: about 90% of the content repeats every year in a similar structure. For content like that, modules are a sound way to cut maintenance cost. The client liked it too, because they can edit it themselves instead of calling a vendor over a few words or a format change.">我拿前兩個年度的報告書對照，發現除了數字，差異其實不大，約有九成的內容年年重複出現，結構也類似。對這樣的內容，用模組降低維護成本很合理；客戶也樂見，因為內部自己就能改，不必為了幾個字、換個格式，再去找廠商處理。</p>
       <p class="body-p" data-zh="剩下的是特殊內容，例如突發的 Covid-19，或是當年度的淨灘活動。我的判斷標準是：先看這段內容想呈現的重點，現有的元件或版面能不能有效傳達它的意思；如果不行，我就&lt;span class=&quot;hl&quot;&gt;另外設計一種版型或元件&lt;/span&gt;。所以版型的數量並不只兩三款。例如「創新加值 智慧製造」那一頁的進度條，就是為了這個項目另外設計出來的區塊。" data-en="The rest is special content, such as the sudden Covid-19 chapter or that year's beach clean-up. My criterion: look at what the content wants to say, and whether an existing component or layout can convey it effectively. If not, I &lt;span class=&quot;hl&quot;&gt;design a new layout or component&lt;/span&gt;. So the number of layouts is more than two or three. For example, the progress bars on the &quot;Innovation and Smart Manufacturing&quot; page were designed specifically for that topic.">剩下的是特殊內容，例如突發的 Covid-19，或是當年度的淨灘活動。我的判斷標準是：先看這段內容想呈現的重點，現有的元件或版面能不能有效傳達它的意思；如果不行，我就<span class="hl">另外設計一種版型或元件</span>。所以版型的數量並不只兩三款。例如「創新加值 智慧製造」那一頁的進度條，就是為了這個項目另外設計出來的區塊。</p>
       <figure class="esg-fig">
         <img src="assets/images/cs-esg-module-strategy.webp" alt="領域頁的永續推動策略模組：六項策略切換，下方是年目標、年執行成果與次年目標的對照表" width="1400" height="649" loading="lazy">
@@ -275,7 +276,7 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
       <div class="sec-head"><span class="tagline" data-zh="突發狀況" data-en="Special Case">突發狀況</span><h2 class="sec-title" data-zh="報告書的黑天鵝 Covid-19，獨立處理" data-en="Covid-19, the black swan of the report, got a page of its own">報告書的黑天鵝 Covid-19，獨立處理</h2></div>
       <p class="body-p" data-zh="執行到後期，客戶提供了當年度最新版報告，我們依此重新確認版面是否都適用，才發現新版報告裡多了一段「Covid-19 因應」，是前一版沒有的，也是完全突發的事件。" data-en="Late in the project, the client provided that year's latest report. We rechecked whether our layouts still fit, and found a new section on &quot;Covid-19 Response&quot; that the previous edition didn't have: a completely unexpected event.">執行到後期，客戶提供了當年度最新版報告，我們依此重新確認版面是否都適用，才發現新版報告裡多了一段「Covid-19 因應」，是前一版沒有的，也是完全突發的事件。</p>
       <div class="covid-lead">
-        <p data-zh="突發事件不是每年都會重複的內容，既有模組不一定適合。要先看它想呈現的重點，再看是否有合適的模組，或是需要另外設計成獨立的一頁。" data-en="A sudden event doesn't repeat every year, so existing modules may not fit. First look at what it wants to show, then see whether a suitable module exists, or whether it needs its own page.">突發事件不是每年都會重複的內容，既有模組不一定適合。要先看它想呈現的重點，再看是否有合適的模組，或是需要另外設計成獨立的一頁。</p>
+        <p data-zh="突發事件不是每年都會重複的內容，既有模組不一定適合。&lt;br class=&quot;nl&quot;&gt;要先看它想呈現的重點，再看是否有合適的模組，或是需要另外設計成獨立的一頁。" data-en="A sudden event doesn't repeat every year, so existing modules may not fit.&lt;br class=&quot;nl&quot;&gt;First look at what it wants to show, then see whether a suitable module exists, or whether it needs its own page.">突發事件不是每年都會重複的內容，既有模組不一定適合。<br class="nl">要先看它想呈現的重點，再看是否有合適的模組，或是需要另外設計成獨立的一頁。</p>
         <p data-zh="這也是模組化設計的另一面：九成內容固定，同時保留為特殊內容另外設計的空間。" data-en="This is the other side of modular design: 90% of the content is fixed, while room is kept to design special content separately.">這也是模組化設計的另一面：九成內容固定，同時保留為特殊內容另外設計的空間。</p>
       </div>
       <figure class="esg-fig mid">
@@ -286,13 +287,13 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
 
     <!-- 7. 成果 -->
     <section class="result" id="results">
-      <div class="wrap narrow">
+      <div class="wrap wide">
         <div class="sec-head"><span class="tagline" data-zh="Result" data-en="Result">Result</span><h2 class="sec-title" data-zh="第一版之後，客戶每年都回來更新" data-en="After the first version, the client came back every year to update">第一版之後，客戶每年都回來更新</h2></div>
         <div class="res-main">
           <dl class="nums one">
             <div><dt data-zh="沿用同一套架構" data-en="Same architecture still in use">沿用同一套架構</dt><dd data-zh="2021–2025" data-en="2021–2025">2021–2025</dd></div>
           </dl>
-          <p class="res-why" data-zh="上線後，客戶每年都請我們配合更新，合作到 2025 年。&lt;br class=&quot;nl&quot;&gt;至今網站仍然沿用我當初設計的架構：每年換內容與樣式，只是多了幾款新版型。" data-en="After launch, the client asked us to update it every year, and we worked together through 2025.&lt;br class=&quot;nl&quot;&gt;The site still uses the architecture I designed: content and styling change each year, with only a few new layouts added.">上線後，客戶每年都請我們配合更新，合作到 2025 年。<br class="nl">至今網站仍然沿用我當初設計的架構：每年換內容與樣式，只是多了幾款新版型。</p>
+          <p class="res-why" data-zh="上線後，客戶每年都請我們配合更新，合作到 2025 年。&lt;span class=&quot;p-gap&quot;&gt;&lt;/span&gt;至今網站仍然沿用我當初設計的架構：每年換內容與樣式，只是多了幾款新版型。" data-en="After launch, the client asked us to update it every year, and we worked together through 2025.&lt;span class=&quot;p-gap&quot;&gt;&lt;/span&gt;The site still uses the architecture I designed: content and styling change each year, with only a few new layouts added.">上線後，客戶每年都請我們配合更新，合作到 2025 年。<span class="p-gap"></span>至今網站仍然沿用我當初設計的架構：每年換內容與樣式，只是多了幾款新版型。</p>
         </div>
         <ul class="res-notes">
           <li data-zh="年份是專案合作的延續，後續更新由其他同事接手，我沒有參與。" data-en="The years reflect the project's continued collaboration; later updates were handled by colleagues, and I wasn't involved.">年份是專案合作的延續，後續更新由其他同事接手，我沒有參與。</li>
@@ -316,7 +317,7 @@ main .narrow .sec-head .sec-title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
 
   <button id="go-top" type="button" aria-label="回到頂部"><img src="assets/images/icon-gototop.svg" alt=""></button>
 
-  <script src="js/v2.js?v=1796452731"></script>
-  <script src="js/v3.js?v=1796452731"></script>
+  <script src="js/v2.js?v=1796630750"></script>
+  <script src="js/v3.js?v=1796630750"></script>
 </body>
 </html>

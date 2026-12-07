@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/v3.css?v=1796452731">
+  <link rel="stylesheet" href="css/v3.css?v=1796630750">
   <script>
     /* Google Analytics（GA4）：本機預覽不送資料，只把事件印在 console 與 window.__gaDebug 方便檢查 */
     (function () {
@@ -65,6 +65,8 @@
 
 /* 首屏標題：「Web App」比中文字寬，桌機直排時拆成兩行（Web／App），才不會撐寬標題欄 */
 @media (min-width: 901px) { .cs-title small { width: min-content; font-size: .5em; line-height: 1.05; } }
+
+.cs-hero .cs-title { font-size: clamp(3.4rem, 7.3vw, 6.25rem); }
 
 /* 版本欄附註 */
 .info .rel-note { display: block; margin-top: .5rem; font-size: var(--fs-meta); color: var(--muted); }
@@ -120,20 +122,22 @@ section.aiw, section.fit-res { max-width: calc(52rem + 2 * var(--gutter)); }
 }
 /* 英文版手機：成效大字較長，允許換行並縮小 */
 @media (max-width: 900px) { html[lang="en"] .result .nums dd { white-space: normal; font-size: 2.4rem; } html[lang="en"] .result .nums > div { min-width: 0; } }
+/* 首屏手機位置（共用規則在 components.css 的 .hero-r） */
+.cs-media.hero-r { --side-r: 17.75rem; }
 </style>
 <main>
 
   <!-- Hero -->
-  <section class="cs-hero o">
+  <section class="cs-hero o vt">
     <div class="cs-hero-inner">
       <div>
         <div class="cs-tags">
           <span>#AI</span><span data-zh="#健身紀錄" data-en="#FitnessTracker">#健身紀錄</span><span>#PWA</span>
         </div>
         <p class="cs-sub" data-zh="從個人需求出發的自主開發實驗" data-en="A Self-Initiated Build, Born from Personal Need">從個人需求出發的自主開發實驗</p>
-        <h1 class="cs-title" style="font-size: clamp(3.4rem, 8vw, 7.6rem)" data-zh="健身紀錄&lt;small&gt;Web App&lt;/small&gt;" data-en="Fitness Tracker&lt;small&gt;Web App&lt;/small&gt;">健身紀錄<small>Web App</small></h1>
+        <h1 class="cs-title" data-zh="健身紀錄&lt;small&gt;Web App&lt;/small&gt;" data-en="Fitness Tracker&lt;small&gt;Web App&lt;/small&gt;">健身紀錄<small>Web App</small></h1>
       </div>
-      <div class="cs-media">
+      <div class="cs-media hero-r">
         <img class="bg" src="assets/images/cs-fitness-bg.webp" alt="">
         <img class="ph ph-side" src="assets/images/cs-fitness-hero-side.webp" alt="">
         <img class="ph ph-main" src="assets/images/cs-fitness-hero-phone-2.webp" alt="健身紀錄 Web App">
@@ -315,7 +319,7 @@ section.aiw, section.fit-res { max-width: calc(52rem + 2 * var(--gutter)); }
 
   <section class="result" id="results">
     <div class="wrap">
-      <div class="sec-head"><h2 class="sec-title" data-zh="使用成果" data-en="Results in Use">使用成果</h2><p class="note">Result</p></div>
+      <div class="sec-head"><span class="tagline">Result</span><h2 class="sec-title" data-zh="使用成果" data-en="Results in Use">使用成果</h2></div>
       <dl class="nums">
         <div><dd data-zh="每次訓練" data-en="Every session">每次訓練</dd><dt data-zh="都用它記錄，其他日子記身體數值和特殊紀錄&lt;br&gt;完全取代原本的 Google Sheet" data-en="is logged here; on other days I record body data and special records&lt;br&gt;Fully replaced the old Google Sheet">都用它記錄，其他日子記身體數值和特殊紀錄<br>完全取代原本的 Google Sheet</dt></div>
         <div><dd>67<small data-zh="天" data-en=" days">天</small></dd><dt data-zh="已記錄的訓練日&lt;br&gt;V1.0 上線至 2026/12/01" data-en="training days logged&lt;br&gt;from V1.0 launch to Dec 1, 2026">已記錄的訓練日<br>V1.0 上線至 2026/12/01</dt></div>
@@ -361,7 +365,7 @@ section.aiw, section.fit-res { max-width: calc(52rem + 2 * var(--gutter)); }
 
   <button id="go-top" type="button" aria-label="回到頂部"><img src="assets/images/icon-gototop.svg" alt=""></button>
 
-  <script src="js/v2.js?v=1796452731"></script>
-  <script src="js/v3.js?v=1796452731"></script>
+  <script src="js/v2.js?v=1796630750"></script>
+  <script src="js/v3.js?v=1796630750"></script>
 </body>
 </html>
