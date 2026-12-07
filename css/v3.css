@@ -235,6 +235,7 @@ button.btn { font: inherit; font-weight: 700; font-size: var(--fs-small); backgr
 .tldr > div::before { content: counter(tldr, decimal-leading-zero); display: block; font-family: var(--display); font-weight: 300; font-size: 3.4rem; line-height: .9; color: color-mix(in oklch, var(--case) 70%, var(--ink)); }
 .tldr h3 { font-size: 1.25rem; font-weight: 900; margin: .7rem 0 .6rem; }
 .tldr p { font-size: var(--fs-body); line-height: 1.85; }
+.tldr .tldr-note { display: block; margin-top: .6rem; font-size: var(--fs-meta); line-height: 1.7; color: var(--muted); }   /* 數字的歸因補註 */
 
 /* 段落跳轉 */
 .jump { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 2.6rem; }
