@@ -1,17 +1,18 @@
 // 新風格（編輯式）的捲動進場：每個區塊只播一次
-// 首屏只做色塊展開；其他區塊整段淡入上移。使用者偏好減少動態時，css 會直接顯示。
+// 首屏做色塊展開，手機圖同時原地淡入；其他區塊整段淡入上移。使用者偏好減少動態時，css 會直接顯示。
 (function () {
   var main = document.querySelector('main');
   if (!main) return;
   var hero = main.querySelector('.cs-hero, .hero');
   var targets = [];
-  if (hero) { hero.classList.add('reveal'); targets.push(hero); }
+  if (hero) { hero.classList.add('reveal'); }
   main.querySelectorAll(':scope > section, :scope > .info, :scope > dl, :scope > .disclaimer').forEach(function (el) {
     if (el === hero) return;
     el.classList.add('reveal', 'rv');
     targets.push(el);
   });
   if (!('IntersectionObserver' in window)) {
+    if (hero) hero.classList.add('in');
     targets.forEach(function (el) { el.classList.add('in'); });
     return;
   }
@@ -21,6 +22,15 @@
     });
   }, { threshold: 0.08 });
   targets.forEach(function (el) { io.observe(el); });
+
+  // 首屏：等手機圖全部載好才進場，避免兩支手機先後冒出來；最多等 3 秒，圖壞掉也不會一直空著
+  if (hero) {
+    var phones = Array.prototype.map.call(hero.querySelectorAll('.cs-media .ph'), function (img) {
+      return img.decode ? img.decode().catch(function () {}) : null;
+    });
+    var timeout = new Promise(function (resolve) { setTimeout(resolve, 3000); });
+    Promise.race([Promise.all(phones), timeout]).then(function () { io.observe(hero); });
+  }
 })();
 
 // 避頭尾：每段最後幾個字綁在一起，不讓一兩個字單獨掉到下一行（含手動斷行前的那一段）

@@ -458,6 +458,10 @@ section.research, section.decisions, section.outcomes, section.pivot-sec { max-w
 .reveal.rv.in { opacity: 1; transform: none; }
 .reveal .cs-media::before, .reveal.cs-media::before { transform: scaleX(0); }
 .reveal.in .cs-media::before, .reveal.in.cs-media::before { transform: scaleX(1); }
+/* 首屏手機：和色塊同時開始，原地淡入 */
+.cs-media .ph { transition: opacity .9s cubic-bezier(.4, 0, 1, 1); }
+.reveal .cs-media .ph { opacity: 0; }
+.reveal.in .cs-media .ph { opacity: 1; }
 
 /* ══ 手機：重排 ══ */
 @media (max-width: 900px) {
@@ -507,6 +511,7 @@ section.research, section.decisions, section.outcomes, section.pivot-sec { max-w
 @media (prefers-reduced-motion: reduce) {
   .reveal.rv { opacity: 1; transform: none; transition: none; }
   .reveal .cs-media::before { transform: none; transition: none; }
+  .reveal .cs-media .ph { opacity: 1; transition: none; }
   #go-top, .bar-nav a, .foot-mail { transition: none; }
 }
 
